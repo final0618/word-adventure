@@ -8,7 +8,11 @@
   const skins = ["#f6c6a9", "#e7ae89", "#c98763", "#935b45"];
   const hairColors = ["#42343a", "#735044", "#bf8b58", "#84618b"];
   const shirts = ["#91beb2", "#eaa78d", "#a99bc9", "#eac776"];
-  const defaultAvatar = () => ({ gender: "boy", skin: 0, hair: 0, hairColor: 0, eyes: 0, mouth: 0, shirt: 0 });
+  const defaultAvatar = () => ({ preset: "custom", gender: "boy", skin: 0, hair: 0, hairColor: 0, eyes: 0, mouth: 0, shirt: 0 });
+  const miyaImage = new Image();
+  miyaImage.src = "assets/miya.png";
+  miyaImage.addEventListener("load", () => paintAvatars());
+  miyaImage.addEventListener("error", () => notify("Miya 角色圖片載入失敗，請重新整理頁面。"));
   let state = null;
   let draft = { name: "", avatar: defaultAvatar() };
   let reviewFrom = null;
@@ -66,10 +70,88 @@
     return `<canvas class="avatar-canvas ${size}" width="176" height="208" ${previewId ? `data-reward-preview="${escapeHtml(previewId)}" aria-hidden="true"` : 'aria-label="像素探險家角色"'}></canvas>`;
   }
 
+  function drawMiyaRewards(ctx, rewards) {
+    const rect = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+    const equipped = slot => rewards.find(item => item.slot === slot);
+    const head = equipped("head"), body = equipped("body"), ears = equipped("ears"), hands = equipped("hands");
+
+    if (head) {
+      if (head.id === "crown") {
+        rect("#9f641f", 68, 13, 42, 5); rect(head.color, 70, 5, 38, 13);
+        rect(head.color, 70, 0, 7, 7); rect(head.color, 86, 0, 8, 8); rect(head.color, 101, 0, 7, 7);
+        rect("#e66c83", 86, 8, 8, 5);
+      } else if (head.id === "cap") {
+        rect("#b74f49", 63, 12, 49, 14); rect(head.color, 58, 19, 62, 9);
+        rect("#f7d893", 82, 14, 12, 8);
+      } else {
+        rect("#735276", 64, 10, 48, 14); rect(head.color, 60, 17, 58, 12);
+        rect("#fff2df", 64, 25, 50, 5); rect("#fff2df", 73, 8, 6, 8); rect("#fff2df", 94, 8, 6, 8);
+      }
+    }
+
+    if (ears) {
+      if (ears.id === "headphones") {
+        rect("#614362", 55, 33, 8, 26); rect("#614362", 111, 33, 8, 26);
+        rect(ears.color, 50, 40, 16, 23); rect(ears.color, 108, 40, 16, 23);
+        rect("#fff0e7", 54, 46, 8, 11); rect("#fff0e7", 112, 46, 8, 11);
+        rect("#614362", 64, 17, 47, 6);
+      } else if (ears.id === "earmuffs") {
+        rect(ears.color, 48, 43, 19, 24); rect(ears.color, 108, 43, 19, 24);
+        rect("#fff3e8", 53, 49, 9, 12); rect("#fff3e8", 113, 49, 9, 12);
+        rect("#dce8f4", 56, 35, 7, 12); rect("#dce8f4", 112, 35, 7, 12);
+      } else {
+        rect("#a56d29", 57, 57, 8, 8); rect("#a56d29", 111, 57, 8, 8);
+        rect(ears.color, 55, 64, 12, 13); rect(ears.color, 109, 64, 12, 13);
+        rect("#fff4c4", 59, 68, 5, 5); rect("#fff4c4", 113, 68, 5, 5);
+      }
+    }
+
+    if (body) {
+      if (body.id === "jacket") {
+        rect(body.color, 51, 65, 17, 49); rect(body.color, 108, 65, 17, 49);
+        rect("#f3eee1", 65, 67, 8, 38); rect("#f3eee1", 103, 67, 8, 38);
+        rect("#fff4df", 84, 70, 7, 47); rect("#557a70", 55, 99, 13, 8); rect("#557a70", 109, 99, 13, 8);
+      } else if (body.id === "vest") {
+        rect(body.color, 69, 68, 13, 42); rect(body.color, 95, 68, 13, 42);
+        rect("#fff2d6", 67, 93, 18, 7); rect("#fff2d6", 94, 93, 18, 7);
+        rect("#ad6b36", 71, 108, 9, 7); rect("#ad6b36", 98, 108, 9, 7);
+      } else {
+        rect(body.color, 46, 67, 22, 14); rect(body.color, 108, 67, 22, 14);
+        rect(body.color, 47, 76, 8, 42); rect(body.color, 121, 76, 8, 42);
+        rect("#f4df9c", 47, 108, 8, 8); rect("#f4df9c", 121, 108, 8, 8);
+        rect(body.color, 73, 65, 30, 7); rect("#f4df9c", 84, 66, 8, 8);
+      }
+    }
+
+    if (hands) {
+      if (hands.id === "gloves") {
+        rect(hands.color, 72, 76, 13, 14); rect(hands.color, 94, 76, 13, 14);
+        rect("#fff2db", 72, 76, 13, 4); rect("#fff2db", 94, 76, 13, 4);
+        rect("#b86e65", 75, 85, 7, 5); rect("#b86e65", 97, 85, 7, 5);
+      } else if (hands.id === "mittens") {
+        rect(hands.color, 69, 75, 16, 18); rect(hands.color, 93, 75, 16, 18);
+        rect("#fff2db", 71, 78, 12, 5); rect("#fff2db", 95, 78, 12, 5);
+        rect("#fff2db", 72, 87, 10, 3); rect("#fff2db", 96, 87, 10, 3);
+      } else {
+        rect("#a56d29", 70, 79, 16, 5); rect(hands.color, 73, 80, 10, 3);
+        rect("#a56d29", 92, 79, 16, 5); rect(hands.color, 95, 80, 10, 3);
+        rect("#fff4c4", 75, 86, 7, 8); rect("#fff4c4", 97, 86, 7, 8);
+      }
+    }
+  }
+
   function drawAvatar(canvas, avatar, rewards) {
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, 176, 208);
     ctx.imageSmoothingEnabled = false;
+    if (avatar.preset === "miya") {
+      if (!miyaImage.complete || !miyaImage.naturalWidth) return;
+      const scale = Math.min(176 / miyaImage.naturalWidth, 208 / miyaImage.naturalHeight);
+      const width = miyaImage.naturalWidth * scale, height = miyaImage.naturalHeight * scale;
+      ctx.drawImage(miyaImage, (176 - width) / 2, (208 - height) / 2, width, height);
+      drawMiyaRewards(ctx, rewards);
+      return;
+    }
     const rect = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
     const skin = skins[avatar.skin], hair = hairColors[avatar.hairColor], shirt = shirts[avatar.shirt];
     const equipped = slot => rewards.find(item => item.slot === slot);
@@ -175,6 +257,7 @@
   }
 
   function setupView() {
+    const isMiya = draft.avatar.preset === "miya";
     return `<section class="intro">
       <div class="intro-copy"><div class="eyebrow"><span>✦</span> YOUR ADVENTURE STARTS HERE</div>
         <h1>準備好出發了嗎<span class="accent">？</span></h1>
@@ -186,11 +269,20 @@
     <section class="setup-grid">
       <div class="card character-card">
         <div class="card-heading"><div><div class="section-kicker">STEP 01 <span>✦</span> YOUR CHARACTER</div><h2>打造你的探險家</h2><p>每個冒險故事，都從你開始。</p></div><span class="heading-icon">✿</span></div>
+        <div class="character-presets" role="group" aria-label="選擇角色">
+          <button type="button" class="preset-choice ${!isMiya ? "selected" : ""}" data-action="character-preset" data-value="custom" aria-pressed="${!isMiya}">
+            <span class="preset-icon custom-icon">✦</span><span><strong>自訂角色</strong><small>打造專屬像素探險家</small></span><span class="preset-check">✓</span>
+          </button>
+          <button type="button" class="preset-choice ${isMiya ? "selected" : ""}" data-action="character-preset" data-value="miya" aria-pressed="${isMiya}">
+            <span class="preset-image"><img src="assets/miya.png" alt=""></span><span><strong>Miya</strong><small>櫻花浴衣像素少女</small></span><span class="preset-check">✓</span>
+          </button>
+        </div>
         <div class="customizer">
           <div class="preview-column"><div class="avatar-stage"><span class="stage-star one">✦</span><span class="stage-star two">✧</span>${avatarCanvas()}<span class="avatar-shadow"></span></div><span class="preview-label">YOUR LITTLE EXPLORER</span></div>
           <div class="settings">
-            <label class="name-label" for="player-name">你的名字 <span>NAME</span></label>
-            <input id="player-name" maxlength="16" placeholder="幫探險家取個名字" value="${escapeHtml(draft.name)}" autocomplete="off">
+            <label class="name-label" for="player-name">${isMiya ? "探險家名字" : "你的名字"} <span>NAME</span></label>
+            <input id="player-name" maxlength="16" placeholder="${isMiya ? "Miya" : "幫探險家取個名字"}" value="${escapeHtml(draft.name)}" autocomplete="off">
+            ${isMiya ? `<div class="miya-note"><span>🌸</span><div><strong>這是 Miya！</strong><p>她會和你的探險一起前進，過關後也能獲得並穿戴裝飾品。</p></div></div>` : `
             <div class="setting-row"><span class="setting-label">角色預設</span><div class="choice-set">
               <button type="button" class="mini-choice ${draft.avatar.gender === "boy" ? "selected" : ""}" data-action="gender" data-value="boy" aria-pressed="${draft.avatar.gender === "boy"}">男</button>
               <button type="button" class="mini-choice ${draft.avatar.gender === "girl" ? "selected" : ""}" data-action="gender" data-value="girl" aria-pressed="${draft.avatar.gender === "girl"}">女</button></div></div>
@@ -199,7 +291,7 @@
             ${palette("髮色", "hairColor", hairColors, ["深棕","棕色","淺棕","紫棕"])}
             ${textChoice("眼睛", "eyes", ["圓眼", "笑眼"])}
             ${textChoice("嘴巴", "mouth", ["微笑", "開心"])}
-            ${palette("衣服", "shirt", shirts, ["薄荷綠","珊瑚橘","薰衣草紫","奶油黃"])}
+            ${palette("衣服", "shirt", shirts, ["薄荷綠","珊瑚橘","薰衣草紫","奶油黃"])}`}
           </div>
         </div>
         <div class="setup-bottom"><span>✧ 隨心搭配，做最特別的自己</span>${button('準備好了，出發！ <span>→</span>', "start")}</div>
@@ -323,7 +415,10 @@
     const target = event.target.closest("[data-action]");
     if (!target) return;
     const action = target.dataset.action, value = target.dataset.value;
-    if (action === "avatar") draft.avatar[target.dataset.key] = Number(value);
+    if (action === "character-preset") {
+      draft.avatar.preset = value;
+      if (value === "miya" && !draft.name.trim()) draft.name = "Miya";
+    } else if (action === "avatar") draft.avatar[target.dataset.key] = Number(value);
     else if (action === "gender") {
       draft.avatar.gender = value;
       draft.avatar.hair = value === "girl" ? 2 : 0;
