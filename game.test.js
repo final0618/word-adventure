@@ -9,7 +9,8 @@ const bank = global.window.WORD_BANK;
 function freshState() {
   return {
     screen: "playing", deck: Game.makeDeck(bank), level: 0, question: 0,
-    mistakes: 0, wrongWords: [], rewards: [], rewardOptions: [], feedback: null
+    mistakes: 0, wrongWords: [], rewards: [], rewardOptions: [], feedback: null,
+    avatar: { preset: "custom" }
   };
 }
 
@@ -75,4 +76,27 @@ test("three complete levels yield three rewards in different slots", () => {
     assert.equal(state.screen, "complete");
     assert.equal(new Set(state.rewards.map(item => item.slot)).size, 3);
   }
+});
+
+test("Miya receives yukata-themed rewards and keeps one reward per accessory slot", () => {
+  const state = freshState();
+  state.avatar = { preset: "miya" };
+  for (let level = 0; level < 3; level++) {
+    for (let question = 0; question < 10; question++) {
+      Game.answer(state, state.deck[state.level][state.question].answer);
+      Game.advance(state);
+    }
+    assert.equal(state.screen, "reward");
+    assert.equal(state.rewardOptions.length, 3);
+    assert.ok(state.rewardOptions.every(item => Game.MIYA_REWARDS.some(reward => reward.id === item.id)));
+    assert.ok(state.rewardOptions.every(item => !state.rewards.some(reward => reward.slot === item.slot)));
+    if (level < 2) {
+      assert.equal(new Set(state.rewardOptions.map(item => item.slot)).size, 3);
+    }
+    Game.claim(state, state.rewardOptions[0].id);
+  }
+  assert.equal(state.screen, "complete");
+  assert.equal(state.rewards.length, 3);
+  assert.equal(new Set(state.rewards.map(item => item.slot)).size, 3);
+  assert.ok(state.rewards.every(item => item.id.startsWith("miya_")));
 });

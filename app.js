@@ -76,7 +76,20 @@
     const head = equipped("head"), body = equipped("body"), ears = equipped("ears"), hands = equipped("hands");
 
     if (head) {
-      if (head.id === "crown") {
+      if (head.id === "miya_kanzashi") {
+        rect("#527344", 117, 43, 4, 8); rect("#73994c", 121, 44, 4, 7);
+        rect(head.color, 117, 31, 7, 7); rect(head.color, 110, 35, 7, 7);
+        rect(head.color, 124, 35, 7, 7); rect(head.color, 117, 42, 7, 7);
+        rect("#ffde75", 117, 36, 7, 7);
+      } else if (head.id === "miya_red_bow") {
+        rect("#a42e48", 62, 23, 9, 10); rect("#a42e48", 78, 23, 9, 10);
+        rect(head.color, 64, 21, 11, 12); rect(head.color, 76, 21, 11, 12);
+        rect("#f4d174", 72, 24, 7, 8); rect("#fff0cf", 66, 23, 5, 5);
+      } else if (head.id === "miya_pearl_pin") {
+        rect("#8b5260", 79, 16, 25, 5); rect("#f6dce1", 80, 11, 6, 6);
+        rect("#f6dce1", 91, 11, 6, 6); rect("#f6dce1", 101, 15, 6, 6);
+        rect(head.color, 87, 16, 8, 8); rect("#fffaf2", 89, 18, 4, 4);
+      } else if (head.id === "crown") {
         rect("#9f641f", 68, 13, 42, 5); rect(head.color, 70, 5, 38, 13);
         rect(head.color, 70, 0, 7, 7); rect(head.color, 86, 0, 8, 8); rect(head.color, 101, 0, 7, 7);
         rect("#e66c83", 86, 8, 8, 5);
@@ -107,7 +120,31 @@
     }
 
     if (body) {
-      if (body.id === "jacket") {
+      if (body.id === "miya_sakura_haori") {
+        rect("#b84e73", 72, 65, 40, 8); rect(body.color, 74, 67, 36, 7);
+        rect("#b84e73", 66, 72, 10, 32); rect("#b84e73", 108, 72, 11, 32);
+        rect(body.color, 68, 73, 7, 27); rect(body.color, 110, 73, 7, 27);
+        rect("#fff2df", 70, 74, 3, 21); rect("#fff2df", 112, 74, 3, 21);
+        rect("#fff8ee", 77, 68, 4, 27); rect("#fff8ee", 104, 68, 4, 27);
+        rect("#5e8747", 67, 82, 4, 4); rect("#5e8747", 113, 82, 4, 4);
+        rect("#ffe1e9", 71, 79, 5, 5); rect("#ffe1e9", 109, 79, 5, 5);
+        rect("#f3c75e", 72, 82, 3, 3); rect("#f3c75e", 110, 82, 3, 3);
+      } else if (body.id === "miya_peach_haori") {
+        rect("#ae6548", 71, 65, 42, 7); rect(body.color, 74, 66, 36, 6);
+        rect(body.color, 67, 72, 8, 25); rect(body.color, 110, 72, 8, 25);
+        rect("#fff0d9", 69, 74, 3, 19); rect("#fff0d9", 113, 74, 3, 19);
+        rect("#6c8c4a", 68, 82, 4, 4); rect("#6c8c4a", 113, 82, 4, 4);
+        rect("#ffe6c8", 72, 79, 5, 5); rect("#ffe6c8", 109, 79, 5, 5);
+        rect("#f5d477", 73, 82, 3, 3); rect("#f5d477", 110, 82, 3, 3);
+      } else if (body.id === "miya_festival_haori") {
+        rect("#62466e", 71, 64, 43, 9); rect(body.color, 74, 66, 36, 7);
+        rect("#62466e", 65, 72, 11, 34); rect("#62466e", 108, 72, 12, 34);
+        rect(body.color, 68, 73, 7, 29); rect(body.color, 111, 73, 7, 29);
+        rect("#e9d8f1", 70, 74, 3, 22); rect("#e9d8f1", 113, 74, 3, 22);
+        rect("#f2c65d", 67, 84, 4, 4); rect("#f2c65d", 114, 84, 4, 4);
+        rect("#fff0db", 72, 80, 5, 5); rect("#fff0db", 109, 80, 5, 5);
+        rect("#ed81a5", 73, 81, 3, 3); rect("#ed81a5", 110, 81, 3, 3);
+      } else if (body.id === "jacket") {
         rect(body.color, 51, 65, 17, 49); rect(body.color, 108, 65, 17, 49);
         rect("#f3eee1", 65, 67, 8, 38); rect("#f3eee1", 103, 67, 8, 38);
         rect("#fff4df", 84, 70, 7, 47); rect("#557a70", 55, 99, 13, 8); rect("#557a70", 109, 99, 13, 8);
@@ -123,8 +160,42 @@
       }
     }
 
+    const waist = equipped("waist");
+    if (waist) {
+      if (waist.id === "miya_obi_charm") {
+        rect("#8f394f", 82, 103, 12, 5); rect("#f6d375", 85, 108, 6, 7);
+        rect(waist.color, 83, 115, 10, 10); rect("#fff0c4", 86, 118, 4, 4);
+        rect("#8f394f", 87, 124, 3, 8);
+      } else if (waist.id === "miya_tassel_obi") {
+        rect("#fff0d8", 76, 100, 25, 6); rect("#a93850", 81, 106, 15, 7);
+        rect(waist.color, 92, 111, 6, 15); rect("#f4c95f", 91, 123, 8, 5);
+        rect("#d95061", 101, 109, 4, 15);
+      } else if (waist.id === "miya_pearl_obi") {
+        rect("#a63d58", 68, 103, 40, 5);
+        rect("#fff4ea", 70, 100, 5, 5); rect("#fff4ea", 78, 100, 5, 5);
+        rect("#fff4ea", 86, 100, 5, 5); rect("#fff4ea", 94, 100, 5, 5); rect("#fff4ea", 102, 100, 5, 5);
+        rect(waist.color, 86, 109, 8, 8); rect("#fffaf1", 88, 111, 4, 4);
+      }
+    }
+
     if (hands) {
-      if (hands.id === "gloves") {
+      if (hands.id === "miya_sakura_fan") {
+        rect("#71454f", 66, 105, 4, 17); rect("#a44665", 63, 79, 6, 27);
+        rect(hands.color, 57, 79, 30, 5); rect(hands.color, 61, 74, 23, 5);
+        rect(hands.color, 66, 69, 12, 5); rect("#fff0d6", 61, 82, 21, 3);
+        rect("#f3cc5f", 71, 74, 5, 5); rect("#799653", 76, 77, 5, 4);
+      } else if (hands.id === "miya_festival_lantern") {
+        rect("#624955", 109, 79, 4, 9); rect("#624955", 102, 87, 18, 4);
+        rect("#9e3941", 104, 91, 14, 27); rect(hands.color, 106, 93, 10, 23);
+        rect("#ffe29a", 106, 97, 10, 3); rect("#ffe29a", 106, 106, 10, 3);
+        rect("#f5c65d", 107, 118, 8, 4); rect("#70424a", 108, 122, 6, 7);
+        rect("#fff2d6", 110, 98, 3, 6);
+      } else if (hands.id === "miya_kinchaku") {
+        rect("#724253", 104, 82, 4, 12); rect("#724253", 100, 91, 13, 4);
+        rect("#8e405e", 97, 95, 22, 27); rect(hands.color, 100, 98, 16, 19);
+        rect("#f4d7dc", 100, 97, 16, 4); rect("#f4d7dc", 103, 108, 10, 7);
+        rect("#fff1cc", 106, 110, 4, 4); rect("#73934d", 109, 105, 4, 4);
+      } else if (hands.id === "gloves") {
         rect(hands.color, 72, 76, 13, 14); rect(hands.color, 94, 76, 13, 14);
         rect("#fff2db", 72, 76, 13, 4); rect("#fff2db", 94, 76, 13, 4);
         rect("#b86e65", 75, 85, 7, 5); rect("#b86e65", 97, 85, 7, 5);
@@ -335,9 +406,12 @@
   }
 
   function rewardView() {
-    return shell(`<section class="card result-card"><div class="celebration">✦ <span>🎁</span> ✦</div><div class="section-kicker">LEVEL 0${state.level + 1} COMPLETE</div><h2>太棒了，完成大關！</h2><p>選一件喜歡的裝飾品，讓它陪你繼續冒險。</p><div class="reward-grid">${state.rewardOptions.map(item =>
-      `<button type="button" class="reward-option" data-action="claim" data-value="${item.id}"><span class="reward-art">${avatarCanvas("reward-preview", item.id)}</span><strong>${escapeHtml(item.name)}</strong><small>選擇這個 <span>↗</span></small></button>`).join("")}</div><div class="result-note">✧ 預覽已包含你的獎勵；每次只能選擇一件，想好了再選喔！</div></section>`,
-      "A LITTLE REWARD FOR YOU", "送給努力的你", "每一次努力，都值得一份小小的驚喜。");
+    const miya = state.avatar.preset === "miya";
+    return shell(`<section class="card result-card ${miya ? "miya-reward-view" : ""}"><div class="celebration">✦ <span>${miya ? "🌸" : "🎁"}</span> ✦</div><div class="section-kicker">LEVEL 0${state.level + 1} COMPLETE</div><h2>${miya ? "Miya 的櫻花浴衣獎勵" : "太棒了，完成大關！"}</h2><p>${miya ? "挑選一件為 Miya 精心搭配的和風配件，繼續祭典冒險！" : "選一件喜歡的裝飾品，讓它陪你繼續冒險。"}</p><div class="reward-grid">${state.rewardOptions.map(item =>
+      `<button type="button" class="reward-option" data-action="claim" data-value="${item.id}"><span class="reward-art">${avatarCanvas("reward-preview", item.id)}</span><strong>${escapeHtml(item.name)}</strong><small>選擇這個 <span>↗</span></small></button>`).join("")}</div><div class="result-note">✧ 預覽已包含${miya ? " Miya 專屬配件" : "你的獎勵"}；每次只能選擇一件，想好了再選喔！</div></section>`,
+      miya ? "MIYA'S SAKURA COLLECTION" : "A LITTLE REWARD FOR YOU",
+      miya ? "為 Miya 挑選祭典配件" : "送給努力的你",
+      miya ? "櫻花、緋色與和風小物，陪 Miya 一起闖關。" : "每一次努力，都值得一份小小的驚喜。");
   }
 
   function failedView() {

@@ -14,6 +14,20 @@
     { id: "mittens", name: "毛線手套", slot: "hands", icon: "🧤", color: "#8bb4ac" },
     { id: "bracelet", name: "幸運手環", slot: "hands", icon: "💫", color: "#eebd65" }
   ];
+  const MIYA_REWARDS = [
+    { id: "miya_kanzashi", name: "櫻花髮簪", slot: "head", icon: "🌸", color: "#ed75a1" },
+    { id: "miya_red_bow", name: "緋紅蝶結髮飾", slot: "head", icon: "🎀", color: "#d94762" },
+    { id: "miya_pearl_pin", name: "珍珠櫻花髮夾", slot: "head", icon: "🌼", color: "#e7bb67" },
+    { id: "miya_sakura_haori", name: "櫻吹雪羽織", slot: "body", icon: "🌸", color: "#f08ab0" },
+    { id: "miya_peach_haori", name: "桃花短羽織", slot: "body", icon: "🌺", color: "#efa46f" },
+    { id: "miya_festival_haori", name: "祭典紫藤羽織", slot: "body", icon: "🎐", color: "#a889c9" },
+    { id: "miya_obi_charm", name: "櫻鈴腰飾", slot: "waist", icon: "🔔", color: "#e9c25e" },
+    { id: "miya_tassel_obi", name: "緋色流蘇腰飾", slot: "waist", icon: "🎀", color: "#d95061" },
+    { id: "miya_pearl_obi", name: "珍珠腰鍊", slot: "waist", icon: "💮", color: "#f3d9d5" },
+    { id: "miya_sakura_fan", name: "櫻花紙扇", slot: "hands", icon: "🌸", color: "#eb80a3" },
+    { id: "miya_festival_lantern", name: "迷你祭典燈籠", slot: "hands", icon: "🏮", color: "#e46e58" },
+    { id: "miya_kinchaku", name: "櫻紋手提巾着", slot: "hands", icon: "👛", color: "#c75d7a" }
+  ];
 
   function shuffle(items, random = Math.random) {
     const result = items.slice();
@@ -36,9 +50,19 @@
     });
   }
 
-  function rewardChoices(owned, random = Math.random) {
+  function rewardChoices(owned, avatar, random = Math.random) {
     const occupied = new Set(owned.map(item => item.slot));
-    return shuffle(REWARDS.filter(item => !occupied.has(item.slot)), random).slice(0, 3);
+    const rewards = avatar && avatar.preset === "miya" ? MIYA_REWARDS : REWARDS;
+    const available = rewards.filter(item => !occupied.has(item.slot));
+    const slots = shuffle([...new Set(available.map(item => item.slot))], random);
+    const choices = slots.slice(0, 3).map(slot =>
+      shuffle(available.filter(item => item.slot === slot), random)[0]
+    );
+    if (choices.length < 3) {
+      const selected = new Set(choices.map(item => item.id));
+      choices.push(...shuffle(available.filter(item => !selected.has(item.id)), random).slice(0, 3 - choices.length));
+    }
+    return shuffle(choices, random);
   }
 
   function answer(state, selected) {
@@ -60,7 +84,7 @@
     if (state.question < 9) {
       state.question++;
     } else {
-      state.rewardOptions = rewardChoices(state.rewards, random);
+      state.rewardOptions = rewardChoices(state.rewards, state.avatar, random);
       state.screen = "reward";
     }
   }
@@ -81,7 +105,7 @@
     }
   }
 
-  const api = { REWARDS, shuffle, makeDeck, rewardChoices, answer, advance, claim };
+  const api = { REWARDS, MIYA_REWARDS, shuffle, makeDeck, rewardChoices, answer, advance, claim };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Game = api;
 })(typeof window !== "undefined" ? window : globalThis);
