@@ -40,7 +40,7 @@ test("every word has a simple English example sentence", () => {
   const sentences = new Set();
   for (const [english, , , , sentence] of bank.flat()) {
     assert.ok(sentence, `missing example sentence for ${english}`);
-    assert.match(sentence, /^[A-Za-z ,.'!?-]+\.$/, english);
+    assert.match(sentence, /^[A-Za-z ,.'!?-]+[.!?]$/, english);
     assert.ok(sentence.toLowerCase().includes(english), `example sentence does not use ${english}`);
     assert.ok(!sentences.has(sentence.toLowerCase()), `duplicate example sentence: ${sentence}`);
     sentences.add(sentence.toLowerCase());

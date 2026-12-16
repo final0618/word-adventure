@@ -401,6 +401,9 @@
       if (feedback && feedback.selected === option) cls += feedback.correct ? " correct" : " incorrect";
       return `<button type="button" class="${cls}" data-action="answer" data-value="${escapeHtml(option)}" ${feedback ? "disabled" : ""}><span class="option-letter">${String.fromCharCode(65 + i)}</span><strong>${escapeHtml(option)}</strong><span class="option-arrow">↗</span></button>`;
     }).join("");
+    const example = feedback
+      ? `<p class="example-sentence" lang="en" aria-live="polite"><span>例句：</span>${escapeHtml(wordFor(feedback.selected)[4])}</p>`
+      : "";
     const notice = feedback ? (feedback.correct
       ? `<div class="feedback correct-feedback"><span>✦</span><div><strong>答對了，做得好！</strong><p>${escapeHtml(word[0])} 是「${escapeHtml(word[1])}」 <button type="button" class="inline-sound" data-action="speak" data-value="${escapeHtml(word[0])}" aria-label="播放 ${escapeHtml(word[0])} 的發音">🔊</button></p></div>${button("下一題 →", "next", "button primary small-button")}</div>`
       : `<div class="feedback wrong-feedback"><span>✳</span><div><strong>再試一次，你可以的！</strong><p>這一大關還有 ${3 - state.mistakes} 次機會</p></div>${button("再想一想 →", "retry", "button secondary small-button")}</div>`) : "";
@@ -409,7 +412,7 @@
       <div class="progress-label"><span>關卡進度</span><b>${state.question + 1} <small>/ 10</small></b></div><div class="progress-track"><div style="width:${progress}%"></div></div>
       <div class="picture-box"><span class="picture-sparkle left">✧</span><span class="picture-sparkle right">✦</span><div class="picture-emoji" role="img" aria-label="單字圖片">${word[2]}</div><span class="picture-caption">LOOK &amp; CHOOSE</span></div>
       ${word[3] ? `<p class="clue"><span>✦ 小提示</span> <span class="clue-text" lang="en">${escapeHtml(word[3])}</span> <button type="button" class="inline-sound clue-sound" data-action="speak" data-value="${escapeHtml(word[3])}" aria-label="朗讀英文小提示">🔊</button></p>` : `<p class="clue muted">仔細看看圖片，選出正確的英文單字</p>`}
-      <div class="answers">${options}</div>${notice}
+      <div class="answers">${options}</div>${notice}${example}
     </section><aside class="side-column"><div class="card companion-card"><div class="section-kicker">YOUR COMPANION</div><div class="companion-stage">${avatarCanvas()}</div><strong>${escapeHtml(state.name)}，繼續加油！</strong><p>每一步都是一次新的發現。</p><div class="reward-mini"><span>已收集的獎勵</span><b>${state.rewards.length} / 3</b></div><div class="reward-icons">${state.rewards.length ? state.rewards.map(item => `<span title="${escapeHtml(item.name)}">${item.icon}</span>`).join("") : "<small>通過大關後解鎖 ✦</small>"}</div></div><div class="tip-card"><div class="tip-icon">♥</div><div><strong>記得深呼吸</strong><p>每個大關都有三次機會，慢慢想，勇敢選！</p></div></div></aside></div>`,
       `THE ADVENTURE · 0${state.level + 1} / 03`, ["暖身出發","探索世界","勇敢挑戰"][state.level], "看圖認識單字，一起朝下一個目標前進。");
   }
