@@ -73,3 +73,52 @@ window.WORD_BANK = [
     ["dangerous","危險的","⚠️","Something that can hurt you."]
   ]
 ];
+
+const EXAMPLE_SENTENCES = {
+  environment: "We should protect the environment.",
+  recycle: "We can recycle paper.",
+  pollution: "Pollution is bad for our planet.",
+  electricity: "We use electricity every day.",
+  temperature: "The temperature is high today.",
+  earthquake: "The earthquake shook the ground.",
+  typhoon: "The typhoon brought strong wind and rain.",
+  rainfall: "The rainfall was heavy last night.",
+  volunteer: "I volunteer at the animal shelter.",
+  neighbor: "My neighbor is very kind.",
+  community: "Our community is friendly.",
+  celebrate: "We celebrate her birthday.",
+  decorate: "We decorate the room together.",
+  protect: "We protect the trees.",
+  discover: "I want to discover new places.",
+  imagine: "I imagine a happy world.",
+  practice: "I practice English every day.",
+  prepare: "We prepare for the trip.",
+  invite: "I invite my friend to the party.",
+  borrow: "I borrow books from the library.",
+  return: "I return the book tomorrow.",
+  repair: "I can repair my bike.",
+  measure: "We measure the table.",
+  compare: "I compare the two pictures.",
+  journey: "Our journey was exciting.",
+  adventure: "We had a fun adventure.",
+  culture: "I learn about a new culture.",
+  tradition: "We have a family tradition.",
+  invention: "The invention changed our lives.",
+  information: "This information is helpful.",
+  experience: "It was a great experience.",
+  decision: "I made a good decision.",
+  opinion: "I respect your opinion.",
+  success: "Practice helps us find success.",
+  challenge: "I accept the challenge.",
+  courage: "She showed great courage.",
+  patient: "Please be patient.",
+  curious: "I am curious about space.",
+  generous: "My friend is generous.",
+  delicious: "The soup is delicious.",
+  comfortable: "This chair is comfortable.",
+  dangerous: "That road is dangerous."
+};
+
+window.WORD_BANK.forEach(level => level.forEach(word => {
+  word[4] = word[4] || EXAMPLE_SENTENCES[word[0]] || `I can see the ${word[0]}.`;
+}));

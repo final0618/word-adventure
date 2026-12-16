@@ -36,6 +36,14 @@ test("optional clues use English and do not reveal their answer", () => {
   }
 });
 
+test("every word has a simple English example sentence", () => {
+  for (const [english, , , , sentence] of bank.flat()) {
+    assert.ok(sentence, `missing example sentence for ${english}`);
+    assert.match(sentence, /^[A-Za-z ,.'!?-]+\.$/, english);
+    assert.ok(sentence.toLowerCase().includes(english), `example sentence does not use ${english}`);
+  }
+});
+
 test("wrong attempts are shared across questions; the third causes failure", () => {
   const state = freshState();
   const question = () => state.deck[state.level][state.question];

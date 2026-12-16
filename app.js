@@ -17,6 +17,14 @@
   let draft = { name: "", avatar: defaultAvatar() };
   let reviewFrom = null;
   let toastTimer;
+  const musicButton = document.getElementById("music-toggle");
+  const musicNotes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23, 261.63, 329.63, 392, 523.25, 440, 392, 349.23, 293.66];
+  let musicContext = null;
+  let musicGain = null;
+  let musicTimer = null;
+  let musicStep = 0;
+  let musicEnabled = false;
+  let musicStarting = false;
 
   function notify(message) {
     toast.textContent = message;
@@ -456,6 +464,75 @@
     window.speechSynthesis.speak(utterance);
   }
 
+  function setMusicEnabled(enabled) {
+    musicEnabled = enabled;
+    musicButton.textContent = enabled ? "♫ 音樂播放中" : "♫ 開啟音樂";
+    musicButton.setAttribute("aria-pressed", String(enabled));
+    musicButton.setAttribute("aria-label", enabled ? "關閉背景音樂" : "播放背景音樂");
+  }
+
+  function playMusicNote(frequency, startAt, duration, volume) {
+    const oscillator = musicContext.createOscillator();
+    const noteGain = musicContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    noteGain.gain.setValueAtTime(0.0001, startAt);
+    noteGain.gain.exponentialRampToValueAtTime(volume, startAt + 0.04);
+    noteGain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    oscillator.connect(noteGain);
+    noteGain.connect(musicGain);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration + 0.02);
+  }
+
+  function playMusicStep() {
+    const note = musicNotes[musicStep % musicNotes.length];
+    const startAt = musicContext.currentTime;
+    playMusicNote(note, startAt, 0.42, 0.55);
+    if (musicStep % 4 === 0) playMusicNote(note / 2, startAt, 1.5, 0.2);
+    musicStep++;
+  }
+
+  async function toggleMusic() {
+    if (musicStarting) return;
+    if (musicEnabled) {
+      clearInterval(musicTimer);
+      musicTimer = null;
+      musicGain.gain.setTargetAtTime(0, musicContext.currentTime, 0.08);
+      setMusicEnabled(false);
+      return;
+    }
+
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) {
+      notify("此瀏覽器不支援背景音樂播放。");
+      return;
+    }
+
+    musicStarting = true;
+    musicButton.disabled = true;
+    try {
+      if (!musicContext) {
+        musicContext = new AudioContextConstructor();
+        musicGain = musicContext.createGain();
+        musicGain.gain.value = 0;
+        musicGain.connect(musicContext.destination);
+      }
+      await musicContext.resume();
+      musicGain.gain.setTargetAtTime(0.12, musicContext.currentTime, 0.08);
+      musicStep = 0;
+      setMusicEnabled(true);
+      playMusicStep();
+      musicTimer = setInterval(playMusicStep, 480);
+    } catch (error) {
+      console.error("無法播放背景音樂", error);
+      notify("背景音樂無法播放，請檢查瀏覽器的音訊設定。");
+    } finally {
+      musicStarting = false;
+      musicButton.disabled = false;
+    }
+  }
+
   function downloadCertificate() {
     const canvas = document.createElement("canvas");
     canvas.width = 1200; canvas.height = 800;
@@ -502,6 +579,9 @@
       state = { name, avatar: { ...draft.avatar }, screen: "playing", deck: Game.makeDeck(bank), level: 0, question: 0, mistakes: 0, wrongWords: [], rewards: [], rewardOptions: [], feedback: null };
     } else if (action === "answer") {
       Game.answer(state, value);
+      if (state.feedback && state.feedback.selected === value) {
+        speak(`${value}. ${wordFor(value)[4]}`);
+      }
     } else if (action === "retry") {
       state.feedback = null;
     } else if (action === "next") {
@@ -524,6 +604,7 @@
     render();
   });
 
+  musicButton.addEventListener("click", toggleMusic);
   load();
   render();
 })();
