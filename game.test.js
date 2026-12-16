@@ -10,7 +10,7 @@ function freshState() {
   return {
     screen: "playing", deck: Game.makeDeck(bank), level: 0, question: 0,
     mistakes: 0, wrongWords: [], rewards: [], rewardOptions: [], feedback: null,
-    avatar: { preset: "custom" }
+    avatar: { preset: "custom" }, spokenSentences: []
   };
 }
 
@@ -37,11 +37,27 @@ test("optional clues use English and do not reveal their answer", () => {
 });
 
 test("every word has a simple English example sentence", () => {
+  const sentences = new Set();
   for (const [english, , , , sentence] of bank.flat()) {
     assert.ok(sentence, `missing example sentence for ${english}`);
     assert.match(sentence, /^[A-Za-z ,.'!?-]+\.$/, english);
     assert.ok(sentence.toLowerCase().includes(english), `example sentence does not use ${english}`);
+    assert.ok(!sentences.has(sentence.toLowerCase()), `duplicate example sentence: ${sentence}`);
+    sentences.add(sentence.toLowerCase());
   }
+});
+
+test("spoken examples are normalized and only recorded once per run", () => {
+  const state = freshState();
+  assert.equal(Game.recordSpokenSentence(state.spokenSentences, "The cat is kind."), true);
+  assert.equal(Game.recordSpokenSentence(state.spokenSentences, "  THE CAT IS KIND. "), false);
+  assert.deepEqual(state.spokenSentences, ["the cat is kind."]);
+});
+
+test("legacy saves receive an empty spoken-sentence history", () => {
+  const state = { screen: "playing" };
+  Game.prepareSpokenSentences(state);
+  assert.deepEqual(state.spokenSentences, []);
 });
 
 test("wrong attempts are shared across questions; the third causes failure", () => {

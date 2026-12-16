@@ -53,6 +53,7 @@
           !["playing", "reward", "failed", "complete"].includes(parsed.screen)) {
         throw new Error("存檔格式不正確");
       }
+      Game.prepareSpokenSentences(parsed);
       state = parsed;
     } catch (error) {
       console.error("無法讀取遊戲進度", error);
@@ -576,11 +577,12 @@
     } else if (action === "start") {
       const name = draft.name.trim();
       if (!name) { notify("請先幫探險家取個名字！"); document.getElementById("player-name").focus(); return; }
-      state = { name, avatar: { ...draft.avatar }, screen: "playing", deck: Game.makeDeck(bank), level: 0, question: 0, mistakes: 0, wrongWords: [], rewards: [], rewardOptions: [], feedback: null };
+      state = { name, avatar: { ...draft.avatar }, screen: "playing", deck: Game.makeDeck(bank), level: 0, question: 0, mistakes: 0, wrongWords: [], rewards: [], rewardOptions: [], feedback: null, spokenSentences: [] };
     } else if (action === "answer") {
       Game.answer(state, value);
       if (state.feedback && state.feedback.selected === value) {
-        speak(`${value}. ${wordFor(value)[4]}`);
+        const sentence = wordFor(value)[4];
+        speak(Game.recordSpokenSentence(state.spokenSentences, sentence) ? `${value}. ${sentence}` : value);
       }
     } else if (action === "retry") {
       state.feedback = null;

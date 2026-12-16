@@ -65,6 +65,25 @@
     return shuffle(choices, random);
   }
 
+  function prepareSpokenSentences(state) {
+    if (state.spokenSentences === undefined) state.spokenSentences = [];
+    if (!Array.isArray(state.spokenSentences) ||
+        !state.spokenSentences.every(sentence => typeof sentence === "string" && sentence.trim())) {
+      throw new Error("例句播放紀錄格式不正確。");
+    }
+    state.spokenSentences = state.spokenSentences.map(sentence => sentence.trim().toLowerCase());
+  }
+
+  function recordSpokenSentence(spokenSentences, sentence) {
+    if (!Array.isArray(spokenSentences) || typeof sentence !== "string" || !sentence.trim()) {
+      throw new Error("例句播放紀錄或句子格式不正確。");
+    }
+    const normalized = sentence.trim().toLowerCase();
+    if (spokenSentences.includes(normalized)) return false;
+    spokenSentences.push(normalized);
+    return true;
+  }
+
   function answer(state, selected) {
     if (state.screen !== "playing" || state.feedback) return;
     const question = state.deck[state.level][state.question];
@@ -105,7 +124,7 @@
     }
   }
 
-  const api = { REWARDS, MIYA_REWARDS, shuffle, makeDeck, rewardChoices, answer, advance, claim };
+  const api = { REWARDS, MIYA_REWARDS, shuffle, makeDeck, rewardChoices, prepareSpokenSentences, recordSpokenSentence, answer, advance, claim };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Game = api;
 })(typeof window !== "undefined" ? window : globalThis);
