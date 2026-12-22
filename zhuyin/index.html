@@ -26,6 +26,13 @@ label .dual{max-width:calc(100% - 36px)}.left label:has(:checked) .dual{text-dec
 .copy h1 em{font-style:normal;color:#b42663}.brand{line-height:1.2}
 @media(max-width:920px){.hero .miya{height:80%;right:16%}}
 @media(max-width:680px){.hero .miya{width:145px;height:202px;right:calc(50% - 36px);bottom:7px}header .portrait{width:37px;height:37px}header .brand{font-size:14px}header .brand [lang=en]{font-size:12px}header{gap:3px;font-size:14px}header button{padding:7px}.hero>svg{right:0}.copy{padding-bottom:224px}.party .guest{width:104px}}
+.subjects{display:flex;gap:12px;margin:0 0 20px}.subjects button{flex:1;background:#ffe1eb}.subjects button+button{background:#bdf2e4}.isle{max-width:890px;margin:auto;text-align:center;background:white;padding:clamp(12px,3vw,30px);border-radius:28px;box-shadow:0 5px #dde7f4}.isle nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:18px}.isle small{display:block;font:500 15px/1.55 sans-serif;margin:5px 0}.shore{background:linear-gradient(#c2edff 65%,#6ed3d9 65%,#b9f4ee 83%,#ffedb6 84%);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:16px 8px;gap:15px}.shore .miya{flex:none}.shore h1{font-size:clamp(24px,4vw,38px)}.trail,.ebox{display:grid;gap:14px;margin:22px auto;grid-template-columns:repeat(2,1fr)}.trail{grid-template-columns:repeat(3,1fr);background:repeating-radial-gradient(ellipse at 0 0,#a5e8f1,#cdf7fa 20px,#b2eef5 23px);border-radius:25px;padding:22px 12px 32px}.trail button{border-radius:46%;box-shadow:0 6px #eab975,0 10px #61cdd3;background:#fff1b9;padding:14px 6px}.trail button:nth-child(2){transform:translateY(12px);background:#cff8bd}.trail button:last-child{background:#ffe0e3}.ebox button{background:#e6f6ff}.ebox button:nth-child(4n+2),.ebox button:nth-child(4n+3){background:#fff0d9}.isle p{margin:17px 0}.isle button{font-family:inherit}.isle table{width:100%;font-size:16px;border-collapse:collapse}.isle td{border-bottom:1px solid #deeafb;padding:6px 0}.isle tr:nth-child(even){background:#edf8ff}.isle input,.isle audio{max-width:100%;width:auto;height:auto}.pictures{display:flex;justify-content:center;gap:10px}.pictures button,.symbol{font-size:clamp(38px,7vw,70px);background:#edf9ff}.pictures button{padding:10px;flex:1}.keys button{width:9.5%;max-width:61px;font-size:22px;padding:9px 0;margin:4px .24%;border-radius:9px;background:#e6efff}#typed{font:bold 30px monospace;min-height:44px;overflow-wrap:anywhere}.house{height:285px;max-width:580px;margin:auto;position:relative;border-radius:24px;background:linear-gradient(transparent 68%,#fff 68% 71%,#f7ce9c 71%),repeating-linear-gradient(90deg,#ffe6e6,#ffe6e6 26px,#fff1eb 26px,#fff1eb 52px);overflow:hidden}.house:before{content:"☁️";background:#bdeaff;border:7px solid white;position:absolute;right:9%;top:10%;padding:10px;font-size:32px;border-radius:48px 48px 0 0}.house .miya{position:absolute;bottom:20px;height:200px;width:132px;left:calc(50% - 66px)}.decor{position:absolute;font-size:clamp(36px,7vw,60px)}.decor0{left:3%;bottom:16%}.decor1{left:21%;bottom:1%;z-index:2}.decor2{top:10%;left:10%}.decor3{bottom:12%;right:9%;transform:scale(1.4)}.decor4{bottom:0;right:0}.decor5{top:0;left:40%}
+.miya{position:relative}.miya:not(.portrait):after,.miya:not(.portrait):before{position:absolute;content:'';inset:0;background:inherit;pointer-events:none}
+.miya:not(.portrait):before{clip-path:polygon(25% 28%,42% 32%,47% 38%,57% 40%,54% 59%,59% 62%,63% 62%,65% 92%,31% 94%,26% 91%,29% 67%,19% 49%)}body[data-look="1"] .miya:before{filter:hue-rotate(237deg)}body[data-look="2"] .miya:before{filter:hue-rotate(58deg)}body[data-look="3"] .miya:before{filter:hue-rotate(293deg)}
+body:not([data-look="0"]) .miya:not(.portrait):after{inset:0 auto auto 17%;font-size:clamp(23px,3vw,38px);background:none;transform:rotate(-22deg);line-height:1}body[data-look="1"] .miya:not(.portrait):after{content:"👑"}body[data-look="2"] .miya:not(.portrait):after{content:"🌻"}body[data-look="3"] .miya:not(.portrait):after{content:"🌟"}body .hero .miya{position:absolute}body .miya:not(.portrait):after{background:none}body[data-look="0"] .miya:after{display:none}body:not([data-look="0"]) .miya:not(.portrait):before{z-index:0}
+@media(max-width:600px){.isle button{font-size:15px;padding:9px 5px}.isle nav{font-size:14px}.trail{gap:6px;padding:14px 5px 25px}.trail button{font-size:12px;border-radius:24px}.trail small{font-size:12px}.pictures button{font-size:36px}.keys button{font-size:18px;padding:11px 0}.shore{font-size:14px;gap:0}.shore .miya{width:75px;height:112px}.isle table{font-size:13px}.subjects button{font-size:15px;padding:10px 3px}.ebox{gap:10px}}
+.cloudForm input{display:block;width:min(340px,95%);height:46px;margin:5px auto;padding:8px;border-radius:10px;border:1px solid #7491bf;font:inherit}.cloudForm button{margin:8px}
+.miya:not(.portrait):before{clip-path:polygon(25% 28%,39% 32%,43% 37%,50% 38%,54% 40%,51% 46%,48% 49%,45% 54%,46% 58%,48% 60%,51% 62%,59% 63%,62% 68%,65% 92%,31% 94%,26% 91%,29% 67%,19% 49%)}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
@@ -71,7 +78,7 @@ label .dual{max-width:calc(100% - 36px)}.left label:has(:checked) .dual{text-dec
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球<span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級國語　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球<span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <script>
 const lessons=['比一比','小路','擁抱'], chapter=['第五課','第六課','閱讀階梯']
 const raw=[`比一比|ㄅㄧˇ ㄧˋ ㄅㄧˇ|拿兩支筆來＿，哪支長？
@@ -128,7 +135,7 @@ const get=id=>document.getElementById(id),app=get('app'),key='hedgeTW1'
 let d={stars:[],miss:[],jobs:[],total:0,correct:0},pool,mode,n,wrong,done,lvl
 try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
 function save(){get('stars').innerText='★ '+d.stars.length+' / 48';try{localStorage.setItem(key,JSON.stringify(d))}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
-function show(s){if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save()}
+function show(s){EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save()}
 const list=l=>bank.filter(b=>l===3?d.miss.includes(b.w):b.l===l),count=l=>list(l).filter(x=>d.stars.includes(x.w)).length
 const bar=(a,b)=>`<div class="bar"><div style="width:${100*a/b}%"></div></div>`
 const use=(id,x,y,k,c='white')=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${k})" color="${c}"/>`
@@ -139,7 +146,7 @@ function art(l){return `<svg viewBox="0 0 320 135" preserveAspectRatio="xMidYMid
 '<path fill="#8ecb86" d="M0 68Q76 22 158 65Q248 0 320 54V135H0"/><path fill="#bade72" d="M0 91Q186 34 320 106V135H0"/><path fill="#ffedbc" d="M160 59Q234 77 164 94Q140 103 214 135H106Q78 105 155 87Q205 75 160 59"/>'+flowers(40,78,.72)+flowers(220,84,.69),
 use('balloon',231,76,.78)+use('hedge',143,78,.71)][l]}</svg>`}
 function home(){unlock();let l=[0,1,2].find(l=>count(l)<list(l).length)??0
-show(`<div class="hero">${scene}<span class="miya" role="img" aria-label="MIYA"></span><div class="copy"><h1>和 <em>MIYA</em> 一起<br>收集詞語星星！<span lang="en">Collect word stars with MIYA!</span></h1><p>每回最多 5 題，答對就能摘星。</p><button class="green" onclick="start(${d.miss.length?3:l},0)">${d.miss.length?'複習錯題':'開始冒險'}　▶</button>${shortcut()}</div></div>
+show(`<div class="subjects"><button onclick="home()">國語森林<br>Mandarin</button><button onclick="EN.map()">🏝️ 英文冒險地圖<br>English Island</button></div><div class="hero">${scene}<span class="miya" role="img" aria-label="MIYA"></span><div class="copy"><h1>和 <em>MIYA</em> 一起<br>收集詞語星星！<span lang="en">Collect word stars with MIYA!</span></h1><p>每回最多 5 題，答對就能摘星。</p><button class="green" onclick="start(${d.miss.length?3:l},0)">${d.miss.length?'複習錯題':'開始冒險'}　▶</button>${shortcut()}</div></div>
 ${menu()}<div class="row section"><h2>我的冒險地圖</h2><button onclick="lesson(3)">錯題練習　${d.miss.length}</button></div><div class="grid">${lessons.map((a,l)=>`<button class="card" onclick="lesson(${l})">${art(l)}<div class="info"><small>${chapter[l]}</small><div class="row"><span style="font-size:25px">${a}</span><strong>★ ${count(l)} / ${list(l).length}</strong></div>${bar(count(l),list(l).length)}</div></button>`).join('')}</div>`)}
 const back='<button onclick="home()">‹ 回星球</button>'
 function lesson(l){let a=list(l);show(`<div class="box"><div class="row">${back}<h2>${lessons[l]||'錯題練習'}</h2></div>${a.length?`<div class="wrap"><button class="green" onclick="start(${l},0)">注音找詞</button><button class="green" onclick="start(${l},1)">句子填空</button></div><p>點詞卡聽讀音，★ 表示已經收集。</p><div class="wrap">${a.map(x=>`<button class="choice" style="width:auto;font-size:24px" onclick="say('${x.w}')">${d.stars.includes(x.w)?'★ ':''}${x.w}<br><small style="font-size:19px">${x.z}</small><span lang="en">${gloss[bank.indexOf(x)]}</span></button>`).join('')}</div>`:'<p>目前沒有錯題，去星球摘星吧！</p>'}<div id="voice"></div></div>`)}
@@ -155,7 +162,7 @@ function answer(btn){let x=pool[n],ok=btn.innerText===x.w;react(ok);if(!wrong){d
 if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;get('msg').scrollIntoView({block:'nearest'})}
 else{wrong=true;btn.classList.add('no');btn.disabled=true;if(!d.miss.includes(x.w))d.miss.push(x.w);get('msg').innerText='再試一次！提示　'+(mode?x.z:x.q);get('msg').scrollIntoView({block:'nearest'})}save()}
 function next(){if(++n<pool.length)return ask();earn();show(`<div class="box">${reward()}<h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===3&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
-function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 48 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">統計包含自行核對的聽寫。完成一回練習或首次勾選一項作業可得一顆蘋果。</p><h3>民國 115 年 12 月作業</h3><p class="small">按日期展開，完成後打勾。依照片整理，簡寫與頁碼請以原聯絡簿為準。12/16 兩張已合併。</p>${Object.entries(jobs).map(([day,t])=>{let tasks=[...t,'課文閱讀（範圍見原圖）'];return `<details><summary>12 月 ${day} 日　<span>${tasks.filter((_,i)=>d.jobs.includes(day+'-'+i)).length} / ${tasks.length}</span></summary>${tasks.map((s,i)=>`<label><input type="checkbox" ${d.jobs.includes(day+'-'+i)?'checked':''} onchange="checkjob(this,'${day}-${i}')"> ${s}</label>`).join('')}</details>`}).join('')}<p class="small">遊戲題目依課文紅框另編。語音使用裝置提供的中文朗讀，讀音以課本為準。</p></div>`)}
+function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()">☁ 家長同步 · Cloud</button><h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 48 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">統計包含自行核對的聽寫。完成一回練習或首次勾選一項作業可得一顆蘋果。</p><h3>民國 115 年 12 月作業</h3><p class="small">按日期展開，完成後打勾。依照片整理，簡寫與頁碼請以原聯絡簿為準。12/16 兩張已合併。</p>${Object.entries(jobs).map(([day,t])=>{let tasks=[...t,'課文閱讀（範圍見原圖）'];return `<details><summary>12 月 ${day} 日　<span>${tasks.filter((_,i)=>d.jobs.includes(day+'-'+i)).length} / ${tasks.length}</span></summary>${tasks.map((s,i)=>`<label><input type="checkbox" ${d.jobs.includes(day+'-'+i)?'checked':''} onchange="checkjob(this,'${day}-${i}')"> ${s}</label>`).join('')}</details>`}).join('')}<p class="small">遊戲題目依課文紅框另編。語音使用裝置提供的中文朗讀，讀音以課本為準。</p></div>`)}
 function checkjob(el,id){if(el.checked&&!d.claimed.includes(id)){d.claimed.push(id);d.fruit++}d.jobs=el.checked?[...d.jobs,id]:d.jobs.filter(s=>s!==id);save();let p=el.closest('details');p.querySelector('span').innerText=p.querySelectorAll(':checked').length+' / '+p.querySelectorAll('input').length}const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
 d.skin??=3;d.fruit??=0;d.feed??=0;d.rounds??=[0,0,0];d.claimed??=[]
 function avatar(i=d.skin,w=68){return `<svg class="guest" width="${w}" viewBox="-101 -106 200 188"><use href="#look${i}"/></svg>`}
@@ -211,7 +218,7 @@ function finish(){d.rounds[game]++;earn();show(`<div class="box">${reward()}<h1>
 const gloss="compare|inside the door|outside the door|what is there|different|morning|evening|prince|host|there is another|path|long|bloomed|white flower|red flower|walk on|toward|say|one flower|from|the other end|hedgehog|happy|afraid|dare not|come closer|thump, thump|soon after|little elephant|think|strong|should|it hurt so much that|marks what is acted on|raised a foot very high|injury|a moment|girl|cry under a tree|far|ask|balloon|stuck in|climb up|branch|take down|thank you|puncture".split('|')
 const uiEN=Object.fromEntries(`語文星球|Word Planet
 家長專區|Parents
-一年級國語 • 進度保存在這個瀏覽器|Grade 1 Mandarin • Progress is saved in this browser.
+一年級學習星球 • 進度保存在這個瀏覽器|Grade 1 Learning • Progress is saved in this browser.
 無法儲存，進度只保留到本頁關閉。|Saving unavailable. Progress will be lost when you close this page.
 每回最多 5 題，答對就能摘星。|Up to 5 questions. Earn a star for each new word!
 開始冒險|Start playing
@@ -355,6 +362,209 @@ const observer=new MutationObserver(records=>{
  for(const el of changes)if(el.isConnected)bilingual(el)
 })
 observer.observe(document.body,{childList:true,subtree:true})
+const EN=(()=>{
+const words=`favorite|最喜愛的|⭐|Blue is my favorite color.
+before|之前|⏪|Wash your hands before lunch.
+focus|專注|🎯|I focus on my work.
+learn|學習|📚|We learn at school.
+listen|聆聽|👂|Listen to the music.
+sing|唱歌|🎤|I sing a song.
+snore|打呼|😴|I snore when I sleep.
+rice|米飯|🍚|I eat rice.
+vegetables|蔬菜|🥦|I like vegetables.
+fruit|水果|🍎|I eat fruit every day.
+talk|說話|💬|We talk after class.
+rules|規則|📋|We follow the rules.
+break|休息、打破|⏸️|Let's take a break.
+cards|卡片|🃏|We play cards.
+friends|朋友|👭|We are good friends.
+touch|觸碰|👆|Touch your nose.
+everyone|每個人|👨‍👩‍👧‍👦|Everyone can play.
+noodles|麵條|🍜|I like noodles.
+write|寫|✍️|I write my name.
+outside|外面|🏕️|Let's play outside.
+ocean|海洋|🌊|The ocean is big.
+water|水|💧|I drink water.
+cold|寒冷的|🥶|The water is cold.
+breathe|呼吸|🌬️|Whales breathe air.
+black|黑色|⚫|My bag is black.
+white|白色|⚪|Snow is white.
+whale|鯨魚|🐋|A whale is big.
+meat|肉類|🥩|Lions eat meat.
+breakfast|早餐|🍳|I eat breakfast at home.
+lunch|午餐|🍱|We eat lunch at noon.`.split('\n').map((row,id)=>{const [w,z,p,s]=row.split('|');return {id,w,z,p,s}})
+const units=['🏫 School','🛝 Friends','🐳 Ocean'], dates=['11/09','11/16','11/23']
+const modes=['📖 Word Cards','🎧 Listen & Pick','🎙️ Repeat with MIYA','🧩 Missing Letter','🔤 Spelling','🏆 Weekly Test','📝 Paper Test','🌱 Extra Practice']
+const lessonsEn=[
+['Phonics','ship / chip · Which starts like shoe?','ship','chip'],['Phonics','Which starts like chair?','chip','ship'],['Phonics','Voiced th • like this','they','three'],['Phonics','Quiet th • like think','thumb','that'],['Long a','r__n 🌧️','ai','ay'],['Long a','pl__ 🛝','ay','ai'],['Vowels','The vowel in cat','a','e'],
+['Grammar','One cat, two _____.','cats','cates'],['Grammar','One box, three _____.','boxes','boxs'],['Grammar','One dish, two _____.','dishes','dishs'],['Grammar','Which can you count?','apples','rice'],['Grammar','Which is a non-count noun?','water','cards'],
+['Reading','Orcas are black and white. They live in the ocean. Where do orcas live?','In the ocean','In the forest'],['Reading','MIYA eats rice at noon. What does she eat for lunch?','rice','noodles'],
+['Writing','I like fruit ___ it is sweet.','because','but'],['Writing','Which sentence gives an opinion?','I like blue.','The bag is blue.'],
+['Science','Which is alive?','a tree','a rock'],['Science','What helps a plant grow?','sunlight','a toy'],['Science','Which part takes in water?','roots','flowers'],['Science','Where does a whale live?','in the ocean','in a tree'],
+['Math','7 and ___ make 10.','3','4'],['Math','12 and ___ make 20.','8','7'],['Math','Start at 14. Move 3 steps left.','11','17'],['Math','MIYA has 12 apples. She gives away 5. How many are left?','7','17']]
+const skins=['Sakura','Ocean Princess','Sunny Explorer','Star Fairy'], deco=['🪴','🧸','🖼️','🛋️','🌵','💡'],obj=['Plant','Teddy','Art','Sofa','Cactus','Lamp']
+const init=()=>({coins:0,owned:[0],wear:0,items:[],placed:[],wins:[],stats:{},minutes:0,date:day(),last:[],spoken:0})
+let e=d.en??=init(),unit=0,mode=0,round=[],idx=0,res=[],typed='',mistake=false,locked=false,current,opts,rec,url,serial=0,working=false,missing,displayMode=0,category=0
+const $=get,bi=(a,b)=>a+'<small>'+b+'</small>',btn=(s,fn,c='')=>'<button class="'+c+'" onclick="EN.'+fn+'">'+s+'</button>',pic=()=>'<span class="miya" role="img" aria-label="MIYA"></span>',stars=()=>e.coins+' 🪙'
+function outfit(){document.body.dataset.look=e.wear;save()}
+function stop(){serial++;if(rec){rec.stream.getTracks().forEach(t=>t.stop());if(rec.state==='recording')rec.stop();rec=null}if(url)URL.revokeObjectURL(url);url=null;working=false}
+function page(html,back='map()',title='English Island'){
+ show('<section class="isle" lang="en"><nav>'+btn('‹ '+(back==='exit()'?'Home':'Back'),back)+'<b>'+title+'</b><strong>'+stars()+'</strong></nav>'+html+'</section>');working=!!$('enTask')}
+function exit(){home()}
+function group(u){return words.slice(u*10,u*10+10)}
+function misses(){return words.filter(x=>Object.values(e.stats[x.id]||{}).some(q=>q[2]))}
+function due(){return words.filter(x=>Object.values(e.stats[x.id]||{}).some(q=>q[3]&&q[3]<=Date.now()))}
+function visits(u){return e.wins.filter(k=>k.startsWith(u+'-')).length}
+function map(){
+ if(day()!==e.date){e.date=day();e.minutes=0}
+ let t=Math.floor(e.minutes/60)
+ page(`<div class="shore">${pic()}<div><h1>MIYA’s English Island</h1>英文冒險地圖　·　${t} / 20 min<br>${t>=20?'Time for a break! 休息一下吧！':'Play a round to earn coins. 完成一回賺金幣。'}</div></div>
+ <div class="trail">${units.map((s,i)=>btn('<big>'+s+'</big><small>'+dates[i]+' · '+['學校','朋友','海洋'][i]+'</small>'+('★'.repeat(visits(i))||'☆')+' '+visits(i)+'/7','hub('+i+')')).join('')}</div>
+ <p>🏝️ 探險獎章 Island badges　${units.map((_,i)=>visits(i)>=3?['🏅','🏆','🐬'][i]:'🔒').join(' ')}<small>每島完成三種任務解鎖獎章，三島都能自由練習。<br>Try three missions per island to unlock each badge.</small></p>
+ <div class="ebox">${btn(bi('🎒 Review · '+misses().length,'錯題練習'),'review()')+btn(bi('⏰ Due · '+due().length,'間隔複習'),'review(1)')+btn(bi('🌱 Extra Practice','發音、文法、閱讀與跨科'),'extra()')+btn(bi('👗 Dress Up','MIYA 換裝'),'shop(0)')+btn(bi('🏡 My Home','MIYA 的家'),'shop(1)')+btn(bi('📊 Progress','英文學習紀錄'),'report()')}</div><p id="note"></p>`,'exit()')
+}
+function review(t=0){let a=t?due():misses();if(!a.length){$('note').textContent='All caught up! 目前沒有待複習單字。';return}
+ let x=a[0],k=+Object.keys(e.stats[x.id]).find(k=>t?e.stats[x.id][k][3]<=Date.now():e.stats[x.id][k][2]);unit=3;start(k,a.filter(y=>{let q=e.stats[y.id]?.[k];return q&&(t?q[3]<=Date.now():q[2])}).slice(0,5))}
+function hub(u){unit=u;page('<h2>'+units[u]+' · '+dates[u]+'</h2><p>Tap a word to hear it. 點單字聽美式發音。</p><div class="wrap">'+group(u).map(x=>btn(x.w,'voice('+x.id+')')).join('')+'</div><div class="ebox">'+modes.slice(0,7).map((s,i)=>btn(bi((e.wins.includes(u+'-'+i)?'✓ ':'')+s,['單字卡','聽音選圖','單字與句子跟讀','補字母','看中文拼字','英文聽寫模擬考','紙筆聽寫'][i]),'start('+i+')')).join('')+'</div><p id="audioMsg"></p><small>Tests · 10 words, answers at the end. 測驗共十題，最後一起對答案。</small>')}
+function extra(){page('<h2>延伸任務 · Extra Practice</h2><div class="ebox">'+['Phonics','Grammar','Reading','Writing','Science','Math'].map((s,i)=>btn(bi(s,['自然發音','文法','閱讀','寫作','科學','數學'][i]),'extend('+i+')')).join('')+'</div>')}
+function extend(i){category=i;unit=4;start(7,lessonsEn.filter(x=>x[0]===['Phonics','Grammar','Reading','Writing','Science','Math'][i]))}
+function speak(s,slow=false){
+ const err=()=>{if($('audioMsg'))$('audioMsg').textContent='English voice unavailable. 請開啟裝置英文語音或請家長協助。'}
+ if(!window.speechSynthesis)return err()
+ const api=window.speechSynthesis;api.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=slow?.52:.82;u.voice=api.getVoices().find(v=>v.lang==='en-US'&&v.localService)||null;u.onerror=a=>{if(!['canceled','interrupted'].includes(a.error))err()};api.speak(u)}
+function voice(id){speak(words[id].w)}
+function sound(k=0){speak(mode===7?current[1]:k===2?current.s:current.w,k===1)}
+const audio=()=>'<div class="wrap">'+btn('🔊 Listen','sound()')+btn('🐢 Slow','sound(1)')+'</div><small id="audioMsg"></small>'
+async function record(){
+ if(rec?.state==='recording'){rec.stop();return}
+ let token=serial,el=$('mic')
+ el.disabled=true
+ try{
+ window.speechSynthesis?.cancel()
+ if(!window.MediaRecorder)throw Error()
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(token!==serial){stream.getTracks().forEach(t=>t.stop());return}
+ let r;try{r=new MediaRecorder(stream)}catch(a){stream.getTracks().forEach(t=>t.stop());throw a}
+ rec=r;let chunks=[]
+ r.ondataavailable=v=>chunks.push(v.data)
+ r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==serial)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));$('listenBack').src=url;$('listenBack').hidden=false;el.innerText='🎤 Record again 再錄一次'}
+ r.start();el.disabled=false;el.innerText='⏹ Stop 停止';setTimeout(()=>{if(r.state==='recording')r.stop()},12000)
+ }catch{if(token===serial){stop();el.innerText='Mic unavailable · 請直接跟讀';working=true}}
+}
+function start(m,a){mode=m;idx=0;res=[];round=a||mix(group(unit)).slice(0,m>=5?10:5);task()}
+function task(){
+ current=round[idx];let x=current;locked=mistake=false;typed=''
+ let w=x.w,z=x.z,part='',title=modes[mode],hint='<details><summary>中文提示 · Hint</summary>'+z+'</details>'
+ if(mode===0||mode===2)part='<div class="symbol">'+x.p+'</div><h1>'+w+'</h1>'+hint+audio()+'<p>'+x.s+'</p>'+btn('🔊 Sentence 例句','sound(2)')+(mode===2?'<p>Listen, then say the word and sentence. 聽完跟著念。</p><button id="mic" onclick="EN.record()">🎤 Record 錄音</button><br><audio id="listenBack" controls hidden></audio><small>Optional · 12 seconds, deleted on leaving this card. 自選錄音，換題即清除。</small>':'')+'<div class="wrap">'+btn(mode?'I said it! 我念完了':'Next 下一張','answer(1)','green')+'</div>'
+ if(mode===1){opts=mix([x,...mix(words.filter(y=>y!==x)).slice(0,2)]);part='<h2>Listen & pick a picture</h2>聽英文，選出圖片'+audio()+'<div class="pictures">'+opts.map((y,i)=>btn(y.p,'answer('+i+')')).join('')+'</div><details><summary>圖片提示 · Picture clues</summary>'+opts.map(y=>y.p+' '+y.z).join('　')+'</details>'}
+ if(mode===3){missing=Math.floor(Math.random()*w.length);opts=mix([w[missing],...mix([...'abcdefghijklmnopqrstuvwxyz'].filter(c=>c!==w[missing])).slice(0,2)]);part='<h1>'+w.slice(0,missing)+'_'+w.slice(missing+1)+'</h1>'+audio()+'<div class="wrap">'+opts.map((s,i)=>btn(s,'answer('+i+')')).join('')+'</div>'}
+ if(mode===4||mode===5)part=(mode===4?'<h2>'+z+'</h2>'+audio():audio())+'<div id="typed">_</div><div class="keys">'+['qwertyuiop','asdfghjkl','zxcvbnm'].map(row=>'<div>'+[...row].map(c=>btn(c,"keyIn(\x27"+c+"\x27)")).join('')+'</div>').join('')+'</div><div class="wrap">'+btn('⌫','keyIn(0)')+btn(mode===5?'Submit 送出':'Check 檢查','answer(0)','green')+'</div>'
+ if(mode===6)part=audio()+'<p>Write word #'+(idx+1)+' on paper.<br>請在紙上寫下第 '+(idx+1)+' 個單字。</p>'+btn('Done 寫好了','answer(1)','green')
+ if(mode===7){opts=mix(x.slice(2));part='<h2>'+x[1]+'</h2>'+audio()+'<div class="wrap">'+opts.map((s,i)=>btn(s,'answer('+i+')')).join('')+'</div>'}
+ page('<div id="enTask">'+(idx+1)+' / '+round.length+bar(idx,round.length)+'<div id="parts">'+part+'</div><p id="response" role="status"></p></div>',unit<3?'hub('+unit+')':unit===4?'extra()':'map()',title);working=true
+ if([1,2,5,6].includes(mode))sound()
+}
+function keyIn(c){if(locked)return;typed=c?(typed+c).slice(0,18):typed.slice(0,-1);$('typed').textContent=typed||'_'}
+document.addEventListener('keydown',v=>{if(!working||locked||![4,5].includes(mode)||v.ctrlKey||v.altKey||v.metaKey)return
+ if(/^[a-z]$/i.test(v.key))keyIn(v.key.toLowerCase());else if(v.key==='Backspace')keyIn(0);else if(v.key==='Enter'){v.preventDefault();answer(0)}})
+function score(x,m,ok){
+ const stats=e.stats[x.id]??={},q=stats[m]??=[0,0,false,0,0];q[0]++;if(ok)q[1]++;q[2]=!ok;q[4]=ok?Math.min(4,q[4]+1):0;q[3]=Date.now()+[1,1,3,7,14][q[4]]*86400000;save()}
+function answer(i){
+ if(locked)return
+ const x=current,r=$('response');if(mode===5&&!typed){r.textContent='Type your answer first. 請先輸入拼字。';return}
+ let ok=mode===1?opts[i]===x:mode===3?opts[i]===x.w[missing]:[4,5].includes(mode)?typed===x.w:mode===7?opts[i]===x[2]:true
+ if(!mistake&&[1,3,4].includes(mode))score(x,mode===5?4:mode,ok)
+ if(!ok&&mode!==5){mistake=true;r.innerHTML='Try again! 再試一次<br>'+(mode===7?'🔎 '+x[2]:x.p+' '+x.z+(mode===1?'':' · '+x.w));if(mode===4)typed=$('typed').textContent='';return}
+ locked=true;res.push({x,ok:ok&&!mistake,typed})
+ if([0,2,5,6].includes(mode)){advance();return}
+ $('parts').inert=true
+ r.innerHTML='★ Correct! 答對了！ '+(mode===7?x[2]:x.w+' · '+x.z)+'<br><br>'+btn('Next 下一題','advance()','green');r.scrollIntoView({block:'nearest'})
+}
+function advance(){if(++idx<round.length)return task()
+ if(mode===6)return page('<h2>Check on paper · 核對聽寫</h2>勾選寫對的字。Tick each correct word.'+round.map((x,i)=>'<label><input class="paper" type="checkbox">'+(i+1)+'. '+x.w+'</label>').join('')+btn('Finish 完成','mark()','green'))
+ finish()}
+function mark(){document.querySelectorAll('.paper').forEach((el,i)=>{res[i].ok=el.checked;score(round[i],4,el.checked)});finish()}
+function finish(){
+ if(mode===5)res.forEach(r=>score(r.x,4,r.ok));let total=res.filter(r=>r.ok).length
+ if(mode===2)e.spoken+=round.length
+ if(unit<3&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
+ if([5,6].includes(mode))e.last=[{date:day(),unit,total,mode},...e.last].slice(0,10)
+ e.coins+=5;earn()
+ page('<h2>Round complete! 完成一回</h2>'+pic()+'<h2>+5 🪙　+1 🍎</h2>'+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn('Map 地圖','map()','green')+btn('Dress Up 換裝','shop(0)')+btn('Home 小屋','shop(1)')+'</div>')
+}
+function shop(room){
+ const labels=room?obj:skins,owned=room?e.items:e.owned,active=i=>room?e.placed.includes(i):e.wear===i
+ page('<div class="house">'+e.placed.map(i=>'<span class="decor decor'+i+'">'+deco[i]+'</span>').join('')+pic()+'</div><p>Earn 5 coins per round. 每回獲得 5 金幣。</p><div class="ebox">'+labels.map((s,i)=>btn((room?deco[i]:['🌸','🌊','🌻','🧚'][i])+' '+s+'<small>'+(owned.includes(i)?active(i)?room?'Put away 收起':'Wearing 穿著中':room?'Place 擺放':'Wear 穿上':'Buy 購買 · '+(room?5:10)+' 🪙')+'</small>','buy('+room+','+i+')',active(i)?'pick':'')).join('')+'</div><p id="note"></p>'+btn(room?'Dress Up 換裝':'My Home 小屋','shop('+(1-room)+')'),'map()',room?'MIYA’s Home 小屋':'Dress Up 換裝')}
+function buy(room,i){let a=room?e.items:e.owned,c=room?5:10
+ if(!a.includes(i)){if(e.coins<c){$('note').innerText='Play more rounds to earn coins. 再玩幾回賺金幣！';return}a.push(i);e.coins-=c}
+ if(room)e.placed=e.placed.includes(i)?e.placed.filter(j=>j!==i):e.placed.concat(i);else e.wear=i
+ outfit();shop(room)}
+function report(){
+ page('<h2>English · 英文學習紀錄</h2><p>跟讀完成 '+e.spoken+' 次 · Repetitions (self-reported)<br>待複習 Review · '+(misses().map(x=>x.w).join(', ')||'—')+'</p><h3>測驗紀錄 · Tests</h3>'+e.last.map(q=>q.date+' '+units[q.unit]+' '+(q.mode===6?'📝':'🔊')+' '+q.total+'/10').join('<br>')+'<table><tr><th>Word<br>單字</th><th>Listen<br>聽力</th><th>Letter<br>補字</th><th>Spell<br>拼寫</th></tr>'+words.map(x=>'<tr><td>'+x.w+'</td>'+[1,3,4].map(k=>{const q=e.stats[x.id]?.[k];return '<td>'+(q?(q[2]?'🔁':'')+q[1]+'/'+q[0]:'—')+'</td>'}).join('')+'</tr>').join('')+'</table><p>首次答對／總題數，含紙本自評。First tries, including paper self-checks.</p>'+btn('Export 匯出英文進度','backup()')+'<label>Import 匯入英文進度<input type="file" accept=".json" onchange="EN.restore(this)"></label><p id="note"></p>')
+}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({miyaEnglish:1,data:e})],{type:'application/json'}));a.download='MIYA-English-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function valid(v){try{const num=n=>Number.isSafeInteger(n)&&n>=0,ids=(arr,n)=>Array.isArray(arr)&&arr.every(i=>num(i)&&i<n)
+return !(![v.coins,v.wear,v.spoken,v.minutes].every(num)||!ids(v.owned,4)||!v.owned.includes(v.wear)||!ids(v.items,6)||!ids(v.placed,6)||!v.wins.every(s=>typeof s==='string'&&/^[012]-[0-6]$/.test(s))||!v.last.every(q=>typeof q.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.date)&&num(q.total)&&num(q.unit)&&q.unit<3)||!Object.values(v.stats).every(s=>Object.entries(s).every(([k,q])=>['1','3','4'].includes(k)&&Array.isArray(q)&&[q[0],q[1],q[3],q[4]].every(num)&&q[4]<=4)))}catch{return false}}
+async function restore(el){try{let x=JSON.parse(await el.files[0].text()),v=x.data
+if(x.miyaEnglish!==1||!valid(v))throw Error()
+if(confirm('Replace English progress? 取代本機英文進度？')){e=d.en=v;outfit();report()}
+}catch{$('note').textContent='Invalid backup 無法讀取備份'}}
+setInterval(()=>{if(working&&!document.hidden){if(day()!==e.date){e.minutes=0;e.date=day()}e.minutes+=10;save();if(e.minutes===1200){$('enTask')?.insertAdjacentHTML('afterbegin','<p>20 minutes! 休息一下吧！</p>')}}},10000)
+outfit()
+return {valid,sync(){e=d.en;wear(d.skin);outfit()},map,exit,stop,hub,start,extra,extend,voice,sound,record,answer,keyIn,advance,mark,shop,buy,report,backup,restore,review}
+})()
+const Cloud=(()=>{
+const base='https://ssgfuriodxrhpowwxdwz.supabase.co',pub='sb_publishable_FVq71znbi6S_zvKSVtc0IQ_oUveVyky',path='/rest/v1/miya_saves'
+let session=null,row=null,pending=false,known=null
+async function api(url,method='GET',body){
+ let headers={apikey:pub,'Content-Type':'application/json'}
+ if(session)headers.Authorization='Bearer '+session.access_token
+ if(url.startsWith(path))headers.Prefer='return=representation'
+ const r=await fetch(base+url,{method,headers,body:body&&JSON.stringify(body),cache:'no-store'})
+ if(!r.ok){if(r.status===401)session=null
+ throw Error(r.status===429?'稍後再試 · Try later':r.status===409?'已有存檔，請重新讀取 · Reload first':r.status===400||r.status===422?'請確認信箱、密碼及驗證狀態。Check email, password and verification.':'無法同步，請檢查網路或重新登入。Check connection or sign in again.')}
+ return r.status===204?null:r.json()}
+function open(){
+ show('<div class="box"><div class="row"><button onclick="parents()">‹ Parents 家長</button><b>☁️ 家長同步 · Cloud</b></div><p>只同步學習進度與獎勵，不上傳錄音或照片。<br>Progress and rewards only. No recordings or photos.</p>'+(session?
+ '<p id="stamp"></p><button onclick="Cloud.run(3)">↓ 下載至本機 · Download</button> <button onclick="Cloud.run(4)">↑ 上傳至雲端 · Upload</button><p>先在原裝置上傳，再用同一帳號在另一台下載。<br>Upload first, then download on your other device.</p><button onclick="Cloud.run(2)">重新讀取 · Refresh</button> <button onclick="Cloud.run(5)">登出 · Sign out</button>':
+ '<form class="cloudForm" onsubmit="event.preventDefault();Cloud.run(0)"><label>家長信箱 · Parent email<input required type="email" autocomplete="email" id="mail"></label><label>密碼 · Password<input required minlength="8" autocomplete="current-password" type="password" id="pw"></label><button class="green">登入 · Sign in</button> <button type="button" onclick="Cloud.run(1)">註冊 · Sign up</button></form><p>密碼至少 8 碼。首次註冊請先點信中連結，再回這裡登入。<br>Use 8+ characters. Verify your email, then return here to sign in.</p>')+'<p id="cloudMsg" role="status"></p><small>登入只在本頁有效。登出後裝置仍保留本機進度。<br>Page-only sign-in. Local progress stays after sign-out.</small></div>')
+ if(session)get('stamp').textContent=row?'☁️ '+new Date(row.updated_at).toLocaleString()+' · v'+row.version:'尚無雲端存檔 · No save yet'
+}
+function validate(v){
+ let ints=(arr,limit)=>Array.isArray(arr)&&arr.every(x=>Number.isSafeInteger(x)&&x>=0&&x<=limit)
+ return v&&[v.stars,v.miss].every(a=>Array.isArray(a)&&a.every(w=>bank.some(x=>x.w===w)))&&[v.claimed,v.jobs].every(a=>Array.isArray(a)&&a.every(s=>typeof s==='string'&&/^\d+-\d+$/.test(s)))&&ints([v.total,v.correct,v.feed,v.fruit,v.daily??0],1e9)&&ints(v.rounds,1e9)&&ints([v.skin],10)&&ints(v.book,7)&&ints(v.fresh,7)&&EN.valid(v.en)
+}
+async function run(k){
+ if(pending)return
+ const msg=get('cloudMsg');msg.textContent='請稍候 · Please wait…';pending=true
+ try{
+ if(k===5){try{await api('/auth/v1/logout?scope=local','POST')}finally{session=row=known=null;open()}return}
+ if(k<2){
+ let email=get('mail').value.trim(),password=get('pw').value
+ if(!get('mail').form.reportValidity()){msg.textContent='';return}
+ let auth=await api(k?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email,password})
+ if(k&&!auth.access_token){msg.textContent='請查看信箱並完成驗證。Check your email to verify.';return}
+ session=auth;row=null;known=null;get('pw').value=''
+ }
+ if(k<3){row=(await api(path+'?select=progress,version,updated_at'))[0]||null;open();return}
+ if(k===3){
+ if(!row){msg.textContent='No save · 尚無存檔';return}
+ if(!validate(row.progress))throw Error('Incompatible save · 存檔格式不符')
+ if(!confirm('下載將取代這台裝置的國語、英文及獎勵紀錄。Replace all local progress?')){msg.textContent='';return}
+ d=structuredClone(row.progress);EN.sync();known=row.version
+ }else{
+ if(!validate(d))throw Error('Check local save · 請檢查本機紀錄')
+ if(row&&known!==row.version&&!confirm('雲端有其他進度。確定用本機全部進度取代？Replace the cloud save with local progress?')){msg.textContent='';return}
+ let updated=await api(path+(row?'?version=eq.'+row.version:''),row?'PATCH':'POST',{progress:d,version:(row?.version||0)+1,updated_at:new Date().toISOString()})
+ if(!updated.length)throw Error('雲端有新版，請重新讀取。Cloud changed. Refresh first.')
+ row=updated[0];known=row.version
+ }
+ open();get('cloudMsg').textContent='✓ 同步完成 · Saved'
+ }catch(err){if(!session&&get('stamp'))open();if(get('cloudMsg'))get('cloudMsg').textContent=err.message}
+ finally{pending=false}
+}
+return {open,run}
+})()
 
 home()
 </script></html>
