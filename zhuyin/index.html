@@ -1,6 +1,11 @@
 <!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIYA 的語文星球 | MIYA’s Word Planet</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7ff;color:#1b3563;font:17px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}button,select{cursor:pointer;font:inherit;font-weight:bold;border:0;border-radius:18px;background:white;color:inherit;padding:11px 18px;box-shadow:0 3px #d5dfff;touch-action:manipulation}button:hover{filter:brightness(.97);transform:translateY(-2px)}button:disabled{opacity:.55;cursor:default}main,header{width:min(1040px,93%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:20px 0;font-weight:900;font-size:21px}header button{font-size:16px}strong{color:#ae6000}svg{display:block}header svg{width:49px}.hero{position:relative;border-radius:32px;overflow:hidden;background:#c7eeff}.hero>svg{position:absolute;right:0;bottom:0;height:100%;min-width:100%}.copy{position:relative;padding:36px 5% 52px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(31px,4vw,48px);letter-spacing:2px;line-height:1.35}.green{background:#365ac8;color:white;box-shadow:0 5px #243b89;padding:13px 26px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card,.box{background:white;border:1px solid #dae6fb;border-radius:26px;padding:22px;box-shadow:0 5px #dbe4f7}.card{text-align:left;font-size:17px;overflow:hidden;padding:0}.card svg{width:100%}.info{padding:16px 20px 20px}.small,small{font-size:15px;color:#557264;font-weight:500}.bar{height:11px;border-radius:20px;background:#eef1e9;overflow:hidden;margin-top:14px}.bar div{background:#66bf76;height:100%}.section{margin:28px 0 16px}.section h2{margin:0}.box{max-width:790px;margin:10px auto 35px;text-align:center}.wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0}.choice{font-size:clamp(21px,3vw,32px);background:#fff8e7;min-height:85px;width:100%;box-shadow:0 4px #f2dfb4}.yes{background:#ccf6cf}.no{background:#ffe0cb}.question{font-size:clamp(26px,4vw,38px);margin:32px 0 20px;font-weight:bold}.big{font-size:46px;letter-spacing:4px}.left{text-align:left}label{display:block;padding:8px;cursor:pointer}input{width:21px;height:21px;vertical-align:middle;accent-color:#365ac8}label:has(:checked){color:#668777;text-decoration:line-through}details{padding:12px;border-bottom:1px solid #eee}summary{cursor:pointer;font-weight:bold}footer{text-align:center;padding:25px 0}#msg{margin:18px 0;font-size:20px}button{overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#f3f7ff;color:#1b3563;font:17px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}button,select{cursor:pointer;font:inherit;font-weight:bold;border:0;border-radius:18px;background:white;color:inherit;padding:11px 18px;box-shadow:0 3px #d5dfff;touch-action:manipulation}button:hover{filter:brightness(.97);transform:translateY(-2px)}button:disabled{opacity:1;cursor:default;color:#38485e;-webkit-text-fill-color:currentColor}main,header{width:min(1040px,93%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:20px 0;font-weight:900;font-size:21px}header button{font-size:16px}strong{color:#ae6000}svg{display:block}header svg{width:49px}.hero{position:relative;border-radius:32px;overflow:hidden;background:#c7eeff}.hero>svg{position:absolute;right:0;bottom:0;height:100%;min-width:100%}.copy{position:relative;padding:36px 5% 52px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(31px,4vw,48px);letter-spacing:2px;line-height:1.35}.green{background:#365ac8;color:white;box-shadow:0 5px #243b89;padding:13px 26px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card,.box{background:white;border:1px solid #dae6fb;border-radius:26px;padding:22px;box-shadow:0 5px #dbe4f7}.card{text-align:left;font-size:17px;overflow:hidden;padding:0}.card svg{width:100%}.info{padding:16px 20px 20px}.small,small{font-size:15px;color:#557264;font-weight:500}.bar{height:11px;border-radius:20px;background:#eef1e9;overflow:hidden;margin-top:14px}.bar div{background:#66bf76;height:100%}.section{margin:28px 0 16px}.section h2{margin:0}.box{max-width:790px;margin:10px auto 35px;text-align:center}.wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0}.choice{font-size:clamp(21px,3vw,32px);background:#fff8e7;min-height:85px;width:100%;box-shadow:0 4px #f2dfb4}.yes{background:#ccf6cf}.no{background:#ffe0cb}.question{font-size:clamp(26px,4vw,38px);margin:32px 0 20px;font-weight:bold}.big{font-size:46px;letter-spacing:4px}.left{text-align:left}label{display:block;padding:8px;cursor:pointer}input{width:21px;height:21px;vertical-align:middle;accent-color:#365ac8}label:has(:checked){color:#668777;text-decoration:line-through}details{padding:12px;border-bottom:1px solid #eee}summary{cursor:pointer;font-weight:bold;list-style:none;display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #365ac8}
+details[open]>summary::before{transform:rotate(90deg)}
+.left summary{justify-content:flex-start}
+summary .dual{min-width:0;max-width:calc(100% - 24px)}footer{text-align:center;padding:25px 0}#msg{margin:18px 0;font-size:20px}button{overflow-wrap:anywhere}
 @media(min-width:681px) and (max-width:910px){.hero>svg{height:78%;min-width:0}}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:14px}.card{display:flex;align-items:stretch}.card svg{width:35%;height:auto}.info{flex:1;padding:12px}.hero>svg{height:46%;min-width:0}.copy{padding:20px 6% 196px}.copy p{font-size:16px}.green{font-size:18px;padding:12px 18px}header{font-size:16px;padding:12px 0}header svg{width:35px}header button,.section button{padding:9px;font-size:14px}.row{gap:6px}.box{padding:16px}.choice{min-height:64px}.section h2{font-size:22px}}
 .games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.games button{font-size:19px;padding:12px 4px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffe1dd}.games button:nth-child(2){background:#ddf7ef}.games button:nth-child(3){background:#fff0cb}.games button:nth-child(4){background:#dfe7ff}.games svg{width:44px}.pair{display:grid;grid-template-columns:40% 1fr;gap:12px;margin:18px auto}.pair button{font-size:22px;padding:12px 4px;min-height:72px;background:#dbf1ff}.pair button:nth-child(even){background:#ffeaca;font-size:20px}.pair .pick,.pick{outline:4px solid #365ac8}.pair button:disabled{background:#ceffda;color:#164737;opacity:1}.orb{position:relative;width:29%;min-height:140px;border-radius:52% 52% 49% 49%;background:radial-gradient(ellipse at 28% 17%,#fff 3%,transparent 10%),linear-gradient(#ffe1df,#ff959c);font-size:26px;padding:12px 7px;box-shadow:inset -5px -8px #0001;margin-bottom:22px}.orb:nth-child(2){background:linear-gradient(#dbfaff,#69cdef)}.orb:nth-child(3){background:linear-gradient(#fff4bf,#ffc454)}.orb:after{content:"";position:absolute;left:50%;top:100%;height:24px;border-left:2px solid #809ac3}.orb.pop{animation:burst .35s forwards}@keyframes burst{to{transform:scale(1.15);opacity:0}}.skin{padding:10px;background:#edf7ff}.skin svg{width:110px}.pet{background:linear-gradient(#d0f1ff 70%,#aeeddc 70%);border-radius:25px;padding:16px;margin:18px 0}.pet svg{margin:auto}.guest{display:inline-block;vertical-align:middle;margin-right:8px}
 @media(max-width:760px){.games{grid-template-columns:repeat(2,1fr);gap:10px}.games button{font-size:16px;gap:3px}.games svg{width:34px}.orb{font-size:21px;min-height:120px}.pair button:nth-child(even){font-size:17px}.skin svg{width:70px}.skin{font-size:15px;padding:6px}}
@@ -47,6 +52,39 @@ body:not([data-look="0"]) .miya:not(.portrait):after{inset:0 auto auto 17%;font-
 @media(max-width:680px){.card .islandArt g:first-child{transform-origin:160px 68px;transform:scale(.56)}.card .islandArt{width:36%}.card .islandArt+.info{padding:10px 8px}}
 @media(max-width:390px){.card .islandArt g:first-child{transform:scale(.47)}}
 @media(max-width:340px){.card .islandArt g:first-child{transform:scale(.41)}}
+.choice:disabled:not(.yes):not(.no),.orb:disabled:not(.pop),.box button.green:disabled{background:#e6ecf4;color:#344764;box-shadow:0 3px #c6cfde}
+.choice.no:disabled{color:#762e15}.choice.yes:disabled,.letters button.yes{color:#13552b;background:#ccf6cf}
+button:disabled:hover{transform:none;filter:none}
+.isle button,.isle .keys button{min-width:48px;min-height:48px;font-size:18px}
+.isle button:not(.keys button){padding:11px 16px}
+.isle .pictures button{font-size:clamp(36px,7vw,70px);padding:8px}
+.isle .letters button{font:700 32px/1.2 Arial,sans-serif;min-width:66px;min-height:64px;background-color:#eef4ff}
+.isle .letters button.yes{background-color:#ccf6cf}
+#missingWord{font-family:Arial,sans-serif;letter-spacing:1px}
+#letterGap.filled{color:#137247;text-decoration:underline;text-underline-offset:5px}
+.isle .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 5px;margin:10px 0}
+.keys>div{display:contents}
+.isle .keys button{margin:0;padding:6px 0;font-size:22px;flex:0 0 calc((100% - 45px)/10)}
+@media(max-width:630px){.isle .keys button{flex:0 0 calc((100% - 30px)/7)}.isle button:not(.keys button){padding:10px 9px}.isle .ebox button{font-size:17px}.isle .pictures button{padding:4px}}
+@media(max-width:455px){.isle .keys button{flex:0 0 calc((100% - 20px)/5)}}
+@media(max-width:345px){.isle .keys button{flex:0 0 calc((100% - 15px)/4)}}
+.reviewStep{margin:12px 0!important;line-height:1.4;font-size:19px;font-weight:bold}
+.reviewStep p,.reviewStep h2{margin:5px 0}
+.reviewStep button{margin:10px auto 4px;display:block;min-width:155px;scroll-margin-block:20px;min-height:56px}
+.reviewStep button:focus-visible{outline:3px solid #102e63;outline-offset:4px}
+.answered .question{margin:12px 0;font-size:clamp(21px,3vw,30px)}
+.answered .wrap{margin:10px 0}
+.answered .choice{min-height:50px;font-size:24px;padding:6px}
+.answered #reaction svg{width:45px}
+.answered .keys,.answered #mic,.answered details,.answered #voice,.answered #audioMsg{display:none}
+.answered #typed{color:#146435}
+@media(max-height:820px),(max-width:680px){
+ .answered .wrap:has(.choice),.answered #stage:has(.orb),.answered #parts>.wrap:not(.letters){display:none}
+ .answered .question .big{font-size:24px!important}
+ .answered #reaction{display:none}
+ .answered .bar{margin-bottom:12px}
+ .answered .reviewStep{font-size:17px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
@@ -151,6 +189,23 @@ try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
 function save(){get('stars').innerText=englishActive?'🪙 '+d.en.coins:'★ '+d.stars.length+' / 48';try{localStorage.setItem(key,JSON.stringify(d))}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
 function show(s){EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save()}
 const list=l=>bank.filter(b=>l===3?d.miss.includes(b.w):b.l===l),count=l=>list(l).filter(x=>d.stars.includes(x.w)).length
+function completed(step,total,area){
+ const fill=app.querySelector('.bar > div')
+ if(fill)fill.style.width=(100*step/total)+'%'
+ if(!area)return
+ const panel=get(area)
+ if(!panel)return
+ panel.classList.add('reviewStep')
+ panel.closest('.box').classList.add('answered')
+ const next=panel.querySelector('button')
+ if(!next)return
+ next.focus({preventScroll:true})
+ requestAnimationFrame(()=>{
+  if(!next.isConnected)return
+  const rect=next.getBoundingClientRect()
+  if(rect.bottom>window.innerHeight-16||rect.top<0)next.scrollIntoView({block:'nearest',behavior:'instant'})
+ })
+}
 const bar=(a,b)=>`<div class="bar"><div style="width:${100*a/b}%"></div></div>`
 const use=(id,x,y,k,c='white')=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${k})" color="${c}"/>`
 const flowers=(x,y,k)=>use('flower',x,y,k)+use('flower',x+45*k,y+10*k,k*.8,'#ff7163')+use('flower',x+85*k,y-5*k,k)
@@ -183,11 +238,11 @@ const story=[[2,11],[1,25],[19,15],[14,26],[16,21],[8,24],[25,18],[1,21],[13,15]
 function ask(){wrong=false;let x=pool[n],a=list(x.l),idx=bank.indexOf(x)
 let picks=mode?(idx<21?others[idx]:story[x.i]).map(i=>a[i-1]):mix(a.filter(b=>b!==x&&(!mode||b.w.length===x.w.length))).slice(0,2)
 if(picks.length<2)picks=mix(a.filter(b=>b!==x&&b.w.length>1)).slice(0,2)
-show(`<div class="box"><div class="row">${back}<b>${lessons[x.l]}　${n+1} / ${pool.length}</b></div>${bar(n,pool.length)}<div id="reaction"></div><div class="question">${mode?'填入正確的詞<span lang="en">Choose the missing word</span>'+x.q:'找出這個詞'}${mode?'':'<div class="big" style="font-size:clamp(26px,5vw,44px)">'+x.z+'</div>'}</div><button onclick="say('${mode?x.q.replace('＿','空格'):x.w}')">♫ 聽一聽</button><div id="voice"></div><div class="wrap">${mix([x,...picks]).map(b=>`<button class="choice" onclick="answer(this)">${b.w}</button>`).join('')}</div><div id="msg">${avatar(d.skin,47)}MIYA 陪你一起選！</div></div>`)}
+show(`<div class="box"><div class="row">${back}<b>${lessons[x.l]}　${n+1} / ${pool.length}</b></div>${bar(n,pool.length)}<div id="reaction"></div><div class="question">${mode?'填入正確的詞<span lang="en">Choose the missing word</span>'+x.q:'找出這個詞'}${mode?'':'<div class="big" style="font-size:clamp(26px,5vw,44px)">'+x.z+'</div>'}</div><button onclick="say('${mode?x.q.replace('＿','空格'):x.w}')">♫ 聽一聽</button><div id="voice"></div><div class="wrap">${mix([x,...picks]).map(b=>`<button class="choice" onclick="answer(this)">${b.w}</button>`).join('')}</div><div id="msg">${avatar(d.skin,47)}史迪奇陪你一起選！</div></div>`)}
 function answer(btn){let x=pool[n],ok=btn.innerText===x.w;react(ok);if(!wrong){d.total++;if(ok){d.correct++;done++}}
-if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;get('msg').scrollIntoView({block:'nearest'})}
+if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;completed(n+1,pool.length,'msg')}
 else{wrong=true;btn.classList.add('no');btn.disabled=true;if(!d.miss.includes(x.w))d.miss.push(x.w);get('msg').innerText='再試一次！提示　'+(mode?x.z:x.q);get('msg').scrollIntoView({block:'nearest'})}save()}
-function next(){if(++n<pool.length)return ask();earn();show(`<div class="box">${reward()}<h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===3&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
+function next(){if(++n<pool.length)return ask();earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===3&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
 function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()">☁ 家長同步 · Cloud</button><h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 48 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">統計包含自行核對的聽寫。完成一回練習或首次勾選一項作業可得一顆蘋果。</p><h3>民國 115 年 12 月作業</h3><p class="small">按日期展開，完成後打勾。依照片整理，簡寫與頁碼請以原聯絡簿為準。12/16 兩張已合併。</p>${Object.entries(jobs).map(([day,t])=>{let tasks=[...t,'課文閱讀（範圍見原圖）'];return `<details><summary>12 月 ${day} 日　<span>${tasks.filter((_,i)=>d.jobs.includes(day+'-'+i)).length} / ${tasks.length}</span></summary>${tasks.map((s,i)=>`<label><input type="checkbox" ${d.jobs.includes(day+'-'+i)?'checked':''} onchange="checkjob(this,'${day}-${i}')"> ${s}</label>`).join('')}</details>`}).join('')}<p class="small">遊戲題目依課文紅框另編。語音使用裝置提供的中文朗讀，讀音以課本為準。</p></div>`)}
 function checkjob(el,id){if(el.checked&&!d.claimed.includes(id)){d.claimed.push(id);d.fruit++}d.jobs=el.checked?[...d.jobs,id]:d.jobs.filter(s=>s!==id);save();let p=el.closest('details');p.querySelector('span').innerText=p.querySelectorAll(':checked').length+' / '+p.querySelectorAll('input').length}const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
 d.skin??=3;d.fruit??=0;d.feed??=0;d.rounds??=[0,0,0];d.claimed??=[]
@@ -220,7 +275,7 @@ if(ok&&!d.stars.includes(x.w))d.stars.push(x.w);save()}
 function play(){
 wrong=false
 let x=pool[n],head=`<div class="box"><div class="row">${back}<b>${names[game]}</b><span id="reaction"><span class="miya portrait" role="img" aria-label="MIYA"></span></span></div>`
-if(game===1){let right=mix(pool);show(head+`<p id="hint">先選左邊的詞，再選右邊的注音。</p><div class="pair">${pool.map((b,i)=>`<button id="left${i}" onclick="pair(${i},false)">${b.w}</button><button id="right${pool.indexOf(right[i])}" onclick="pair(${pool.indexOf(right[i])},true)">${right[i].z}</button>`).join('')}</div><div id="action"></div></div>`);return}
+if(game===1){let right=mix(pool);show(head+`${bar(0,pool.length)}<p id="hint">先選左邊的詞，再選右邊的注音。</p><div class="pair">${pool.map((b,i)=>`<button id="left${i}" onclick="pair(${i},false)">${b.w}</button><button id="right${pool.indexOf(right[i])}" onclick="pair(${pool.indexOf(right[i])},true)">${right[i].z}</button>`).join('')}</div><div id="action"></div></div>`);return}
 let options=mix([x,...mix(list(x.l).filter(b=>b!==x)).slice(0,2)])
 show(head+`<p>${lessons[x.l]} · 第 ${n+1} / ${pool.length} 題</p>${bar(n,pool.length)}<h2 style="margin-top:18px">${game?'聽一聽，寫在紙上':'聽一聽，點氣球'}</h2><button class="green" onclick="listen()">♫ 播放詞語</button><p id="voice"></p><details><summary>沒聲音？看注音提示</summary>${x.z}</details><div id="stage">${game===0?`<div class="wrap">${options.map(b=>`<button class="orb" onclick="popWord(this)">${b.w}</button>`).join('')}</div>`:`<p style="margin:28px 0">這個詞有 ${x.w.length} 個字。</p><button onclick="reveal()">寫好了，對答案</button>`}</div><div id="action"></div></div>`)
 listen()}
@@ -229,17 +284,17 @@ function forward(){return `<button class="green" onclick="advance()">${n+1===poo
 function advance(){if(++n===pool.length)finish();else play()}
 function popWord(b){let x=pool[n],ok=b.innerText===x.w;logTry(x,ok,!wrong);b.disabled=true
 if(!ok){wrong=true;get('action').innerText='再試一次！ '+x.z;return}
-document.querySelectorAll('.orb').forEach(el=>el.disabled=true);b.classList.add('pop');get('action').innerHTML='<h2>★ '+x.w+'　'+x.z+'</h2>'+forward()}
+document.querySelectorAll('.orb').forEach(el=>el.disabled=true);b.classList.add('pop');get('action').innerHTML='<h2>★ '+x.w+'　'+x.z+'</h2>'+forward();completed(n+1,pool.length,'action')}
 function pair(i,r){let h=get('hint')
 if(!r){if(selected!==null)get('left'+selected).classList.remove('pick');selected=i;get('left'+i).classList.add('pick');h.innerText='找出「'+pool[i].w+'」的注音';return}
 if(selected===null){h.innerText='先點左邊的詞喔！';return}
 let x=pool[selected];logTry(x,selected===i,!failed.has(selected))
 if(selected!==i){failed.add(selected);h.innerText='再試試，注意聲調！';say(x.w);return}
 matched.add(i);get('left'+i).classList.remove('pick');get('left'+i).disabled=get('right'+i).disabled=true;selected=null;h.innerText='配對成功！ '+matched.size+' / '+pool.length
-if(matched.size===pool.length)finish()}
+completed(matched.size,pool.length);if(matched.size===pool.length)finish()}
 function reveal(){let x=pool[n];get('stage').innerHTML=`<div class="question">${x.w}</div><p>${x.z}</p><p>${x.q.replace('＿',x.w)}</p><div class="wrap"><button onclick="markWrite(false)">再練一次</button><button class="green" onclick="markWrite(true)">我寫對了</button></div>`}
-function markWrite(ok){logTry(pool[n],ok,true);get('stage').innerHTML='<p>'+(ok?'★ 寫對了！':'已放進錯題練習。請再寫一次「'+pool[n].w+'」。')+'</p>'+forward()}
-function finish(){d.rounds[game]++;earn();show(`<div class="box">${reward()}<h1>完成了！</h1><p>${game===2?'自己核對寫對':'第一次就答對'} ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)}
+function markWrite(ok){logTry(pool[n],ok,true);get('stage').innerHTML='<p>'+(ok?'★ 寫對了！':'已放進錯題練習。請再寫一次「'+pool[n].w+'」。')+'</p>'+forward();completed(n+1,pool.length,'stage')}
+function finish(){d.rounds[game]++;earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<h1>完成了！</h1><p>${game===2?'自己核對寫對':'第一次就答對'} ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)}
 
 const gloss="compare|inside the door|outside the door|what is there|different|morning|evening|prince|host|there is another|path|long|bloomed|white flower|red flower|walk on|toward|say|one flower|from|the other end|hedgehog|happy|afraid|dare not|come closer|thump, thump|soon after|little elephant|think|strong|should|it hurt so much that|marks what is acted on|raised a foot very high|injury|a moment|girl|cry under a tree|far|ask|balloon|stuck in|climb up|branch|take down|thank you|puncture".split('|')
 const uiEN=Object.fromEntries(`語文星球|Word Planet
@@ -259,7 +314,7 @@ const uiEN=Object.fromEntries(`語文星球|Word Planet
 裝置無法朗讀，請家長陪讀。|Audio unavailable. Ask a grown-up to read aloud.
 找出這個詞|Choose the matching word
 聽一聽|Listen
-MIYA 陪你一起選！|Choose a word with MIYA!
+史迪奇陪你一起選！|Choose a word with Stitch!
 看成果|See results
 下一題|Next
 過關了！|Level complete!
@@ -512,7 +567,7 @@ function task(){
  let w=x.w,z=x.z,part='',title=modes[mode],hint='<details><summary>中文提示 · Hint</summary>'+z+'</details>'
  if(mode===0||mode===2)part='<div class="symbol">'+x.p+'</div><h1>'+w+'</h1>'+hint+audio()+'<p>'+x.s+'</p>'+btn(dual('♫ 例句','Sentence'),'sound(2)')+(mode===2?'<p>Listen, then say the word and sentence. 聽完跟著念。</p><button id="mic" onclick="EN.record()">🎤 Record 錄音</button><br><audio id="listenBack" controls hidden></audio><small>Optional · 12 seconds, deleted on leaving this card. 自選錄音，換題即清除。</small>':'')+'<div class="wrap">'+btn(mode?dual('我念完了','I said it!'):dual('下一張','Next'),'answer(1)','green')+'</div>'
  if(mode===1){opts=mix([x,...mix(words.filter(y=>y!==x)).slice(0,2)]);part='<div class="question">聽英文，選出圖片<span lang="en">Listen and pick a picture</span></div>'+audio()+'<div class="pictures">'+opts.map((y,i)=>btn(y.p,'answer('+i+')')).join('')+'</div><details><summary>圖片提示 · Picture clues</summary>'+opts.map(y=>y.p+' '+y.z).join('　')+'</details>'}
- if(mode===3){missing=Math.floor(Math.random()*w.length);opts=mix([w[missing],...mix([...'abcdefghijklmnopqrstuvwxyz'].filter(c=>c!==w[missing])).slice(0,2)]);part='<h1>'+w.slice(0,missing)+'_'+w.slice(missing+1)+'</h1>'+audio()+'<div class="wrap">'+opts.map((s,i)=>btn(s,'answer('+i+')')).join('')+'</div>'}
+ if(mode===3){missing=Math.floor(Math.random()*w.length);opts=mix([w[missing],...mix([...'abcdefghijklmnopqrstuvwxyz'].filter(c=>c!==w[missing])).slice(0,2)]);part='<h1 id="missingWord">'+w.slice(0,missing)+'<span id="letterGap">_</span>'+w.slice(missing+1)+'</h1>'+audio()+'<div class="wrap letters">'+opts.map((s,i)=>btn(s,'answer('+i+')')).join('')+'</div>'}
  if(mode===4||mode===5)part=(mode===4?'<h2>'+z+'</h2>'+audio():audio())+'<div id="typed">_</div><div class="keys">'+['qwertyuiop','asdfghjkl','zxcvbnm'].map(row=>'<div>'+[...row].map(c=>btn(c,"keyIn(\x27"+c+"\x27)")).join('')+'</div>').join('')+'</div><div class="wrap">'+btn('⌫','keyIn(0)')+btn(mode===5?dual('送出','Submit'):dual('檢查','Check'),'answer(0)','green')+'</div>'
  if(mode===6)part=audio()+'<p>Write word #'+(idx+1)+' on paper.<br>請在紙上寫下第 '+(idx+1)+' 個單字。</p>'+btn(dual('寫好了','Done'),'answer(1)','green')
  if(mode===7){opts=mix(x.slice(2));part='<h2>'+x[1]+'</h2>'+audio()+'<div class="wrap">'+opts.map((s,i)=>btn(s,'answer('+i+')')).join('')+'</div>'}
@@ -532,11 +587,16 @@ function answer(i){
  if(!ok&&mode!==5){mistake=true;r.innerHTML='Try again! 再試一次<br>'+(mode===7?'🔎 '+x[2]:x.p+' '+x.z+(mode===1?'':' · '+x.w));if(mode===4)typed=$('typed').textContent='';return}
  locked=true;res.push({x,ok:ok&&!mistake,typed})
  if([0,2,5,6].includes(mode)){advance();return}
+ if(mode===3){
+  $('letterGap').textContent=x.w[missing]
+  $('letterGap').className='filled'
+  $('parts').querySelectorAll('.letters button')[i].classList.add('yes')
+ }
  $('parts').inert=true
- r.innerHTML='★ Correct! 答對了！ '+(mode===7?x[2]:x.w+' · '+x.z)+'<br><br>'+btn(dual('下一題','Next'),'advance()','green');r.scrollIntoView({block:'nearest'})
+ r.innerHTML='★ Correct! 答對了！ '+(mode===7?x[2]:x.w+' · '+x.z)+'<br>'+btn(idx+1===round.length?dual('看成果','Results'):dual('下一題','Next'),'advance()','green');completed(idx+1,round.length,'response')
 }
 function advance(){if(++idx<round.length)return task()
- if(mode===6)return page('<h2>核對聽寫<span lang="en">Check on paper</span></h2>勾選寫對的字。Tick each correct word.'+round.map((x,i)=>'<label><input class="paper" type="checkbox">'+(i+1)+'. '+x.w+'</label>').join('')+btn(dual('完成','Finish'),'mark()','green'))
+ if(mode===6)return page(bar(round.length,round.length)+'<h2>核對聽寫<span lang="en">Check on paper</span></h2>勾選寫對的字。Tick each correct word.'+round.map((x,i)=>'<label><input class="paper" type="checkbox">'+(i+1)+'. '+x.w+'</label>').join('')+btn(dual('完成','Finish'),'mark()','green'))
  finish()}
 function mark(){document.querySelectorAll('.paper').forEach((el,i)=>{res[i].ok=el.checked;score(round[i],4,el.checked)});finish()}
 function finish(){
@@ -545,7 +605,7 @@ function finish(){
  if(unit<3&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
  if([5,6].includes(mode))e.last=[{date:day(),unit,total,mode},...e.last].slice(0,10)
  e.coins+=5;earn()
- page('<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+'<h2>+5 🪙　+1 🍎</h2>'+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
+ page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+'<h2>+5 🪙　+1 🍎</h2>'+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
 }
 function shop(room){
  const labels=room?obj:skins,owned=room?e.items:e.owned,active=i=>room?e.placed.includes(i):e.wear===i
