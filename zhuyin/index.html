@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>史迪奇的語文星球</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7ff;color:#1b3563;font:17px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}button,select{cursor:pointer;font:inherit;font-weight:bold;border:0;border-radius:18px;background:white;color:inherit;padding:11px 18px;box-shadow:0 3px #d5dfff;touch-action:manipulation}button:hover{filter:brightness(.97);transform:translateY(-2px)}button:disabled{opacity:.55;cursor:default}main,header{width:min(1040px,93%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:20px 0;font-weight:900;font-size:21px}header button{font-size:16px}strong{color:#ae6000}svg{display:block}header svg{width:49px}.hero{position:relative;border-radius:32px;overflow:hidden;background:#c7eeff}.hero>svg{position:absolute;right:0;bottom:0;height:100%;min-width:100%}.copy{position:relative;padding:36px 5% 52px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(31px,4vw,48px);letter-spacing:2px;line-height:1.35}.green{background:#365ac8;color:white;box-shadow:0 5px #243b89;padding:13px 26px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card,.box{background:white;border:1px solid #dae6fb;border-radius:26px;padding:22px;box-shadow:0 5px #dbe4f7}.card{text-align:left;font-size:17px;overflow:hidden;padding:0}.card svg{width:100%}.info{padding:16px 20px 20px}.small,small{font-size:15px;color:#557264;font-weight:500}.bar{height:11px;border-radius:20px;background:#eef1e9;overflow:hidden;margin-top:14px}.bar div{background:#66bf76;height:100%}.section{margin:28px 0 16px}.section h2{margin:0}.box{max-width:790px;margin:10px auto 35px;text-align:center}.wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0}.choice{font-size:clamp(21px,3vw,32px);background:#fff8e7;min-height:85px;width:100%;box-shadow:0 4px #f2dfb4}.yes{background:#ccf6cf}.no{background:#ffe0cb}.question{font-size:clamp(26px,4vw,38px);margin:32px 0 20px;font-weight:bold}.big{font-size:46px;letter-spacing:4px}.left{text-align:left}label{display:block;padding:8px;cursor:pointer}input{width:21px;height:21px;vertical-align:middle;accent-color:#365ac8}label:has(:checked){color:#668777;text-decoration:line-through}details{padding:12px;border-bottom:1px solid #eee}summary{cursor:pointer;font-weight:bold}footer{text-align:center;padding:25px 0}#msg{margin:18px 0;font-size:20px}button{overflow-wrap:anywhere}
+@media(min-width:681px) and (max-width:910px){.hero>svg{height:78%;min-width:0}}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:14px}.card{display:flex;align-items:stretch}.card svg{width:35%;height:auto}.info{flex:1;padding:12px}.hero>svg{height:46%;min-width:0}.copy{padding:20px 6% 196px}.copy p{font-size:16px}.green{font-size:18px;padding:12px 18px}header{font-size:16px;padding:12px 0}header svg{width:35px}header button,.section button{padding:9px;font-size:14px}.row{gap:6px}.box{padding:16px}.choice{min-height:64px}.section h2{font-size:22px}}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.games button{font-size:19px;padding:12px 4px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffe1dd}.games button:nth-child(2){background:#ddf7ef}.games button:nth-child(3){background:#fff0cb}.games button:nth-child(4){background:#dfe7ff}.games svg{width:44px}.pair{display:grid;grid-template-columns:40% 1fr;gap:12px;margin:18px auto}.pair button{font-size:22px;padding:12px 4px;min-height:72px;background:#dbf1ff}.pair button:nth-child(even){background:#ffeaca;font-size:20px}.pair .pick,.pick{outline:4px solid #365ac8}.pair button:disabled{background:#ceffda;color:#164737;opacity:1}.orb{position:relative;width:29%;min-height:140px;border-radius:52% 52% 49% 49%;background:radial-gradient(ellipse at 28% 17%,#fff 3%,transparent 10%),linear-gradient(#ffe1df,#ff959c);font-size:26px;padding:12px 7px;box-shadow:inset -5px -8px #0001;margin-bottom:22px}.orb:nth-child(2){background:linear-gradient(#dbfaff,#69cdef)}.orb:nth-child(3){background:linear-gradient(#fff4bf,#ffc454)}.orb:after{content:"";position:absolute;left:50%;top:100%;height:24px;border-left:2px solid #809ac3}.orb.pop{animation:burst .35s forwards}@keyframes burst{to{transform:scale(1.15);opacity:0}}.skin{padding:10px;background:#edf7ff}.skin svg{width:110px}.pet{background:linear-gradient(#d0f1ff 70%,#aeeddc 70%);border-radius:25px;padding:16px;margin:18px 0}.pet svg{margin:auto}.guest{display:inline-block;vertical-align:middle;margin-right:8px}
+@media(max-width:760px){.games{grid-template-columns:repeat(2,1fr);gap:10px}.games button{font-size:16px;gap:3px}.games svg{width:34px}.orb{font-size:21px;min-height:120px}.pair button:nth-child(even){font-size:17px}.skin svg{width:70px}.skin{font-size:15px;padding:6px}}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
+<g id="ear"><path d="M828 436Q688 423 708 313L730 309L722 282Q774 212 769 311Q768 346 828 436Z"/><path fill="#bb8eaf" d="M784 416Q685 393 709 306Q748 317 722 282Q773 213 769 311Q761 382 784 416Z"/></g>
+<use href="#ear" transform="translate(1802 -16) scale(-1 1)"/>
+<g id="foot"><path d="M857 543Q821 525 796 558Q744 552 760 594Q781 639 828 612L875 590Z"/><ellipse cx="792" cy="593" rx="17" ry="23" fill="#174e81" transform="rotate(-33 792 593)"/><path fill="#063466" d="M759 583Q748 563 772 564Q771 574 759 583M777 557Q799 543 793 563Z"/></g>
+<use href="#foot" transform="translate(1830 9) scale(-1 1)"/>
+<path d="M866 439Q850 505 822 550Q801 621 913 618Q1022 628 986 546L951 438Z"/>
+<path d="M804 413Q817 292 908 294Q1003 278 1015 400Q1013 429 965 448L944 461L916 482L850 452Q805 448 804 413Z"/>
+<path fill="#72c7e5" stroke="none" d="M818 407Q812 353 843 332Q858 326 876 390Q850 427 818 407M941 380Q949 322 978 332Q1009 354 998 397Q968 414 941 380"/>
+<g fill="#131d29" stroke="none"><path d="M870 390Q855 337 830 363Q808 396 845 402Q857 403 870 390"/><path d="M947 381Q954 325 982 346Q1002 382 973 387Q957 390 947 381"/></g>
+<g fill="#e4f5ff" stroke="none"><ellipse cx="850" cy="367" rx="7" ry="5" transform="rotate(35 850 367)"/><ellipse cx="964" cy="354" rx="6" ry="8" transform="rotate(32 964 354)"/></g>
+<path fill="#062d59" d="M871 379C867 331 954 330 943 375Q913 428 871 379Z"/><path d="M913 402v12"/>
+<path fill="#78cee8" stroke="none" d="M826 429Q920 396 998 416Q985 436 940 457Q922 467 928 496L965 591Q919 624 866 595L885 474Q890 461 868 456Q835 448 826 429"/>
+<path fill="none" stroke-width="4" d="M819 432Q817 424 823 426Q819 433 858 418Q930 398 1000 416Q1008 417 1003 410M890 433Q903 439 934 428M901 472Q879 498 897 486Q880 517 899 496Q894 524 906 495"/>
+<path d="M857 459Q841 479 851 497C811 554 834 596 812 611Q792 614 812 624Q844 616 875 626Q895 624 876 604Q896 564 878 484M963 463Q977 478 965 501C975 555 998 572 964 610Q989 617 970 630Q945 619 911 631Q887 629 912 608Q900 555 930 495L932 479"/>
+<path fill="#0d3765" d="M814 614l-6 15 19-14-3 15 19-13M962 616l15 17-21-9 3 12-16-15"/>
+</g><g id="doll"  transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf"><g fill="#c0e5dc"><path d="M921 287Q870 224 835 284Q811 299 814 324C803 364 829 365 837 336Q842 318 877 311C831 357 912 354 910 302Z"/><path d="M904 264Q939 208 984 262Q1012 303 978 322Q924 346 904 294Z"/></g>
+<path fill="#ffd37a" stroke-width="3" d="M995 312Q1035 318 1040 358L1025 341Q1041 399 1030 382L1017 349Q1026 414 1011 360Q1002 410 999 342Z"/>
+<path fill="#da7e9f" stroke-width="3" d="M994 315Q996 254 1023 308L997 320Q1003 377 983 340Q946 323 994 315"/>
+<path fill="none" stroke="#a62e41" stroke-width="7" stroke-dasharray="5 7" d="M935 236Q963 243 935 272Q914 290 939 320"/>
+<ellipse cx="870" cy="273" rx="13" ry="9" fill="#302725"/><ellipse cx="966" cy="249" rx="11" ry="7" fill="#302725"/><path stroke="#ffdb80" stroke-width="4" d="M861 275l18-4m-10-4 3 12m87-31 14 2m-8-7 4 11"/>
+<circle cx="957" cy="290" r="14" fill="#195587"/><path stroke="#fff" stroke-width="6" stroke-dasharray="5 6" fill="none" d="M951 290a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/>
+</g>
+<g id="extras"  transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf"><g id="summer"><path d="M854 317Q898 271 915 281L897 263L928 274L918 256Q951 266 963 306" fill="#577faf" stroke-width="4"/>
+<path fill="#172e6a" stroke="#f63470" stroke-width="13" d="M792 342Q844 345 876 361Q866 407 837 403Q805 397 792 342ZM938 357Q976 337 1026 337Q1012 397 979 398Q951 397 938 357Z"/>
+<path stroke="#f63470" fill="none" stroke-width="12" d="M874 360Q900 335 942 355"/><path fill="white" stroke="none" d="M812 359l20 6-10 13ZM992 352l17-3-9 17Z"/></g>
+<g id="bath"><path fill="white" d="M798 381Q771 312 814 268Q824 227 897 239Q988 219 1011 291Q1036 320 1010 373Q990 311 917 294Q852 293 798 381Z"/><path fill="none" stroke="#889eb8" d="M800 341Q824 272 923 253M854 251Q956 267 999 331M815 288L840 269M984 272Q952 252 918 249"/>
+<g id="hand"><path fill="#577faf" d="M855 420Q817 381 811 404L821 436Q765 508 823 516Q892 503 855 420Z"/><path fill="#173258" d="M815 419l-12-27 20 17-5-25 21 24-4-21 20 29Z"/></g><use href="#hand" transform="translate(1818 -9) scale(-1 1)"/></g>
+</g><g id="look0"><use href="#base"/><g  transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf"><use href="#summer"/></g></g><g id="look1"><use href="#base"/><g  transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf"><use href="#bath"/></g></g><g id="look2"><use href="#base"/><use href="#doll"/></g><use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
+<g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
+</defs></svg>
+<header><div class="row"><svg viewBox="-101 -106 200 188"><use href="#hedge"/></svg>語文星球</div><div class="row"><strong id="stars"></strong><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級國語　•　進度保存在這個瀏覽器</footer>
+<script>
+const lessons=['比一比','小路','擁抱'], chapter=['第五課','第六課','閱讀階梯']
+const raw=[`比一比|ㄅㄧˇ ㄧˋ ㄅㄧˇ|拿兩支筆來＿，哪支長？
+門裡|ㄇㄣˊ ㄌㄧˇ|走進屋子，就站在大＿。
+門外|ㄇㄣˊ ㄨㄞˋ|還沒進門，在＿等。
+有什麼|ㄧㄡˇ ㄕㄣˊ ˙ㄇㄜ|比一比，兩張圖＿不同？
+不同|ㄅㄨˋ ㄊㄨㄥˊ|一紅一白，顏色＿。
+早上|ㄗㄠˇ ˙ㄕㄤ|太陽剛升起，是＿。
+晚上|ㄨㄢˇ ˙ㄕㄤ|天黑了，＿要睡覺。
+王子|ㄨㄤˊ ㄗˇ|國王的兒子是＿。
+主人|ㄓㄨˇ ㄖㄣˊ|客人來了，＿開門迎接。
+又有|ㄧㄡˋ ㄧㄡˇ|昨天有小鳥來，今天＿一隻來了。`,
+`小路|ㄒㄧㄠˇ ㄌㄨˋ|山上有一條彎彎的＿。
+長長的|ㄔㄤˊ ㄔㄤˊ ˙ㄉㄜ|小路從這頭通到那頭，好像一條＿線。
+開了|ㄎㄞ ˙ㄌㄜ|春天到了，花兒都＿。
+白花|ㄅㄞˊ ㄏㄨㄚ|像雪一樣白的是小＿。
+紅花|ㄏㄨㄥˊ ㄏㄨㄚ|像紅旗一樣紅的是小＿。
+走在|ㄗㄡˇ ㄗㄞˋ|我＿小路上，一步又一步。
+向|ㄒㄧㄤˋ|我＿小紅花說早。
+說|ㄕㄨㄛ|我開口＿你好。
+一朵|ㄧˋ ㄉㄨㄛˇ|我畫了＿小白花。
+從|ㄘㄨㄥˊ|花兒＿這一頭開到那一頭。
+那一頭|ㄋㄚˋ ㄧˋ ㄊㄡˊ|小路有兩頭，我在這一頭，你在＿。`,
+`刺蝟|ㄘˋ ㄨㄟˋ|背上有刺的小動物是小＿。
+快樂|ㄎㄨㄞˋ ㄌㄜˋ|交到好朋友，我很＿。
+怕|ㄆㄚˋ|青蛙很＿被刺到。
+不敢|ㄅㄨˋ ㄍㄢˇ|大家怕刺，都＿靠近他。
+靠近|ㄎㄠˋ ㄐㄧㄣˋ|離我近一點，請慢慢＿我。
+咚咚|ㄉㄨㄥ ㄉㄨㄥ|青蛙＿的跳走了。
+沒多久|ㄇㄟˊ ㄉㄨㄛ ㄐㄧㄡˇ|「＿」的意思是沒有過很久。
+小象|ㄒㄧㄠˇ ㄒㄧㄤˋ|有長鼻子、大耳朵的是＿。
+想|ㄒㄧㄤˇ|小刺蝟心裡＿著要和誰玩。
+強壯|ㄑㄧㄤˊ ㄓㄨㄤˋ|小象力氣很大，身體很＿。
+應該|ㄧㄥ ㄍㄞ|小刺蝟猜，小象＿不會怕我吧！
+痛得|ㄊㄨㄥˋ ˙ㄉㄜ|被刺到的小象，＿把腳抬起來。
+把|ㄅㄚˇ|請＿書放進書包裡。
+腳抬得好高|ㄐㄧㄠˇ ㄊㄞˊ ˙ㄉㄜ ㄏㄠˇ ㄍㄠ|小象被刺到，把＿。
+傷|ㄕㄤ|被刺到，腳受＿了。
+一會兒|ㄧˊ ㄏㄨㄟˇ ㄦ|等＿，我馬上回來。
+女孩|ㄋㄩˇ ㄏㄞˊ|故事裡，誰的氣球卡住了？小＿。
+樹下哭|ㄕㄨˋ ㄒㄧㄚˋ ㄎㄨ|小女孩流著眼淚，在＿。
+遠|ㄩㄢˇ|近的相反是什麼？＿。
+問|ㄨㄣˋ|想知道答案，可以舉手發＿。
+氣球|ㄑㄧˋ ㄑㄧㄡˊ|吹了氣會變大的彩色＿。
+卡在|ㄎㄚˇ ㄗㄞˋ|氣球飛不走，因為它＿樹上了。
+爬上|ㄆㄚˊ ㄕㄤˋ|小刺蝟往上爬，＿了樹。
+樹枝|ㄕㄨˋ ㄓ|樹幹上長出一根根＿。
+拿下來|ㄋㄚˊ ㄒㄧㄚˋ ㄌㄞˊ|氣球在高處，請幫我把它＿。
+謝謝|ㄒㄧㄝˋ ˙ㄒㄧㄝ|別人幫忙，我會說「＿」。
+刺破|ㄘˋ ㄆㄛˋ|小刺蝟很小心，沒有把氣球＿。`]
+const bank=raw.flatMap((s,l)=>s.split('\n').map((r,i)=>{let [w,z,q]=r.split('|');return {w,z,q,l,i}}))
+const jobs={8:['習作 P22～27','習作 P72～73','明天聽寫（範圍請核對原圖）'],9:['第 5 課練習','複習課本第 3、4 課','明天考第 5 課'],10:['乙本 P15～19','習作 P74～75','甲本訂正'],11:['第 5 課生字','數卷 × 1'],14:['第 1 項 × 1（請核對原圖）','數卷 × 1','乙本 P20～21'],15:['習作 P28～33','習作 P76～77'],16:['第 6 課練習','複習課本第 5 課（另一張另列第 6 課）','明天考第 6 課'],17:['乙本 P22～25','習作 P78～79','甲本訂正'],18:['第 6 課生字','數卷 × 1']}
+const get=id=>document.getElementById(id),app=get('app'),key='hedgeTW1'
+let d={stars:[],miss:[],jobs:[],total:0,correct:0},pool,mode,n,wrong,done,lvl
+try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
+function save(){get('stars').innerText='★ '+d.stars.length+' / 48';try{localStorage.setItem(key,JSON.stringify(d))}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
+function show(s){if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save()}
+const list=l=>bank.filter(b=>l===3?d.miss.includes(b.w):b.l===l),count=l=>list(l).filter(x=>d.stars.includes(x.w)).length
+const bar=(a,b)=>`<div class="bar"><div style="width:${100*a/b}%"></div></div>`
+const use=(id,x,y,k,c='white')=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${k})" color="${c}"/>`
+const flowers=(x,y,k)=>use('flower',x,y,k)+use('flower',x+45*k,y+10*k,k*.8,'#ff7163')+use('flower',x+85*k,y-5*k,k)
+const scene=`<svg viewBox="0 0 1040 290" preserveAspectRatio="xMaxYMax slice"><path fill="#fff" opacity=".8" d="M456 91q-6-28 32-24q19-65 69-10q45-7 50 34Z M887 58q12-33 38-22q23-49 62-5q27-5 38 27Z"/><circle fill="#ffda6c" cx="661" cy="62" r="36"/><path fill="#a0cbef" d="M0 255Q360 259 555 168T1040 199V290H0"/><path fill="#739cdc" d="M440 290Q740 225 972 120L1040 106V290"/><path fill="#94e4dc" d="M0 278Q301 222 620 248T1040 219V290H0"/><ellipse cx="773" cy="255" rx="118" ry="13" fill="#62bebf"/>${use('balloon',957,117,1.05)+use('hedge',774,155,1.38)+flowers(551,236,.75)+flowers(938,234,.84)+flowers(425,269,.55)}</svg>`
+function art(l){return `<svg viewBox="0 0 320 135" preserveAspectRatio="xMidYMid slice" style="background:${['#ffe4a2','#caf0e8','#fbd3c5'][l]}">${[
+'<path fill="#4c6498" d="M194 0H320V135H126Q220 60 194 0"/><circle fill="#ffb326" cx="100" cy="68" r="38"/><path fill="#fff6cb" d="M232 24a41 41 0 1 0 31 58q-53 11-31-58M181 74l5 12 11 4-11 4-5 12-4-12-11-4 11-4Z"/><path stroke="#ef8d21" stroke-width="6" stroke-linecap="round" d="M100 9v9M100 118v9M42 68h9M149 68h9M60 27l7 7M133 102l7 7M60 109l7-7M133 34l7-7"/>',
+'<path fill="#8ecb86" d="M0 68Q76 22 158 65Q248 0 320 54V135H0"/><path fill="#bade72" d="M0 91Q186 34 320 106V135H0"/><path fill="#ffedbc" d="M160 59Q234 77 164 94Q140 103 214 135H106Q78 105 155 87Q205 75 160 59"/>'+flowers(40,78,.72)+flowers(220,84,.69),
+use('balloon',231,76,.78)+use('hedge',143,78,.71)][l]}</svg>`}
+function home(){let l=[0,1,2].find(l=>count(l)<list(l).length)??0
+show(`<div class="hero">${scene}<div class="copy"><h1>和史迪奇一起<br>收集詞語星星！</h1><p>每回最多 5 題，答對就能摘星。</p><button class="green" onclick="start(${d.miss.length?3:l},0)">${d.miss.length?'複習錯題':'開始冒險'}　▶</button></div></div>
+${menu()}<div class="row section"><h2>我的冒險地圖</h2><button onclick="lesson(3)">錯題練習　${d.miss.length}</button></div><div class="grid">${lessons.map((a,l)=>`<button class="card" onclick="lesson(${l})">${art(l)}<div class="info"><small>${chapter[l]}</small><div class="row"><span style="font-size:25px">${a}</span><strong>★ ${count(l)} / ${list(l).length}</strong></div>${bar(count(l),list(l).length)}</div></button>`).join('')}</div>`)}
+const back='<button onclick="home()">‹ 回星球</button>'
+function lesson(l){let a=list(l);show(`<div class="box"><div class="row">${back}<h2>${lessons[l]||'錯題練習'}</h2></div>${a.length?`<div class="wrap"><button class="green" onclick="start(${l},0)">注音找詞</button><button class="green" onclick="start(${l},1)">句子填空</button></div><p>點詞卡聽讀音，★ 表示已經收集。</p><div class="wrap">${a.map(x=>`<button class="choice" style="width:auto;font-size:24px" onclick="say('${x.w}')">${d.stars.includes(x.w)?'★ ':''}${x.w}<br><small style="font-size:19px">${x.z}</small></button>`).join('')}</div>`:'<p>目前沒有錯題，去星球摘星吧！</p>'}<div id="voice"></div></div>`)}
+function say(t){let fail=()=>{if(get('voice'))get('voice').innerText='裝置無法朗讀，請家長陪讀。'};if(!window.speechSynthesis)return fail();speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.78;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(l,m){lvl=l;mode=m;n=done=0;pool=mix(list(l)).sort((a,b)=>Number(d.stars.includes(a.w))-Number(d.stars.includes(b.w))).slice(0,5);if(!pool.length)return home();ask()}
+const story=[[2,11],[1,25],[19,15],[14,26],[16,21],[8,24],[25,18],[1,21],[13,15],[6,24],[1,14],[21,17],[19,15],[7,26],[3,13],[18,25],[21,24],[7,16],[3,13],[15,19],[8,1],[26,10],[11,6],[26,17],[7,18],[11,21],[17,21]];const others=[[5,7],[3,8],[4,6],[5,7],[1,8],[7,4],[2,8],[1,6],[2,3],[6,7],[4,5],[7,8],[1,5],[2,6],[7,11],[2,5],[1,4],[4,11],[1,7],[2,4],[3,6]]
+function ask(){wrong=false;let x=pool[n],a=list(x.l),idx=bank.indexOf(x)
+let picks=mode?(idx<21?others[idx]:story[x.i]).map(i=>a[i-1]):mix(a.filter(b=>b!==x&&(!mode||b.w.length===x.w.length))).slice(0,2)
+if(picks.length<2)picks=mix(a.filter(b=>b!==x&&b.w.length>1)).slice(0,2)
+show(`<div class="box"><div class="row">${back}<b>${lessons[x.l]}　${n+1} / ${pool.length}</b></div>${bar(n,pool.length)}<div class="question">${mode?x.q:'找出這個詞'}${mode?'':'<div class="big" style="font-size:clamp(26px,5vw,44px)">'+x.z+'</div>'}</div><button onclick="say('${mode?x.q.replace('＿','空格'):x.w}')">♫ 聽一聽</button><div id="voice"></div><div class="wrap">${mix([x,...picks]).map(b=>`<button class="choice" onclick="answer(this)">${b.w}</button>`).join('')}</div><div id="msg">${avatar(d.skin,47)}史迪奇陪你一起選！</div></div>`)}
+function answer(btn){let x=pool[n],ok=btn.innerText===x.w;if(!wrong){d.total++;if(ok){d.correct++;done++}}
+if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;get('msg').scrollIntoView({block:'nearest'})}
+else{wrong=true;btn.classList.add('no');btn.disabled=true;if(!d.miss.includes(x.w))d.miss.push(x.w);get('msg').innerText='再試一次！提示　'+(mode?x.z:x.q);get('msg').scrollIntoView({block:'nearest'})}save()}
+function next(){if(++n<pool.length)return ask();d.fruit++;show(`<div class="box"><svg width="150" style="margin:auto" viewBox="-101 -106 200 188"><use href="#hedge"/></svg><h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===3&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
+function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 48 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">統計包含自行核對的聽寫。完成一回練習或首次勾選一項作業可得一顆蘋果。</p><h3>民國 115 年 12 月作業</h3><p class="small">按日期展開，完成後打勾。依照片整理，簡寫與頁碼請以原聯絡簿為準。12/16 兩張已合併。</p>${Object.entries(jobs).map(([day,t])=>{let tasks=[...t,'課文閱讀（範圍見原圖）'];return `<details><summary>12 月 ${day} 日　<span>${tasks.filter((_,i)=>d.jobs.includes(day+'-'+i)).length} / ${tasks.length}</span></summary>${tasks.map((s,i)=>`<label><input type="checkbox" ${d.jobs.includes(day+'-'+i)?'checked':''} onchange="checkjob(this,'${day}-${i}')"> ${s}</label>`).join('')}</details>`}).join('')}<p class="small">遊戲題目依課文紅框另編。語音使用裝置提供的中文朗讀，讀音以課本為準。</p></div>`)}
+function checkjob(el,id){if(el.checked&&!d.claimed.includes(id)){d.claimed.push(id);d.fruit++}d.jobs=el.checked?[...d.jobs,id]:d.jobs.filter(s=>s!==id);save();let p=el.closest('details');p.querySelector('span').innerText=p.querySelectorAll(':checked').length+' / '+p.querySelectorAll('input').length}const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
+d.skin??=0;d.fruit??=0;d.feed??=0;d.rounds??=[0,0,0];d.claimed??=[]
+function avatar(i=d.skin,w=68){return `<svg class="guest" width="${w}" viewBox="-101 -106 200 188"><use href="#look${i}"/></svg>`}
+function wear(i){d.skin=i;get('hedge').setAttribute('href','#look'+i);save()}
+wear(d.skin)
+const icons=[`<svg viewBox="0 0 100 100">${use('balloon',50,77,.83)}</svg>`,`<svg viewBox="0 0 100 100"><rect x="9" y="12" rx="9" width="54" height="72" fill="#167d82"/><rect x="36" y="24" rx="9" width="54" height="72" fill="#3c6ac1"/><text x="44" y="75" fill="white" font-size="38">字</text></svg>`,`<svg viewBox="0 0 100 100"><g transform="rotate(40 50 50)"><rect x="37" y="8" width="26" height="67" rx="4" fill="#ff9b34"/><path fill="#224582" d="M37 75H63L50 96Z"/><path stroke="#ff6965" stroke-width="15" d="M37 13H63"/></g></svg>`]
+function menu(){return '<div class="games">'+names.map((s,i)=>`<button onclick="${i===3?'pet()':'choose('+i+')'}">${icons[i]||avatar()}${s}</button>`).join('')+'</div>'}
+function pet(msg='每完成一回練習，就能得到一顆蘋果。'){
+show(`<div class="box"><div class="row">${back}<b>史迪奇養成</b></div><div class="pet"><b>Lv. ${1+Math.floor(d.feed/3)}　${['好朋友','最佳拍檔','星際夥伴'][Math.min(2,Math.floor(d.feed/3))]}</b>${avatar(d.skin,180)}<b>愛心 ${d.feed%3} / 3　每 3 顆升一級</b>${bar(d.feed%3,3)}</div><p>${msg}</p><button class="green" onclick="feed()" ${d.fruit?'':'disabled'}>餵蘋果 🍎 × ${d.fruit}</button><h3>選一個造型</h3><div class="wrap">${outfits.map((s,i)=>`<button class="skin ${i===d.skin?'pick':''}" onclick="wear(${i});pet('已換上${s}！')" aria-pressed="${i===d.skin}">${avatar(i)}<br>${s}</button>`).join('')}</div><button onclick="home()">回去玩遊戲</button></div>`)}
+function feed(){if(!d.fruit)return;d.fruit--;d.feed++;pet(d.feed%3?'好好吃，謝謝你！':'升級了！我們再一起摘星吧！')}
+let game,scope,selected,failed,matched
+function choose(g){game=g;show(`<div class="box"><div class="row">${back}<b>${names[g]}</b></div>${avatar(d.skin,120)}<h2>選一個練習範圍</h2><p>${['聽一聽，點破正確的詞語氣球。','先點國字，再點配對的注音。','準備紙和筆，聽完寫下詞語，再自己核對。'][g]}</p><div class="wrap">${[...lessons,'錯題練習','全部混合'].map((s,l)=>l===3&&!d.miss.length?'':`<button class="choice" onclick="begin(${l})">${s}</button>`).join('')}</div></div>`)}
+function begin(l){scope=l;pool=mix(l===4?bank:list(l)).slice(0,game===1?4:5);if(!pool.length)return choose(game);n=done=0;selected=null;failed=new Set;matched=new Set;play()}
+function logTry(x,ok,first){if(first){d.total++;if(ok){d.correct++;done++;d.miss=d.miss.filter(w=>w!==x.w)}else if(!d.miss.includes(x.w))d.miss.push(x.w)}
+if(ok&&!d.stars.includes(x.w))d.stars.push(x.w);save()}
+function play(){
+wrong=false
+let x=pool[n],head=`<div class="box"><div class="row">${back}<b>${names[game]}</b>${avatar(d.skin,51)}</div>`
+if(game===1){let right=mix(pool);show(head+`<p id="hint">先選左邊的詞，再選右邊的注音。</p><div class="pair">${pool.map((b,i)=>`<button id="left${i}" onclick="pair(${i},false)">${b.w}</button><button id="right${pool.indexOf(right[i])}" onclick="pair(${pool.indexOf(right[i])},true)">${right[i].z}</button>`).join('')}</div><div id="action"></div></div>`);return}
+let options=mix([x,...mix(list(x.l).filter(b=>b!==x)).slice(0,2)])
+show(head+`<p>${lessons[x.l]} · 第 ${n+1} / ${pool.length} 題</p>${bar(n,pool.length)}<h2 style="margin-top:18px">${game?'聽一聽，寫在紙上':'聽一聽，點氣球'}</h2><button class="green" onclick="listen()">♫ 播放詞語</button><p id="voice"></p><details><summary>沒聲音？看注音提示</summary>${x.z}</details><div id="stage">${game===0?`<div class="wrap">${options.map(b=>`<button class="orb" onclick="popWord(this)">${b.w}</button>`).join('')}</div>`:`<p style="margin:28px 0">這個詞有 ${x.w.length} 個字。</p><button onclick="reveal()">寫好了，對答案</button>`}</div><div id="action"></div></div>`)
+listen()}
+function listen(){let x=pool[n];say(game===2?x.w+'。'+x.q.replace('＿',x.w)+'。'+x.w:x.w)}
+function forward(){return `<button class="green" onclick="advance()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`}
+function advance(){if(++n===pool.length)finish();else play()}
+function popWord(b){let x=pool[n],ok=b.innerText===x.w;logTry(x,ok,!wrong);b.disabled=true
+if(!ok){wrong=true;get('action').innerText='再試一次！ '+x.z;return}
+document.querySelectorAll('.orb').forEach(el=>el.disabled=true);b.classList.add('pop');get('action').innerHTML='<h2>★ '+x.w+'　'+x.z+'</h2>'+forward()}
+function pair(i,r){let h=get('hint')
+if(!r){if(selected!==null)get('left'+selected).classList.remove('pick');selected=i;get('left'+i).classList.add('pick');h.innerText='找出「'+pool[i].w+'」的注音';return}
+if(selected===null){h.innerText='先點左邊的詞喔！';return}
+let x=pool[selected];logTry(x,selected===i,!failed.has(selected))
+if(selected!==i){failed.add(selected);h.innerText='再試試，注意聲調！';say(x.w);return}
+matched.add(i);get('left'+i).classList.remove('pick');get('left'+i).disabled=get('right'+i).disabled=true;selected=null;h.innerText='配對成功！ '+matched.size+' / '+pool.length
+if(matched.size===pool.length)finish()}
+function reveal(){let x=pool[n];get('stage').innerHTML=`<div class="question">${x.w}</div><p>${x.z}</p><p>${x.q.replace('＿',x.w)}</p><div class="wrap"><button onclick="markWrite(false)">再練一次</button><button class="green" onclick="markWrite(true)">我寫對了</button></div>`}
+function markWrite(ok){logTry(pool[n],ok,true);get('stage').innerHTML='<p>'+(ok?'★ 寫對了！':'已放進錯題練習。請再寫一次「'+pool[n].w+'」。')+'</p>'+forward()}
+function finish(){d.rounds[game]++;d.fruit++;show(`<div class="box">${avatar(d.skin,150)}<h1>完成了！</h1><p>${game===2?'自己核對寫對':'第一次就答對'} ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)}
+
+home()
+</script></html>
