@@ -100,7 +100,7 @@ button:disabled:hover{transform:none;filter:none}
 .stagePlay .theatre .gantu{display:inline-block;vertical-align:middle}
 .gantu{width:110px;height:auto;filter:drop-shadow(0 0 2px white) drop-shadow(0 4px 3px #1a0f3644);vertical-align:middle;animation:gantuFloat 3s ease-in-out infinite}
 @keyframes gantuFloat{50%{transform:translateY(-5px) rotate(4deg)}}
-.stagePlay{text-align:center;margin:auto;max-width:840px}
+.stagePlay{display:block;text-align:center;margin:0 auto;width:min(980px,100%);max-width:980px}
 .stagePlay .row{flex-wrap:wrap}
 .stagePlay button{line-height:1.3}
 .theatre{margin:16px auto;padding:20px 8% 13px;background:radial-gradient(ellipse at 50% 100%,#9568cd,#392364 76%);border-bottom:10px solid #edaa52}
@@ -109,7 +109,7 @@ button:disabled:hover{transform:none;filter:none}
 .theatre h1{font-size:clamp(24px,5vw,40px);line-height:1.25;margin:6px auto 12px;color:white}
 .theatre .miya{height:130px;width:90px}
 .theatre .gantu{width:145px}
-.stagePlay .panel{background:white;padding:18px;border-radius:22px;margin:14px auto;box-shadow:0 4px #dee6fb}
+.stagePlay .panel{background:white;padding:18px;border-radius:22px;margin:14px auto;box-shadow:0 4px #dee6fb;width:100%}
 .stagePlay h2,.stagePlay p{margin:8px auto}
 .stagePlay .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
 .stagePlay .actions button{flex:1 1 125px}
@@ -290,12 +290,32 @@ extraLessons.forEach(([title,en,icon,items],j)=>{
  lessons.push(title);chapter.push('延伸 '+(j+1))
  items.forEach(([w,z,meaning,q],i)=>bank.push({l,i,w,z,q,meaning}))
 })
-const jobs={8:['習作 P22～27','習作 P72～73','明天聽寫（範圍請核對原圖）'],9:['第 5 課練習','複習課本第 3、4 課','明天考第 5 課'],10:['乙本 P15～19','習作 P74～75','甲本訂正'],11:['第 5 課生字','數卷 × 1'],14:['第 1 項 × 1（請核對原圖）','數卷 × 1','乙本 P20～21'],15:['習作 P28～33','習作 P76～77'],16:['第 6 課練習','複習課本第 5 課（另一張另列第 6 課）','明天考第 6 課'],17:['乙本 P22～25','習作 P78～79','甲本訂正'],18:['第 6 課生字','數卷 × 1']}
 const get=id=>document.getElementById(id),app=get('app'),key='hedgeTW1'
 let d={stars:[],miss:[],jobs:[],total:0,correct:0},pool,mode,n,wrong,done,lvl
 try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
+const DEFAULT_PARENT_PIN='0618'
+d.parentPin=/^\d{4}$/.test(d.parentPin||'')?d.parentPin:DEFAULT_PARENT_PIN
+const savedProfile=d.profile&&typeof d.profile==='object'?d.profile:{}
+d.profile={
+ name:typeof savedProfile.name==='string'?savedProfile.name:'',
+ birthday:typeof savedProfile.birthday==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(savedProfile.birthday)?savedProfile.birthday:'',
+ tasks:Array.isArray(savedProfile.tasks)?savedProfile.tasks.filter(t=>t&&typeof t.date==='string'&&typeof t.text==='string').map((t,i)=>({id:typeof t.id==='string'?t.id:'legacy-'+i,date:t.date,text:t.text,done:!!t.done,rewarded:!!t.rewarded})): []
+}
+d.dictationPracticeRounds=Number.isSafeInteger(d.dictationPracticeRounds)&&d.dictationPracticeRounds>=0?d.dictationPracticeRounds:0
+d.dictationPracticeLog=Array.isArray(d.dictationPracticeLog)?d.dictationPracticeLog:[]
 function save(){const counter=get('stars');counter.innerHTML=englishActive?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#eaa72e" stroke="#ae6000" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="#ffdb75"/><path d="m12 6 1.4 3.2 3.5.3-2.7 2.3.8 3.5-3-1.8-3 1.8.8-3.5-2.7-2.3 3.5-.3z" fill="#ae6000"/></svg>':'★';counter.append(document.createTextNode(englishActive?' '+d.en.coins:' '+d.stars.length+' / 500'));counter.setAttribute('aria-label',englishActive?'金幣 '+d.en.coins:'已收集 '+d.stars.length+' / 500 個詞');try{localStorage.setItem(key,JSON.stringify(d))}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
 function show(s){Stage.leave();EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save();Fest.after()}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cloudProgress(){const {profile,parentPin,dictationPracticeRounds,dictationPracticeLog,...progress}=d;return progress}
+function birthdayCountdown(value){
+ if(!value)return '尚未設定生日'
+ const [year,month,date]=value.split('-').map(Number)
+ const today=new Date();today.setHours(0,0,0,0)
+ let next=new Date(today.getFullYear(),month-1,date)
+ if(next<today)next=new Date(today.getFullYear()+1,month-1,date)
+ const days=Math.round((next-today)/86400000)
+ return days===0?'今天生日！':'距離生日 '+days+' 天'
+}
 const list=l=>bank.filter(b=>l===REVIEW?d.miss.includes(b.w):b.l===l),count=l=>list(l).filter(x=>d.stars.includes(x.w)).length
 function completed(step,total,area){
  const fill=app.querySelector('.bar > div')
@@ -396,8 +416,18 @@ function answer(btn){let x=pool[n],ok=btn.innerText===x.w;react(ok);if(!wrong){d
 if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;completed(n+1,pool.length,'msg')}
 else{wrong=true;btn.classList.add('no');btn.disabled=true;if(!d.miss.includes(x.w))d.miss.push(x.w);get('msg').innerText='再試一次！提示　'+(mode?x.z:x.q);get('msg').scrollIntoView({block:'nearest'})}save()}
 function next(){if(++n<pool.length)return ask();earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<b>+${Family.bonus} 🪙</b><h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===REVIEW&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
-function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()">☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">統計包含自行核對的聽寫。完成一回練習或首次勾選一項作業可得一顆蘋果。</p><h3>民國 115 年 12 月作業</h3><p class="small">按日期展開，完成後打勾。依照片整理，簡寫與頁碼請以原聯絡簿為準。12/16 兩張已合併。</p>${Object.entries(jobs).map(([day,t])=>{let tasks=[...t,'課文閱讀（範圍見原圖）'];return `<details><summary>12 月 ${day} 日　<span>${tasks.filter((_,i)=>d.jobs.includes(day+'-'+i)).length} / ${tasks.length}</span></summary>${tasks.map((s,i)=>`<label><input type="checkbox" ${d.jobs.includes(day+'-'+i)?'checked':''} onchange="checkjob(this,'${day}-${i}')"> ${s}</label>`).join('')}</details>`}).join('')}<p class="small">原有三課依課文紅框編題，其餘為自編延伸。語音使用裝置提供的中文朗讀，讀音以課本為準。</p></div>`)}
-function checkjob(el,id){if(el.checked&&!d.claimed.includes(id)){d.claimed.push(id);d.fruit++}d.jobs=el.checked?[...d.jobs,id]:d.jobs.filter(s=>s!==id);save();let p=el.closest('details');p.querySelector('span').innerText=p.querySelectorAll(':checked').length+' / '+p.querySelectorAll('input').length}const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
+function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長驗證</h2></div><form onsubmit="return unlockParents(event)"><label>請輸入 4 位數 PIN<input id="parentPinInput" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button class="green" type="submit">解鎖家長專區</button><p id="parentPinMessage" role="status"></p></form></div>`)}
+function unlockParents(event){event.preventDefault();if(get('parentPinInput').value!==d.parentPin){get('parentPinMessage').textContent='PIN 不正確，請再試一次。';get('parentPinInput').select();return false}parentDashboard();return false}
+function parentDashboard(){
+ const tasks=d.profile.tasks.map((task,i)=>`<div class="row" style="align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #eee;padding:8px 0"><input aria-label="作業日期" type="date" value="${escapeHTML(task.date)}" onchange="updateProfileTask(${i},'date',this.value)" style="width:160px;height:auto"><input aria-label="作業內容" value="${escapeHTML(task.text)}" onchange="updateProfileTask(${i},'text',this.value)" style="width:min(360px,100%);height:auto"><label style="padding:0"><input type="checkbox" ${task.done?'checked':''} onchange="updateProfileTask(${i},'done',this.checked)"> 完成</label><button type="button" onclick="deleteProfileTask(${i})">刪除</button></div>`).join('')
+ show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()">☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成可得一顆蘋果。</p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
+}
+function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;get('birthdayCountdown').textContent=birthdayCountdown(d.profile.birthday);save()}
+function addProfileTask(event){event.preventDefault();const date=get('newTaskDate').value,text=get('newTaskText').value.trim();if(!date||!text)return false;d.profile.tasks.push({id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),date,text,done:false,rewarded:false});parentDashboard();return false}
+function updateProfileTask(index,key,value){const task=d.profile.tasks[index];if(!task)return;if(key==='done'){task.done=!!value;if(task.done&&!task.rewarded){d.fruit++;task.rewarded=true}}else if(key==='date')task.date=value;else if(key==='text')task.text=String(value).trim();save()}
+function deleteProfileTask(index){if(index<0||index>=d.profile.tasks.length)return;d.profile.tasks.splice(index,1);parentDashboard()}
+function changeParentPin(event){event.preventDefault();const current=get('currentParentPin').value,next=get('newParentPin').value;if(current!==d.parentPin){get('changePinMessage').textContent='目前 PIN 不正確。';return false}if(!/^\d{4}$/.test(next)){get('changePinMessage').textContent='新 PIN 必須是 4 位數字。';return false}d.parentPin=next;save();parentDashboard();return false}
+const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
 d.skin??=3;d.fruit??=0;d.feed??=0;d.rounds??=[0,0,0];d.claimed??=[]
 function avatar(i=d.skin,w=68){return `<svg class="guest" width="${w}" viewBox="-101 -106 200 188"><use href="#look${i}"/></svg>`}
 function wear(i){d.skin=i;get('hedge').setAttribute('href','#look'+i);save()}
@@ -418,9 +448,9 @@ function menu(){return '<div class="games">'+names.map((s,i)=>`<button onclick="
 function pet(msg='每完成一回練習，就能得到一顆蘋果。'){
 show(`<div class="box"><div class="row">${back}<b>史迪奇養成</b></div><div class="pet"><b>Lv. ${1+Math.floor(d.feed/3)}　${['好朋友','最佳拍檔','星際夥伴'][Math.min(2,Math.floor(d.feed/3))]}</b><div class="motion m1">${avatar(msg.startsWith("每")||msg.startsWith("已")?d.skin:4,180)}</div><b>愛心 ${d.feed%3} / 3　每 3 顆升一級</b>${bar(d.feed%3,3)}</div><p>${msg}</p><button class="green" onclick="feed()" ${d.fruit?'':'disabled'}>餵蘋果 🍎 × ${d.fruit}</button><p class="dual">${Family.next()}</p>${Family.gate()}<p>${shortcut()}</p><h3>選一個造型</h3><div class="wrap">${outfits.map((s,i)=>`<button class="skin ${i===d.skin?'pick':''}" onclick="wear(${i});pet('已換上${s}！')" aria-pressed="${i===d.skin}">${avatar(i)}<br>${s}</button>`).join('')}</div><div class="wrap">${Fest.looks()}</div><button onclick="returnMap()">回去玩遊戲</button></div>`)}
 function feed(){if(!d.fruit)return;d.fruit--;d.feed++;Fest.sync();unlock();Family.grant();if(d.feed%3===0&&Family.level()%5===0&&Family.level()<=30)return Family.welcome(Family.level()/5);pet(d.feed%3?'好好吃，謝謝你！':'升級了！我們再一起摘星吧！')}
-let game,scope,selected,failed,matched
+let game,scope,selected,failed,matched,writeResults=[]
 function choose(g){game=g;show(`<div class="box"><div class="row">${back}<b>${names[g]}</b></div><div class="party"><span class="miya" role="img" aria-label="MIYA"></span>${avatar(d.skin,88)}</div><h2>選一個練習範圍</h2><p>${['聽一聽，點破正確的詞語氣球。','先點國字，再點配對的注音。','準備紙和筆，聽完寫下詞語，再自己核對。'][g]}</p><div class="wrap">${directory('begin')}<button onclick="begin(MIXED)">全部混合</button>${d.miss.length?'<button onclick="begin(REVIEW)">錯題練習</button>':''}</div>${paths.map(([a,b,z,en],j)=>`<details ${j===shelf?'open':''}><summary>${z} · ${en}</summary><div class="wrap">${lessons.slice(a,b).map((s,i)=>`<button onclick="begin(${a+i})">${s}</button>`).join('')}</div></details>`).join('')}</div>`)}
-function begin(l){rememberPath(l);scope=l;const seen=new Set;pool=mix(l===MIXED?bank:list(l)).filter(x=>{if(seen.has(x.z))return false;seen.add(x.z);return true}).slice(0,game===1?4:5);if(!pool.length)return choose(game);n=done=0;selected=null;failed=new Set;matched=new Set;play()}
+function begin(l){rememberPath(l);scope=l;const seen=new Set;pool=mix(l===MIXED?bank:list(l)).filter(x=>{if(seen.has(x.z))return false;seen.add(x.z);return true}).slice(0,game===1?4:5);if(!pool.length)return choose(game);n=done=0;selected=null;failed=new Set;matched=new Set;writeResults=[];play()}
 function logTry(x,ok,first){react(ok);if(first){d.total++;if(ok){d.correct++;done++;d.miss=d.miss.filter(w=>w!==x.w)}else if(!d.miss.includes(x.w))d.miss.push(x.w)}
 if(ok&&!d.stars.includes(x.w))d.stars.push(x.w);save()}
 function play(){
@@ -444,8 +474,17 @@ if(selected!==i){failed.add(selected);h.innerText='再試試，注意聲調！';
 matched.add(i);get('left'+i).classList.remove('pick');get('left'+i).disabled=get('right'+i).disabled=true;selected=null;h.innerText='配對成功！ '+matched.size+' / '+pool.length
 completed(matched.size,pool.length);if(matched.size===pool.length)finish()}
 function reveal(){let x=pool[n];get('stage').innerHTML=`<div class="question">${x.w}</div><p>${x.z}</p><p>${x.q.replace('＿',x.w)}</p><div class="wrap"><button onclick="markWrite(false)">再練一次</button><button class="green" onclick="markWrite(true)">我寫對了</button></div>`}
-function markWrite(ok){logTry(pool[n],ok,true);get('stage').innerHTML='<p>'+(ok?'★ 寫對了！':'已放進錯題練習。請再寫一次「'+pool[n].w+'」。')+'</p>'+forward();completed(n+1,pool.length,'stage')}
-function finish(){d.rounds[game]++;earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<b>+${Family.bonus} 🪙</b><h1>完成了！</h1><p>${game===2?'自己核對寫對':'第一次就答對'} ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)}
+function markWrite(ok){writeResults[n]={word:pool[n].w,ok};get('stage').innerHTML='<p>'+(ok?'已記錄你的自評，完成後請家長核對。':'已記錄你的自評；不確定也沒關係。')+'</p>'+forward();completed(n+1,pool.length,'stage')}
+function verifyDictation(event){event.preventDefault();if(get('dictationParentPin').value!==d.parentPin){get('dictationPinMessage').textContent='PIN 不正確，請再試一次。';get('dictationParentPin').select();return false}finish(true);return false}
+function finish(verified=false,practiceOnly=false){
+ if(game===2&&!verified&&!practiceOnly){show(`<div class="box"><h2>紙筆聽寫完成</h2><p>你剛才自評寫對 ${writeResults.filter(v=>v&&v.ok).length} / ${pool.length} 題。自評只會記錄練習，不會增加星星或獎勵。</p><form onsubmit="return verifyDictation(event)"><label><input id="dictationChecked" type="checkbox" required> 我已查看紙本作答</label><label>家長 PIN<input id="dictationParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button class="green" type="submit">確認作答並領取獎勵</button><p id="dictationPinMessage" role="status"></p></form><button type="button" onclick="finish(false,true)">只記錄練習，不領獎</button></div>`);return}
+ if(game===2){
+  if(verified){done=0;writeResults.forEach(result=>{if(!result)return;d.total++;if(result.ok){d.correct++;done++;if(!d.stars.includes(result.word))d.stars.push(result.word);d.miss=d.miss.filter(word=>word!==result.word)}else if(!d.miss.includes(result.word))d.miss.push(result.word)});d.rounds[game]++;earn(done===pool.length)}
+  else{d.dictationPracticeRounds++;d.dictationPracticeLog.unshift({date:day(),checked:writeResults.filter(v=>v&&v.ok).length,total:pool.length});d.dictationPracticeLog=d.dictationPracticeLog.slice(0,20);save()}
+  show(`<div class="box">${verified?`${bar(pool.length,pool.length)}${reward()}<b>+${Family.bonus} 🪙</b>`:''}<h1>${verified?'完成了！':'練習完成'}</h1><p>${verified?'家長已確認作答':'自評已記錄，未計入成績或獎勵'}　${verified?`${done} / ${pool.length} 題　🍎 +1`:''}</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button>${verified?'<button class="green" onclick="pet()">餵史迪奇</button>':''}</div></div>`);return
+ }
+ d.rounds[game]++;earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<b>+${Family.bonus} 🪙</b><h1>完成了！</h1><p>第一次就答對 ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)
+}
 
 const gloss="compare|inside the door|outside the door|what is there|different|morning|evening|prince|host|there is another|path|long|bloomed|white flower|red flower|walk on|toward|say|one flower|from|the other end|hedgehog|happy|afraid|dare not|come closer|thump, thump|soon after|little elephant|think|strong|should|it hurt so much that|marks what is acted on|raised a foot very high|injury|a moment|girl|cry under a tree|far|ask|balloon|stuck in|climb up|branch|take down|thank you|puncture".split('|')
 const uiEN=Object.fromEntries(`語文星球|Word Planet
@@ -636,8 +675,10 @@ const lessonsEn=[
 ['Science','Which is alive?','a tree','a rock'],['Science','What helps a plant grow?','sunlight','a toy'],['Science','Which part takes in water?','roots','flowers'],['Science','Where does a whale live?','in the ocean','in a tree'],
 ['Math','7 and ___ make 10.','3','4'],['Math','12 and ___ make 20.','8','7'],['Math','Start at 14. Move 3 steps left.','11','17'],['Math','MIYA has 12 apples. She gives away 5. How many are left?','7','17']]
 const skins=['Sakura','Ocean Princess','Sunny Explorer','Star Fairy'], deco=['🪴','🧸','🖼️','🛋️','🌵','💡'],obj=['Plant','Teddy','Art','Sofa','Cactus','Lamp']
-const init=()=>({coins:0,owned:[0],wear:0,items:[],placed:[],wins:[],stats:{},minutes:0,date:day(),last:[],spoken:0})
-let e=d.en??=init(),unit=0,mode=0,round=[],idx=0,res=[],typed='',mistake=false,locked=false,current,opts,rec,url,serial=0,working=false,missing,displayMode=0,category=0
+const init=()=>({coins:0,owned:[0],wear:0,items:[],placed:[],wins:[],stats:{},minutes:0,date:day(),last:[],spoken:0,speechRewardDate:day(),speechRewardRounds:0})
+let e=d.en??=init(),unit=0,mode=0,round=[],idx=0,res=[],typed='',mistake=false,locked=false,current,opts,rec,url,serial=0,working=false,missing,displayMode=0,category=0,voiceEvidence=new Set
+if(!Number.isSafeInteger(e.speechRewardRounds)||e.speechRewardRounds<0)e.speechRewardRounds=0
+if(typeof e.speechRewardDate!=='string')e.speechRewardDate=day()
 const $=get,bi=(a,b)=>a+'<small>'+b+'</small>',btn=(s,fn,c='')=>'<button class="'+c+'" onclick="EN.'+fn+'">'+s+'</button>',pic=()=>'<span class="miya" role="img" aria-label="MIYA"></span>',stars=()=>e.coins+' 🪙'
 function outfit(){document.body.dataset.look=e.wear;save()}
 function stop(){serial++;if(rec){rec.stream.getTracks().forEach(t=>t.stop());if(rec.state==='recording')rec.stop();rec=null}if(url)URL.revokeObjectURL(url);url=null;working=false}
@@ -699,7 +740,7 @@ function sound(k=0){speak(mode===7?current[1]:k===2?current.s:current.w,k===1)}
 const audio=()=>'<div class="wrap">'+btn(dual('♫ 聽一聽','Listen'),'sound()')+btn(dual('慢速播放','Slow'),'sound(1)')+'</div><small id="audioMsg"></small>'
 async function record(){
  if(rec?.state==='recording'){rec.stop();return}
- let token=serial,el=$('mic')
+ let token=serial,el=$('mic'),card=idx
  el.disabled=true
  try{
  window.speechSynthesis?.cancel()
@@ -709,15 +750,16 @@ async function record(){
  let r;try{r=new MediaRecorder(stream)}catch(a){stream.getTracks().forEach(t=>t.stop());throw a}
  rec=r;let chunks=[]
  r.ondataavailable=v=>chunks.push(v.data)
- r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==serial)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));$('listenBack').src=url;$('listenBack').hidden=false;el.innerText='🎤 Record again 再錄一次'}
+ const recordingStarted=performance.now()
+ r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==serial)return;if(url)URL.revokeObjectURL(url);const blob=new Blob(chunks,{type:r.mimeType}),duration=(performance.now()-recordingStarted)/1000;url=URL.createObjectURL(blob);$('listenBack').src=url;$('listenBack').hidden=false;el.innerText='🎤 Record again 再錄一次';if(blob.size&&duration>=2){voiceEvidence.add(card);$('audioMsg').textContent='已完成錄音。Recording saved.'}else{voiceEvidence.delete(card);$('audioMsg').textContent='錄音至少 2 秒才算完成；也可請家長輸入 PIN 確認。Record for at least 2 seconds or ask a parent to confirm.'}}
  r.start();el.disabled=false;el.innerText='⏹ Stop 停止';setTimeout(()=>{if(r.state==='recording')r.stop()},12000)
  }catch{if(token===serial){stop();el.innerText='Mic unavailable · 請直接跟讀';working=true}}
 }
-function start(m,a){if(m===0)Fest.flash(8);mode=m;idx=0;res=[];round=a||mix(group(unit)).slice(0,m>=5?10:5);task()}
+function start(m,a){if(m===0)Fest.flash(8);mode=m;idx=0;res=[];voiceEvidence.clear();round=a||mix(group(unit)).slice(0,m>=5?10:5);task()}
 function task(){
  current=round[idx];let x=current;locked=mistake=false;typed=''
  let w=x.w,z=x.z,part='',title=modes[mode],hint='<details><summary>中文提示 · Hint</summary>'+z+'</details>'
- if(mode===0||mode===2)part='<div class="symbol">'+x.p+'</div><h1>'+w+'</h1>'+hint+audio()+'<p>'+x.s+'</p>'+btn(dual('♫ 例句','Sentence'),'sound(2)')+(mode===2?'<p>Listen, then say the word and sentence. 聽完跟著念。</p><button id="mic" onclick="EN.record()">🎤 Record 錄音</button><br><audio id="listenBack" controls hidden></audio><small>Optional · 12 seconds, deleted on leaving this card. 自選錄音，換題即清除。</small>':'')+'<div class="wrap">'+btn(mode?dual('我念完了','I said it!'):dual('下一張','Next'),'answer(1)','green')+'</div>'
+ if(mode===0||mode===2)part='<div class="symbol">'+x.p+'</div><h1>'+w+'</h1>'+hint+audio()+'<p>'+x.s+'</p>'+btn(dual('♫ 例句','Sentence'),'sound(2)')+(mode===2?'<p>Listen, then say the word and sentence. 聽完跟著念。</p><button id="mic" onclick="EN.record()">🎤 Record 錄音</button><br><audio id="listenBack" controls hidden></audio><small>Recording at least 2 seconds is required for rewards, or a parent can confirm at round end. 錄音至少 2 秒才能領獎，也可由家長在回合結束時確認。</small>':'')+'<div class="wrap">'+btn(mode?dual('我念完了','I said it!'):dual('下一張','Next'),'answer(1)','green')+'</div>'
  if(mode===1){opts=mix([x,...mix(words.filter(y=>y!==x)).slice(0,2)]);part='<div class="question">聽英文，選出圖片<span lang="en">Listen and pick a picture</span></div>'+audio()+'<div class="pictures">'+opts.map((y,i)=>btn(y.p,'answer('+i+')')).join('')+'</div><details><summary>圖片提示 · Picture clues</summary>'+opts.map(y=>y.p+' '+y.z).join('　')+'</details>'}
  if(mode===3){missing=Math.floor(Math.random()*w.length);opts=mix([w[missing],...mix([...'abcdefghijklmnopqrstuvwxyz'].filter(c=>c!==w[missing])).slice(0,2)]);part='<h1 id="missingWord">'+w.slice(0,missing)+'<span id="letterGap">_</span>'+w.slice(missing+1)+'</h1>'+audio()+'<div class="wrap letters">'+opts.map((s,i)=>btn(s,'answer('+i+')')).join('')+'</div>'}
  if(mode===4||mode===5)part=(mode===4?'<h2>'+z+'</h2>'+audio():audio())+'<div id="typed">_</div><div class="keys">'+['qwertyuiop','asdfghjkl','zxcvbnm'].map(row=>'<div>'+[...row].map(c=>btn(c,"keyIn(\x27"+c+"\x27)")).join('')+'</div>').join('')+'</div><div class="wrap">'+btn('⌫','keyIn(0)')+btn(mode===5?dual('送出','Submit'):dual('檢查','Check'),'answer(0)','green')+'</div>'
@@ -733,7 +775,7 @@ function score(x,m,ok){
  const stats=e.stats[x.id]??={},q=stats[m]??=[0,0,false,0,0];q[0]++;if(ok)q[1]++;q[2]=!ok;q[4]=ok?Math.min(4,q[4]+1):0;q[3]=Date.now()+[1,1,3,7,14][q[4]]*86400000;save()}
 function answer(i){
  if(locked)return
- const x=current,r=$('response');if(mode===5&&!typed){r.textContent='Type your answer first. 請先輸入拼字。';return}
+ const x=current,r=$('response');if(mode===2&&rec?.state==='recording'){r.textContent='請先停止錄音，再繼續。Stop the recording before continuing.';return}if(mode===5&&!typed){r.textContent='Type your answer first. 請先輸入拼字。';return}
  let ok=mode===1?opts[i]===x:mode===3?opts[i]===x.w[missing]:[4,5].includes(mode)?typed===x.w:mode===7?opts[i]===x[2]:true
  if([1,3,4,5,7].includes(mode))Fest.hit(ok);if(!mistake&&[1,3,4].includes(mode))score(x,mode===5?4:mode,ok)
  if(!ok&&mode!==5){mistake=true;r.innerHTML='Try again! 再試一次<br>'+(mode===7?'🔎 '+x[2]:x.p+' '+x.z+(mode===1?'':' · '+x.w));if(mode===4)typed=$('typed').textContent='';return}
@@ -751,17 +793,24 @@ function advance(){if(++idx<round.length)return task()
  if(mode===6)return page(bar(round.length,round.length)+'<h2>核對聽寫<span lang="en">Check on paper</span></h2>勾選寫對的字。Tick each correct word.'+round.map((x,i)=>'<label><input class="paper" type="checkbox">'+(i+1)+'. '+x.w+'</label>').join('')+btn(dual('完成','Finish'),'mark()','green'))
  finish()}
 function mark(){document.querySelectorAll('.paper').forEach((el,i)=>{res[i].ok=el.checked;score(round[i],4,el.checked)});finish()}
-function finish(){
+function speechRewardAvailable(){if(e.speechRewardDate!==day()){e.speechRewardDate=day();e.speechRewardRounds=0}if(e.speechRewardRounds>=3)return false;e.speechRewardRounds++;return true}
+function confirmSpeechRound(event){event.preventDefault();if($('speechParentPin').value!==d.parentPin){$('speechParentPinMessage').textContent='PIN 不正確，請再試一次。';$('speechParentPin').select();return false}finish(true);return false}
+function finish(verified=false,practiceOnly=false){
+ const hasAllRecordings=mode===2&&round.every((_,i)=>voiceEvidence.has(i))
+ if(mode===2&&!hasAllRecordings&&!verified&&!practiceOnly){page('<h2>跟讀完成 · 家長確認</h2><p>尚未為每一題完成有效錄音。請由家長輸入 PIN 確認，或只記錄本次練習。</p><form onsubmit="return EN.confirmSpeechRound(event)"><label>家長 PIN<input id="speechParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button class="green" type="submit">確認本回合</button><p id="speechParentPinMessage" role="status"></p></form>'+btn(dual('只記錄練習，不領獎','Practice only, no reward'),'finishPractice()','gold'),'map()',modes[mode]);return}
+ const speechVerified=mode===2&&(hasAllRecordings||verified),rewarded=mode===2?speechVerified&&speechRewardAvailable():true
+ if(mode===2){if(speechVerified)e.spoken+=round.length;else e.spokenPractice=(e.spokenPractice||0)+round.length}
  if(mode===5)res.forEach(r=>score(r.x,4,r.ok));let total=res.filter(r=>r.ok).length
- if(mode===2)e.spoken+=round.length
- if(unit<3&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
+ if(unit<3&&(mode!==2||speechVerified)&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
  if([5,6].includes(mode))e.last=[{date:day(),unit,total,mode},...e.last].slice(0,10)
- Fest.state().english++
+ if(mode!==2||speechVerified)Fest.state().english++
  if(![0,2].includes(mode))Fest.state().correct+=total
- earn(mode!==0&&mode!==2&&total===round.length)
+ if(rewarded)earn(mode!==0&&mode!==2&&total===round.length)
  if(![0,2].includes(mode)&&total===round.length)Fest.flash(11)
- page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+'<h2>+'+Family.bonus+' 🪙　+1 🍎</h2>'+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
+ const rewardMessage=rewarded?'<h2>+'+Family.bonus+' 🪙　+1 🍎</h2>':mode===2&&speechVerified?'<p>今日跟讀獎勵已達上限（3 回）；本次練習已記錄。</p>':mode===2?'<p>自評練習已記錄，未計入獎勵或正式完成次數。</p>':''
+ page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+rewardMessage+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
 }
+function finishPractice(){finish(false,true)}
 function shop(room){if(room)return Family.open(1)
  const labels=room?obj:skins,owned=room?e.items:e.owned,active=i=>room?e.placed.includes(i):e.wear===i
  page('<div class="house">'+e.placed.map(i=>'<span class="decor decor'+i+'">'+deco[i]+'</span>').join('')+pic()+'</div><p>Earn 5 coins per round. 每回獲得 5 金幣。</p><div class="ebox">'+labels.map((s,i)=>btn((room?deco[i]:['🌸','🌊','🌻','🧚'][i])+' '+s+'<small>'+(owned.includes(i)?active(i)?room?'Put away 收起':'Wearing 穿著中':room?'Place 擺放':'Wear 穿上':'Buy 購買 · '+(room?5:10)+' 🪙')+'</small>','buy('+room+','+i+')',active(i)?'pick':'')).join('')+'</div><p id="note"></p>'+btn(room?'Dress Up 換裝':'My Home 小屋','shop('+(1-room)+')'),'map()',room?dual('我的小屋','My Home'):dual('MIYA 換裝','Dress Up'))}
@@ -771,7 +820,7 @@ function buy(room,i){if(room)return Family.use(i);let a=room?e.items:e.owned,c=r
  outfit();shop(room)}
 function report(){
  const backTo=englishActive?'map()':'exit()'
- page('<h2>英文學習紀錄<span lang="en">English progress</span></h2><p>跟讀完成 '+e.spoken+' 次 · Repetitions (self-reported)<br>待複習 Review · '+(misses().map(x=>x.w).join(', ')||'—')+'</p><h3>測驗紀錄 · Tests</h3>'+e.last.map(q=>q.date+' '+units[q.unit]+' '+(q.mode===6?'📝':'🔊')+' '+q.total+'/10').join('<br>')+'<table><tr><th>Word<br>單字</th><th>Listen<br>聽力</th><th>Letter<br>補字</th><th>Spell<br>拼寫</th></tr>'+words.map(x=>'<tr><td>'+x.w+'</td>'+[1,3,4].map(k=>{const q=e.stats[x.id]?.[k];return '<td>'+(q?(q[2]?'🔁':'')+q[1]+'/'+q[0]:'—')+'</td>'}).join('')+'</tr>').join('')+'</table><p>首次答對／總題數，含紙本自評。First tries, including paper self-checks.</p>'+btn('Export 匯出英文進度','backup()')+'<label>Import 匯入英文進度<input type="file" accept=".json" onchange="EN.restore(this)"></label><p id="note"></p>',backTo)
+ page('<h2>英文學習紀錄<span lang="en">English progress</span></h2><p>跟讀確認完成 '+e.spoken+' 次 · Verified repetitions<br>待複習 Review · '+(misses().map(x=>x.w).join(', ')||'—')+'</p><h3>測驗紀錄 · Tests</h3>'+e.last.map(q=>q.date+' '+units[q.unit]+' '+(q.mode===6?'📝':'🔊')+' '+q.total+'/10').join('<br>')+'<table><tr><th>Word<br>單字</th><th>Listen<br>聽力</th><th>Letter<br>補字</th><th>Spell<br>拼寫</th></tr>'+words.map(x=>'<tr><td>'+x.w+'</td>'+[1,3,4].map(k=>{const q=e.stats[x.id]?.[k];return '<td>'+(q?(q[2]?'🔁':'')+q[1]+'/'+q[0]:'—')+'</td>'}).join('')+'</tr>').join('')+'</table><p>首次答對／總題數，含紙本自評。First tries, including paper self-checks.</p>'+btn('Export 匯出英文進度','backup()')+'<label>Import 匯入英文進度<input type="file" accept=".json" onchange="EN.restore(this)"></label><p id="note"></p>',backTo)
 }
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({miyaEnglish:1,data:e})],{type:'application/json'}));a.download='MIYA-English-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function valid(v){try{const num=n=>Number.isSafeInteger(n)&&n>=0,ids=(arr,n)=>Array.isArray(arr)&&arr.every(i=>num(i)&&i<n)
@@ -782,7 +831,7 @@ if(confirm('Replace English progress? 取代本機英文進度？')){e=d.en=v;Fa
 }catch{$('note').textContent='Invalid backup 無法讀取備份'}}
 setInterval(()=>{if(working&&!document.hidden){if(day()!==e.date){e.minutes=0;e.date=day()}e.minutes+=10;save();if(e.minutes===1200){Fest.flash(10);$('enTask')?.insertAdjacentHTML('afterbegin','<p>20 minutes! 休息一下吧！</p>')}}},10000)
 outfit()
-return {valid,sync(){e=d.en;wear(d.skin);outfit()},map,exit,stop,hub,start,extra,extend,voice,sound,record,answer,keyIn,advance,mark,shop,buy,report,backup,restore,review}
+return {valid,sync(){e=d.en;wear(d.skin);outfit()},map,exit,stop,hub,start,extra,extend,voice,sound,record,answer,keyIn,advance,mark,shop,buy,report,backup,restore,review,confirmSpeechRound,finishPractice}
 })()
 const Cloud=(()=>{
 const base='https://ssgfuriodxrhpowwxdwz.supabase.co',pub='sb_publishable_FVq71znbi6S_zvKSVtc0IQ_oUveVyky',path='/rest/v1/miya_saves'
@@ -796,7 +845,7 @@ async function api(url,method='GET',body){
  throw Error(r.status===429?'稍後再試 · Try later':r.status===409?'已有存檔，請重新讀取 · Reload first':r.status===400||r.status===422?'請確認信箱、密碼及驗證狀態。Check email, password and verification.':'無法同步，請檢查網路或重新登入。Check connection or sign in again.')}
  return r.status===204?null:r.json()}
 function open(){
- show('<div class="box"><div class="row"><button onclick="parents()">‹ Parents 家長</button><b>☁️ 家長同步 · Cloud</b></div><p>只同步學習進度與獎勵，不上傳錄音或照片。<br>Progress and rewards only. No recordings or photos.</p>'+(session?
+ show('<div class="box"><div class="row"><button onclick="parents()">‹ Parents 家長</button><b>☁️ 家長同步 · Cloud</b></div><p>只同步學習進度與獎勵，不上傳錄音、照片、孩子檔案或家長 PIN。<br>Progress and rewards only. No recordings, photos, child profile or parent PIN.</p>'+(session?
  '<p id="stamp"></p><button onclick="Cloud.run(3)">↓ 下載至本機 · Download</button> <button onclick="Cloud.run(4)">↑ 上傳至雲端 · Upload</button><p>先在原裝置上傳，再用同一帳號在另一台下載。<br>Upload first, then download on your other device.</p><button onclick="Cloud.run(2)">重新讀取 · Refresh</button> <button onclick="Cloud.run(5)">登出 · Sign out</button>':
  '<form class="cloudForm" onsubmit="event.preventDefault();Cloud.run(0)"><label>家長信箱 · Parent email<input required type="email" autocomplete="email" id="mail"></label><label>密碼 · Password<input required minlength="8" autocomplete="current-password" type="password" id="pw"></label><button class="green">登入 · Sign in</button> <button type="button" onclick="Cloud.run(1)">註冊 · Sign up</button></form><p>密碼至少 8 碼。首次註冊請先點信中連結，再回這裡登入。<br>Use 8+ characters. Verify your email, then return here to sign in.</p>')+'<p id="cloudMsg" role="status"></p><small>登入只在本頁有效。登出後裝置仍保留本機進度。<br>Page-only sign-in. Local progress stays after sign-out.</small></div>')
  if(session)get('stamp').textContent=row?'☁️ '+new Date(row.updated_at).toLocaleString()+' · v'+row.version:'尚無雲端存檔 · No save yet'
@@ -821,12 +870,13 @@ async function run(k){
  if(k===3){
  if(!row){msg.textContent='No save · 尚無存檔';return}
  if(!validate(row.progress))throw Error('Incompatible save · 存檔格式不符')
- if(!confirm('下載將取代這台裝置的國語、英文及獎勵紀錄。Replace all local progress?')){msg.textContent='';return}
- d=structuredClone(row.progress);EN.sync();Family.grant();known=row.version
+ if(!confirm('下載將取代這台裝置的國語、英文及獎勵紀錄；孩子檔案、家長 PIN 與自評練習紀錄會保留在本機。Download replaces learning progress; child profile, parent PIN and self-rated practice stay on this device.')){msg.textContent='';return}
+ const localOnly={profile:d.profile,parentPin:d.parentPin,dictationPracticeRounds:d.dictationPracticeRounds,dictationPracticeLog:d.dictationPracticeLog}
+ d=structuredClone(row.progress);Object.assign(d,localOnly);EN.sync();Family.grant();known=row.version
  }else{
  if(!validate(d))throw Error('Check local save · 請檢查本機紀錄')
  if(row&&known!==row.version&&!confirm('雲端有其他進度。確定用本機全部進度取代？Replace the cloud save with local progress?')){msg.textContent='';return}
- let updated=await api(path+(row?'?version=eq.'+row.version:''),row?'PATCH':'POST',{progress:d,version:(row?.version||0)+1,updated_at:new Date().toISOString()})
+ let updated=await api(path+(row?'?version=eq.'+row.version:''),row?'PATCH':'POST',{progress:cloudProgress(),version:(row?.version||0)+1,updated_at:new Date().toISOString()})
  if(!updated.length)throw Error('雲端有新版，請重新讀取。Cloud changed. Refresh first.')
  row=updated[0];known=row.version
  }
@@ -1182,7 +1232,7 @@ const Stage=(()=>{
  ['動作','Gestures','用手勢演出故事。','Act out the story with your hands.'],
  ['儀態','Poise','抬頭看大家，站穩、微笑。','Stand tall, look up and smile.']
  ]
- let custom='',source=0,part=0,clockId=null,startTime=0,ctx,rounds=0,stars=0,marked=new Set()
+ let custom='',source=0,part=0,clockId=null,startTime=0,finalSeconds=120,ctx,rounds=0,stars=0,marked=new Set()
  const key='miya.story.stage.1'
  try{const r=JSON.parse(localStorage.getItem(key));if(Number.isSafeInteger(r?.rounds)&&Number.isInteger(r?.stars)){rounds=r.rounds;stars=r.stars}}catch{}
  function store(){try{localStorage.setItem(key,JSON.stringify({rounds,stars}))}catch{}}
@@ -1268,7 +1318,7 @@ const Stage=(()=>{
  <div id="audience">${boss}<p>${bi('看著觀眾，慢慢說。','Look at the audience. Take your time.')}</p></div></div>
  ${btn('open()','取消這回','Cancel round')}`)
  if(a.length)writeScript(get('scriptView'),a.join('\n\n'))
- startTime=performance.now();clockId=setInterval(tick,100)
+ startTime=performance.now();finalSeconds=120;clockId=setInterval(tick,100)
  }
  function toggle(){
  const el=get('scriptView');el.hidden=!el.hidden
@@ -1286,23 +1336,25 @@ const Stage=(()=>{
  }
  function finish(){
  if(clockId===null)return
- const seconds=elapsed();leave()
+ const seconds=elapsed();finalSeconds=seconds;leave()
  if(seconds===120)sound()
  rounds++;marked.clear();store();Family.story(rounds)
  render(top()+`<div class="theatre" role="status"><b>✦　${time(seconds)}　✦</b>
  <h1>${seconds===120?bi('🔔 鈴響了，請下台！','Time’s up! Step down.'):bi('演出完成！','Well done!')}</h1>
- ${bi('謝謝 MIYA！沒講完也不扣分。','Thank you, MIYA! No penalty for an unfinished story.')}</div>
+ ${bi('謝謝 MIYA！沒講完也不扣分。','Thank you, MIYA! No penalty for an unfinished story.')}
+ ${seconds<30?`<p class="prompt">${bi('這次練習了 '+seconds+' 秒。下次慢慢多說一會，再挑戰五顆星！','You practiced for '+seconds+' seconds. Take your time and tell a little more to earn all five stars!')}</p>`:''}</div>
  <div class="panel"><h2 id="earned" aria-live="polite"></h2>${bi('和家人一起點亮做到的項目。練習星星不代表正式分數。','Tap each skill you showed. Practice stars are not official scores.')}
  <div class="marks">${skills.map(([z,e,a,b],i)=>`<button aria-pressed="false" onclick="Stage.mark(${i},this)"><span>${bi(z+' · '+a,e+' · '+b)}</span></button>`).join('')}</div>
  <p class="prompt" id="coach"></p><div class="actions">${btn('practice(0)','再練一次','Rehearse','gold')}${btn('start()','再挑戰','Play again','go')}</div></div>`)
  feedback()
  }
- function feedback(){
- const n=marked.size,tip=skills.find((v,i)=>!marked.has(i))
+  function feedback(){
+  const n=marked.size,tip=skills.find((v,i)=>!marked.has(i))
  get('earned').innerHTML=bi('★ '+n+' / 5　'+(n===5?'故事小天使！':'我的舞台星星'),n===5?'Storytelling champion!':'My stage stars')
- get('coach').innerHTML=tip?bi('下次試試看，'+tip[2],'Next time, '+tip[3].toLowerCase()):bi('五顆星！甘圖艦長為你鼓掌！','Five stars! Captain Gantu applauds you!')
+  get('coach').innerHTML=finalSeconds<30&&n>=4?bi('練習滿 30 秒，就能點亮第 5 顆星。下次慢慢說！','Tell your story for at least 30 seconds to earn the fifth star. Take your time!'):tip?bi('下次試試看，'+tip[2],'Next time, '+tip[3].toLowerCase()):bi('五顆星！甘圖艦長為你鼓掌！','Five stars! Captain Gantu applauds you!')
  }
  function mark(i,el){
+  if(!marked.has(i)&&finalSeconds<30&&marked.size>=4){get('coach').innerHTML=bi('練習滿 30 秒，就能點亮第 5 顆星。下次慢慢說！','Tell your story for at least 30 seconds to earn the fifth star. Take your time!');return}
  if(marked.has(i))marked.delete(i);else marked.add(i)
  el.setAttribute('aria-pressed',marked.has(i));feedback()
  stars=Math.max(stars,marked.size);store()
