@@ -132,23 +132,47 @@ button:disabled:hover{transform:none;filter:none}
 .marks button[aria-pressed=true]:before{content:'★';color:#96510b}
 @media(max-width:510px){.storyGate .gantu{width:64px}.storyGate{gap:2%;padding:12px 4px}.storyGate [lang=en]{font-size:12px}.stagePlay .panel{padding:12px}.theatre .gantu{width:min(33vw,126px)}.stagePlay button{padding:10px}.stagePlay .row{font-size:15px}.stagePlay .clock button{font-size:16px}}
 .ohGate{display:block;width:100%;padding:15px;margin:16px auto;background:linear-gradient(110deg,#b5f3e2,#c4e7ff,#e7d6ff);color:#223768}
-.ohNav,.ohGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto}
-.oh button{background:#eef5ff;min-width:0;padding:12px 5px}.oh button[aria-pressed=true]{background:#365ac8;color:white}
-.ohGrid button{background:linear-gradient(#fff3d6,#ffe1da)}.ohGrid small{display:block;font-size:14px}
-.oh select{max-width:100%;background:#f5f1ff;margin:6px auto 16px}.ohFace{display:block;width:min(110px,95%);margin:auto}.ohFace svg{width:100%}.ohGrid button:disabled .ohFace{filter:brightness(.17)}
-.ohIcon{display:block;font-size:36px}#ohMsg{font-weight:800;color:#773275}
+.box.oh{display:block;max-width:none;width:100%;padding:24px;text-align:left;background:#f6f7f3;border-color:#e4ece5;color:#31465a;box-shadow:none}
+.oh button{min-width:0;padding:10px 14px;border:1px solid #e3ebe5;border-radius:13px;background:#fff;box-shadow:none;font-size:14px}
+.oh button:hover{transform:none;filter:brightness(.97)}
+.ohTop,.ohBrand,.ohStats,.ohHeading,.ohRoomTop,.ohRoomFooter,.ohActions,.ohSectionHead{display:flex;align-items:center;gap:12px}
+.ohTop,.ohHeading,.ohRoomTop,.ohRoomFooter,.ohSectionHead{justify-content:space-between}
+.ohTop{margin-bottom:20px;flex-wrap:wrap}.ohBrand{color:#294a44;font-size:18px}.ohBrandIcon{display:grid;place-items:center;width:45px;height:45px;border-radius:15px;background:#d7eae3;font-size:23px}
+.ohBrand small{display:block;font:800 11px/1.3 Arial,sans-serif;letter-spacing:.12em;color:#80918e}.ohStats{gap:7px;flex-wrap:wrap}
+.ohStat{padding:9px 12px;border:1px solid #e3ebe5;border-radius:13px;background:#fff;font-size:14px;font-weight:bold;white-space:nowrap}
+.ohLayout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+.ohSidebar,.ohMain{background:#fff;border:1px solid #e9eee9;border-radius:22px;box-shadow:0 12px 35px #506d5c0b}
+.ohSidebar{padding:16px 10px}.ohSidebarTitle{padding:2px 12px 10px;color:#8b9b92;font-size:11px;letter-spacing:.1em;font-weight:800}
+.ohNav{display:flex;flex-direction:column;gap:5px}
+.oh .ohNav button{display:flex;align-items:center;gap:9px;width:100%;padding:11px;text-align:left;border:0;background:transparent;color:#60756b;white-space:nowrap}
+.oh .ohNav button[aria-pressed=true]{background:#e7f2eb;color:#356b54}.ohNavIcon{font-size:19px;width:25px;text-align:center;flex:none}
+.ohSidebarHint{margin:20px 8px 2px;padding:13px;background:#fbf6e8;border-radius:14px;color:#796b47;font-size:12px;line-height:1.6}
+.ohMain{min-width:0;padding:25px}.ohHeading{gap:12px;margin-bottom:20px}.ohHeading h1{margin:0;color:#304c43;font-size:26px;letter-spacing:0}.ohHeading p{margin:4px 0 0;color:#61776b;font-size:14px}
+.ohTag{flex:none;padding:7px 10px;border-radius:10px;background:#f0f6f1;color:#52785f;font-size:12px;font-weight:bold}
+.ohIntro{margin-bottom:18px;padding:15px 18px;border-radius:15px;background:#f5f8f3;color:#526e5d;font-size:14px}.ohIntro h2{margin:0;font-size:17px}
+.ohIntro .bar,.ohProgress .bar{margin-top:10px}.oh .bar{background:#edf2ed}.oh .bar div{background:#8cba99}
+.ohSectionHead{margin:0 0 14px;flex-wrap:wrap}.ohSectionHead p,.ohRoomFooter p{margin:0;color:#64796c;font-size:13px}.ohSectionHead h2{margin:0;font-size:17px}
+.oh select{max-width:100%;margin:0;padding:9px 12px;border:1px solid #e4ece5;border-radius:12px;background:#fff;box-shadow:none;font-size:14px}
+.ohGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.oh .ohGrid button{padding:14px 10px;border:1px solid #edf1ec;background:#f9faf7;line-height:1.4}
+.oh .ohGrid button[aria-pressed=true]{background:#e7f2eb;border-color:#9bc6a8;color:#315b43}.ohGrid small{display:block;margin-top:5px;color:#526b5c;font-size:13px}
+.ohFace{display:block;width:min(110px,95%);margin:auto}.ohFace svg{width:100%}.ohGrid button:disabled .ohFace{filter:brightness(.3)}
+.ohIcon{display:block;padding:10px 0;margin-bottom:8px;border-radius:12px;background:#f0f5ef;font-size:36px}#ohMsg{font-weight:800;color:#773275}
+.oh #ohMsg:not(:empty){background:#fff3d6;padding:12px;border-radius:16px;margin:0 0 16px}
+.ohRoomTop{margin-bottom:12px}.ohRoomTop label{padding:0;font-size:13px;color:#64796c;font-weight:bold}
+.ohRoomFooter{margin-top:16px;flex-wrap:wrap}.ohActions{flex-wrap:wrap}.oh .ohPrimary{background:#638e76;color:#fff;border-color:#638e76}.oh .ohSecondary{background:#f0f5ef;color:#426b51;border-color:#f0f5ef}
+.ohProgress{padding:15px;margin-top:12px;border:1px solid #edf1ec;border-radius:15px}.ohProgress p{margin:0;font-size:14px}.ohDaily p{padding:13px 15px;margin:10px 0 0;border:1px solid #edf1ec;border-radius:15px;font-size:14px}
 #ohRoom{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;height:clamp(310px,48vw,460px);background:linear-gradient(var(--sky),#fff5 71%,#fff9 71% 73%,transparent 73%),repeating-linear-gradient(90deg,var(--floor) 0 62px,#fff6 62px 65px),var(--floor)}
 .ohWindow{position:absolute;right:8%;top:9%;background:#c0edff;border:9px solid white;border-radius:60px 60px 12px 12px;font-size:65px;width:120px;box-shadow:0 5px #0001}
 .ohCast{display:flex;align-items:end;justify-content:center;position:absolute;bottom:9%;width:100%;filter:drop-shadow(0 6px 2px #0002)}
 .ohCast>*{max-width:24%}.ohCast .miya{background-position:bottom center}
-.ohCast button,.oh .ohProp{padding:0;box-shadow:none;background:transparent}
+.ohCast button,.oh .ohProp{padding:0;border:0;box-shadow:none;background:transparent}
 .ohCast button{width:96px}.ohCast button svg{width:100%}
 .oh .ohProp,.oh .ohProp:hover{position:absolute;transform:translate(-50%,-50%);touch-action:none;user-select:none;font-size:clamp(30px,6vw,58px);white-space:nowrap;line-height:1.15;filter:drop-shadow(0 3px 1px #0002);cursor:grab}.oh .ohProp:active{z-index:2}
-@media(max-width:650px){.ohGrid,.ohNav{grid-template-columns:repeat(2,minmax(0,1fr))}.oh button,.oh .row{font-size:14px}.oh .row{flex-wrap:wrap}.oh h2{font-size:19px}.oh .ohProp{font-size:29px}.ohCast .miya{height:112px}}
-.ohGrid button[aria-pressed=true] small{color:white}.ohCast button{position:relative}.ohGrid button:disabled small{color:#344563}
-.oh .ohNav button{font-weight:bold}.oh #ohMsg:not(:empty){background:#fff3d6;padding:12px;border-radius:16px;margin:10px auto}
+.ohCast button{position:relative}.ohGrid button:disabled small{color:#526b5c}
 .oh .ohProp{min-width:42px;min-height:42px}.oh .ohProp[data-id="6"]{filter:hue-rotate(30deg)}
-@media(max-width:480px){.oh .row{gap:5px}.oh .row button{padding:12px 6px}.oh .row b{font-size:13px}}
+@media(max-width:760px){.box.oh{padding:14px}.ohTop{gap:10px;margin-bottom:14px}.ohBrand{font-size:16px}.ohStats{gap:5px}.ohStat,.oh .ohStats button{padding:8px;font-size:12px}.ohLayout{grid-template-columns:1fr;gap:12px}.ohSidebar{padding:7px;overflow:hidden}.ohSidebarTitle,.ohSidebarHint{display:none}.ohNav{flex-direction:row;overflow-x:auto;scrollbar-width:thin}.oh .ohNav button{flex:0 0 auto;width:auto;padding:10px;font-size:13px}.ohNavIcon{font-size:17px;width:auto}.ohMain{padding:18px 15px}.ohHeading h1{font-size:22px}.ohHeading p{font-size:13px}.ohGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.oh .ohProp{font-size:29px}.ohCast .miya{height:112px}}
+@media(max-width:400px){.ohRoomTop{align-items:flex-start;flex-direction:column;gap:4px}.ohHeading{align-items:flex-start}.ohTag{font-size:10px}.ohMain{padding:16px 12px}}
 #sunDialog{width:min(94vw,550px);max-height:92dvh;overflow:auto;border:5px solid white;border-radius:30px;background:radial-gradient(circle at 50% 33%,#fffaf0 15%,transparent 55%),linear-gradient(155deg,#ffdadf,#fff1c8 56%,#b6efef);padding:22px 15px;color:#293764;text-align:center;box-shadow:0 20px 70px #34245644}
 #sunDialog::backdrop{background:#201944aa;backdrop-filter:blur(4px)}
 #sunDialog h2{padding:0 22px;margin:8px auto;font-size:clamp(22px,5vw,30px);color:#a62354}
@@ -164,7 +188,7 @@ button:disabled:hover{transform:none;filter:none}
 .bigPic,.sunPhoto svg,#sunFlash,.sunBar svg{animation:wavePic .8s ease-out}
 #wish{white-space:pre-wrap;overflow-wrap:anywhere}
 .ohCast svg{vertical-align:bottom}.oh .ohCast button{align-self:end}.oh .ohProp[data-id="86"]{background:linear-gradient(120deg,#ffd9a8,#ffc6dc);border:3px solid white}
-.ohParty{background:linear-gradient(120deg,#ffe9b9,#ffdae9);margin:10px auto;border-radius:18px;padding:10px}
+.oh .ohParty{background:linear-gradient(120deg,#ffe9b9,#ffdae9)}
 .ohCast.birthdayCast .miya:after,.sunPhoto .miya:after{display:block!important;line-height:1;content:'👑'!important;background:none!important;inset:-14% auto auto 21%!important;font-size:32px!important;transform:rotate(-17deg)}
 .ribbons{font-size:26px;text-align:center}.bigGift{position:absolute;bottom:0;left:4%;font-size:54px}
 #sunDialog .present small{color:inherit}
@@ -967,7 +991,14 @@ function art(i){
  ${i===1||i===2?'<path d="M29 26C7 1 4 34 16 34C-1 48 27 55 27 39C43 56 53 27 36 32C54 14 25 8 29 26Z" fill="#fa4564"/><circle cx="27" cy="33" r="5" fill="#ffda40"/>':i===5?'<path d="M53 92h14l-6 14z" fill="#63429b"/>':''}
  </g></svg>`
 }
-const tags=['星際夥伴 Friends','我的小屋 Home','家具商店 Shop','我的倉庫 Inventory','成就 Awards','每日任務 Daily']
+const tags=[
+ ['🌺','星際夥伴','Friends','邀請喜歡的朋友，一起來小屋玩。'],
+ ['🏡','我的小屋','Home','和喜歡的夥伴一起，打造舒服的角落。'],
+ ['🛍️','家具商店','Shop','挑選喜歡的家具，佈置專屬小屋。'],
+ ['🧺','我的倉庫','Inventory','找到已擁有的家具，放進小屋裡。'],
+ ['🏆','成就','Awards','每一次的練習，都能累積新的驚喜。'],
+ ['🎁','每日任務','Daily','每天練習一點點，慢慢累積進步。']
+]
 let tab=0,filter=-1
 const nav=(i,z)=>`<button aria-pressed="${tab===i}" onclick="Family.open(${i})">${z}</button>`
 const gate=()=>`<button class="ohGate dual" onclick="Family.open(0)">🌺 星際夥伴樂園 · Ohana World　 Lv.${level()}　${limit()}/6 ▶</button>`
@@ -981,8 +1012,8 @@ function dance(el,i){
 }
 const sparks=['','🌺','💕','⚡','🥪','👔','🧪']
 function friends(){
- return `<h2>${next()}</h2>${bar(limit()===6?15:(d.feed+3)%15,15)}
- <p>選兩位到家裡玩 · Invite up to two friends</p><div class="ohGrid">${names.slice(1).map((name,j)=>{
+ return `<div class="ohIntro"><h2>${next()}</h2>${bar(limit()===6?15:(d.feed+3)%15,15)}</div>
+ <div class="ohSectionHead"><div><h2>我的夥伴 · My friends</h2><p>選兩位到家裡玩 · Invite up to two friends</p></div><span class="ohTag">${data().guests.length} / 2</span></div><div class="ohGrid">${names.slice(1).map((name,j)=>{
  const i=j+1,on=data().guests.includes(i),lock=i>limit()
  return `<button ${lock?'disabled':''} aria-pressed="${on}" onclick="Family.invite(${i})"><span class="ohFace">${art(i)}</span>Lv.${lv(i)} · ${name}<small>${goods[6+i].icon} ${goods[6+i].title}</small><small>${lock?'🔒':on?'✓ 送回家 · Dismiss':'＋ 邀請 · Invite'}</small></button>`
  }).join('')}</div>`
@@ -1015,14 +1046,14 @@ const canVisit=i=>i===7?Fest.owned(28):i<=limit()
 const layout=()=>data().layouts[data().room]
 function room(){
  const a=data(),[sky,floor,token]=palettes[a.room].split(',')
- return `<select aria-label="房間 Room" onchange="Family.change(+this.value)">${themes.map((s,i)=>`<option value="${i}" ${i===a.room?'selected':''} ${canVisit(i)?'':'disabled'}>${i===7?'🏅':'Lv.'+lv(i)} ${s}</option>`).join('')}</select>
+ return `<div class="ohRoomTop"><label for="ohRoomSelect">目前的房間 · Room</label><select id="ohRoomSelect" onchange="Family.change(+this.value)">${themes.map((s,i)=>`<option value="${i}" ${i===a.room?'selected':''} ${canVisit(i)?'':'disabled'}>${i===7?'🏅':'Lv.'+lv(i)} ${s}</option>`).join('')}</select></div>
  <div id="ohRoom" style="--sky:${sky};--floor:${floor}"><span class="ohWindow">${token}</span>${a.room===7?'<div class="ribbons">✨ 🎈 🎀 🎊 🎈 ✨</div><span class="bigGift">🎁</span>':''}
  ${Fest.owned(27)?'<span style="position:absolute;left:6%;top:2%;font-size:3em">🎈</span>':''}
  <div class="ohCast ${a.room===7?'birthdayCast':''}"><span class="miya"></span>${avatar(a.room===7?18:d.skin,95)}${a.guests.filter(i=>i<=limit()).map(i=>`<button onclick="Family.dance(this,${i})">${art(i)}</button>`).join('')}</div>
  ${layout().map(([id,x,y])=>`<button class="ohProp" data-id="${id}" aria-label="${goods[id].title}" style="left:${x}%;top:${y}%">${goods[id].icon}</button>`).join('')}</div>
- <p>拖曳移動，點一下收起 · Drag to move, tap to store</p>
- ${Fest.owned(28)?'<button class="ohParty" onclick="Fest.party(0)">🏅 👑 生日派對房 · Birthday room 🎂 🎁</button>':''}
- ${nav(3,'＋ 擺家具 · Place items')} <button onclick="EN.shop(0)">換裝 · Dress up</button>`
+ <div class="ohRoomFooter"><p>☝️ 拖曳移動，點一下收起 · Drag to move, tap to store</p><div class="ohActions">
+ ${Fest.owned(28)?'<button class="ohParty" onclick="Fest.party(0)">🏅 生日派對房 · Birthday room 🎂</button>':''}
+ <button class="ohSecondary" onclick="EN.shop(0)">👕 換裝 · Dress up</button><button class="ohPrimary" onclick="Family.open(3)">＋ 擺家具 · Place items</button></div></div>`
 }
 function bind(){
  for(const el of document.querySelectorAll('.ohProp')){
@@ -1045,7 +1076,7 @@ function bind(){
 }
 const placed=id=>layout().some(x=>x[0]===id)
 function catalog(){
- return `<select aria-label="種類 Category" onchange="Family.filter(+this.value)"><option value="-1">全部 All · ${d.en.items.length}/92</option>${groups.map((s,i)=>`<option value="${i}" ${filter===i?'selected':''}>${s}</option>`).join('')}</select>
+ return `<div class="ohSectionHead"><div><h2>${tab===3?'已擁有的家具 · Your items':'探索家具 · Explore items'}</h2><p>已收集 · Collected ${d.en.items.length}/92</p></div><select aria-label="種類 Category" onchange="Family.filter(+this.value)"><option value="-1">全部 All · ${d.en.items.length}/92</option>${groups.map((s,i)=>`<option value="${i}" ${filter===i?'selected':''}>${s}</option>`).join('')}</select></div>
  <div class="ohGrid">${goods.map(({icon,title,g,cost},i)=>{
  if(filter>=0&&filter!==g||tab===3&&!have(i))return ''
  const action=have(i)?placed(i)?'收起 Store':'擺放 Place':cost?['⚪','🟢','🔵','🟣'][[5,15,30,60].indexOf(cost)]+' 購買 Buy 🪙 '+cost:'🔒 '+(g===1?'Lv.'+lv(i-6):'成就 Awards')
@@ -1068,15 +1099,19 @@ function use(id){
 }
 function awards(){return goals().map(([label,n,t],j)=>{
  const g=goods[j+13]
- return `<p>${have(j+13)?'✅':'🔒'} ${g.icon} ${g.title} · ${label} ${Math.min(n,t)}/${t}</p>${bar(Math.min(t,n),t)}`
+ return `<div class="ohProgress"><p>${have(j+13)?'✅':'🔒'} ${g.icon} ${g.title} · ${label} ${Math.min(n,t)}/${t}</p>${bar(Math.min(t,n),t)}</div>`
 }).join('')}
 function open(i=0){
  if(tab!==i)filter=-1
  tab=i;grant()
- const html=[friends,room,catalog,catalog,awards,()=>`<h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}
- <p>完成每回 +🍎 1 +🪙 5 · Each round</p><p>答題全對 +🪙 5 · Perfect quiz</p><p>每日第三回 +🪙 15 · Third round ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p>`][i]()
- show(`<div class="box dual oh"><div class="row"><button onclick="returnMap()">‹ 回首頁 Home</button><b>Lv.${level()}　🪙 ${d.en.coins}</b><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div>
- <div class="ohNav">${tags.map((t,k)=>nav(k,t)).join('')}</div><div id="ohMsg" role="status"></div>${html}</div>`)
+ const html=[friends,room,catalog,catalog,awards,()=>`<div class="ohIntro"><h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}</div>
+ <div class="ohDaily"><p>完成每回 +🍎 1 +🪙 5 · Each round</p><p>答題全對 +🪙 5 · Perfect quiz</p><p>每日第三回 +🪙 15 · Third round ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p></div>`][i]()
+ show(`<div class="box oh"><div class="ohTop"><div class="ohBrand"><span class="ohBrandIcon">🌺</span><div><b>星際夥伴樂園</b><small>OHANA WORLD</small></div></div>
+ <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">🪙 ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
+ <div class="ohLayout"><aside class="ohSidebar"><div class="ohSidebarTitle">EXPLORE · 探索</div><nav class="ohNav" aria-label="小屋功能 House navigation">${tags.map(([icon,name,en],k)=>nav(k,`<span class="ohNavIcon">${icon}</span><span class="dual">${name}<span lang="en">${en}</span></span>`)).join('')}</nav><p class="ohSidebarHint">✨ 和夥伴一起，把小屋佈置成喜歡的模樣。</p></aside>
+ <section class="ohMain"><div class="ohHeading"><div><h1 class="dual">${tags[i][1]}</h1><p>${tags[i][3]}</p></div><span class="ohTag">${tags[i][2]}</span></div><div id="ohMsg" role="status"></div>${html}</section></div></div>`)
+ const navigation=document.querySelector('.ohNav'),active=navigation.querySelector('[aria-pressed=true]')
+ if(navigation.scrollWidth>navigation.clientWidth)navigation.scrollLeft+=active.getBoundingClientRect().left-navigation.getBoundingClientRect().left
  if(i===1){bind();if(data().room===1)Fest.flash(14)}
 }
 return {art,names,gate,grant,valid,pay,open,invite,cheer,dance,welcome,use,next,level,get bonus(){return bonus},story:n=>{data().stories=Math.max(data().stories+1,n);grant();save()},filter:i=>{filter=i;open(tab)},change:i=>{if(canVisit(i)){data().room=i;open(1)}}}
