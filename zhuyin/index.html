@@ -97,9 +97,9 @@ button:disabled:hover{transform:none;filter:none}
 .storyGate,.theatre{background:radial-gradient(ellipse at 50% 100%,#8151ae,#382464 77%);color:#fff;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;text-align:center}
 .storyGate{display:flex;align-items:center;justify-content:center;gap:5%;width:100%;padding:8px 2%;font-size:clamp(16px,3vw,26px);box-shadow:0 5px #28194a;margin-top:18px}
 .storyGate b,.theatre b{color:#ffdf80}
-.stagePlay .theatre .chime{display:inline-block;vertical-align:middle}
-.chime{width:110px;vertical-align:middle;animation:bellFloat 3s ease-in-out infinite}
-@keyframes bellFloat{50%{transform:translateY(-5px) rotate(4deg)}}
+.stagePlay .theatre .gantu{display:inline-block;vertical-align:middle}
+.gantu{width:110px;height:auto;filter:drop-shadow(0 0 2px white) drop-shadow(0 4px 3px #1a0f3644);vertical-align:middle;animation:gantuFloat 3s ease-in-out infinite}
+@keyframes gantuFloat{50%{transform:translateY(-5px) rotate(4deg)}}
 .stagePlay{text-align:center;margin:auto;max-width:840px}
 .stagePlay .row{flex-wrap:wrap}
 .stagePlay button{line-height:1.3}
@@ -108,7 +108,7 @@ button:disabled:hover{transform:none;filter:none}
 .theatre:after{left:auto;right:0;transform:scaleX(-1)}
 .theatre h1{font-size:clamp(24px,5vw,40px);line-height:1.25;margin:6px auto 12px;color:white}
 .theatre .miya{height:130px;width:90px}
-.theatre .chime{width:128px}
+.theatre .gantu{width:145px}
 .stagePlay .panel{background:white;padding:18px;border-radius:22px;margin:14px auto;box-shadow:0 4px #dee6fb}
 .stagePlay h2,.stagePlay p{margin:8px auto}
 .stagePlay .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
@@ -130,7 +130,7 @@ button:disabled:hover{transform:none;filter:none}
 .marks button:before{content:'☆';font-size:32px;color:#62548f}
 .marks button[aria-pressed=true]{background:#fff0b9;box-shadow:0 3px #edbd55}
 .marks button[aria-pressed=true]:before{content:'★';color:#96510b}
-@media(max-width:510px){.storyGate .chime{width:64px}.storyGate{gap:2%;padding:12px 4px}.storyGate [lang=en]{font-size:12px}.stagePlay .panel{padding:12px}.theatre .chime{width:96px}.stagePlay button{padding:10px}.stagePlay .row{font-size:15px}.stagePlay .clock button{font-size:16px}}
+@media(max-width:510px){.storyGate .gantu{width:64px}.storyGate{gap:2%;padding:12px 4px}.storyGate [lang=en]{font-size:12px}.stagePlay .panel{padding:12px}.theatre .gantu{width:min(33vw,126px)}.stagePlay button{padding:10px}.stagePlay .row{font-size:15px}.stagePlay .clock button{font-size:16px}}
 .ohGate{display:block;width:100%;padding:15px;margin:16px auto;background:linear-gradient(110deg,#b5f3e2,#c4e7ff,#e7d6ff);color:#223768}
 .ohNav,.ohGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto}
 .oh button{background:#eef5ff;min-width:0;padding:12px 5px}.oh button[aria-pressed=true]{background:#365ac8;color:white}
@@ -1150,15 +1150,7 @@ return {valid,album,zoom,looks,party,claim,blow,song,setting,message,after,banne
 const Stage=(()=>{
  const bi=(z,e)=>z+'<span lang="en">'+e+'</span>'
  const btn=(cmd,z,e,style='')=>`<button class="${style}" onclick="Stage.${cmd}">${bi(z,e)}</button>`
- const bell=`<svg class="chime" viewBox="0 0 150 136" aria-hidden="true">
- <path fill="#fff4a2" d="M12 36l4 10 10 4-10 4-4 10-4-10-8-4 8-4zm122-18 4 11 10 4-10 4-4 10-4-10-10-4 10-4z"/>
- <g stroke="#3d2046" stroke-width="4" stroke-linejoin="round"><circle cx="75" cy="110" r="19" fill="#ff9446"/>
- <path fill="#ffbd36" d="M20 91C44 75 15 30 75 26c60 4 31 49 55 65q23 23-55 22T20 91Z"/>
- <path fill="#ffed74" d="M52 34 44 9l20 11L76 3l12 17 20-11-10 25z"/>
- <path d="M21 91q55 12 108 0" fill="none"/><path d="M42 55l14 6m52-6-14 6" stroke-linecap="round"/>
- <path fill="#f76b74" d="M64 74q11 6 22 0-10 23-22 0Z"/></g>
- <g fill="#361e43"><ellipse cx="50" cy="68" rx="5" ry="7"/><ellipse cx="100" cy="68" rx="5" ry="7"/></g>
- <path stroke="#ff7168" stroke-width="6" stroke-linecap="round" d="M36 76h7m64 0h7"/><path stroke="#ffefa0" stroke-width="6" stroke-linecap="round" d="M41 46l7-5m-14 61 25 3"/></svg>`
+ const boss='<img class="gantu" alt="Captain Gantu" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTAgMTAwMCI+CjxnIHN0cm9rZT0iIzEwMTQyNiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSIjMjYyNTM2Ij4KPHBhdGggZmlsbD0iIzY0NjY3YiIgZD0iTTMwNSA1MzlRMjgxIDYyMiAyMTMgNzIyUTE0MCA4MjYgMjExIDkwMlEyMzIgOTM3IDM0MCA5MzNRNDU1IDkyNiA0MzEgODY4UTQyMiA4MzQgNDQyIDgxMEw0ODEgNzM0TDQ5MCA4MjVRNDQ3IDkyNiA1MjMgOTQyUTYxMiA5ODYgNzE4IDkzM1E3NjcgOTA5IDczNyA4MjdRNzc4IDc1MSA2NzggNjE1TDU5NCA1MjNaIi8+CjxwYXRoIGZpbGw9IiMzOTM5NDkiIGQ9Ik0yMTYgOTE2UTIwMiA4NTcgMjUwIDg3NEwyNjggOTIxWk0yNzUgOTI5UTMxNiA4MjYgMzgzIDkyNlpNMzk4IDkxNFE0MDQgODU5IDQzMCA4ODhMNDI0IDkwMVpNNTE2IDkzNlE1ODYgODUxIDU5NiA5NTVaTTYwNyA5NTZRNzA0IDgzMiA3MTUgOTM0UTY3MyA5NjIgNjA3IDk1NlpNNzI1IDkyMFE3MzIgODY0IDc0OSA4ODZMNzQ1IDkwMloiLz4KPHBhdGggZD0iTTIwOSA3NTZMMjk0IDU5OUwzMTQgNDc1TDYxNCA0OTNRNjI4IDU3MCA2NzMgNjExUTczOCA2OTMgNzQ4IDc3MlE2MTUgNjk3IDQ5MCA4MTVMNDg5IDc0MVE0NjAgNzQ0IDQzMiA4MTBRMjc4IDg4MCAyMDkgNzU2WiIvPgo8cGF0aCBmaWxsPSIjYTYyYTQ5IiBkPSJNMjIwIDc1N0wzMTMgNTg5TDMyOSA2MTZMMjM5IDc4MVoiLz4KPHBhdGggZmlsbD0iIzE1MzY0ZSIgZD0iTTI4OCA1NDNRMjU5IDU2MSAyNzMgNjI4TDI5OSA3MDlRMzMzIDczNiAzNjEgNzExTDM4NCA1NjhaIi8+CjxwYXRoIGZpbGw9IiNhYTI2NDIiIGQ9Ik0yNjkgNTgxUTI0MiA1MjAgMzE2IDUwMFEzNTcgNDc4IDM3MCA2MDZRMzYwIDY1OSAzMDcgNjE3TDI4NyA1NjhaIi8+CjxwYXRoIGZpbGw9IiNlYzdmMjUiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTM0MSA1NTZMMzU1IDU0MEwzNjkgNjE1TDM1MSA2MjZaIi8+CjxwYXRoIGQ9Ik01NTMgMTkwUTY2OSAxMzYgNzA0IDMwM0w3NzQgMzM5TDg2NiA0ODJROTA3IDU0NyA4MTAgNTgzUTc0NSA2MTEgNzIwIDU0NEw1OTcgNDgxWiIvPgo8cGF0aCBmaWxsPSIjNjA2NDdhIiBkPSJNNzQ4IDQ2NlE4MTIgNDM3IDg0MyA0NDhROTE0IDUyMiA4MzYgNTY1UTc0NyA2MTkgNzMwIDUzMloiLz4KPHBhdGggZmlsbD0iI2RhZGJkNSIgZD0iTTczMiA0ODNMNzUxIDQ2NUw3ODAgNDgwTDc3MyA1MjlMNzMwIDU0N0w3MDkgNTIxWiIvPgo8cGF0aCBmaWxsPSJub25lIiBkPSJNNzc1IDUyOVE4MDYgNTg2IDg0MyA1MTlMODM5IDQ4NE03NDcgNTM5TDc3NSA1NzciLz4KPHBhdGggZmlsbD0iIzE2NjE4MyIgZD0iTTYzMSA0MjZMNzE5IDQ5Mkw3MDMgNTE5TDYwNyA0NzZaIi8+CjxwYXRoIGZpbGw9IiNkZWRmZDgiIGQ9Ik02NjkgMjg0UTc1NCAzMDMgNjk4IDM4N0w2NDcgNDI1WiIvPgo8cGF0aCBmaWxsPSIjYTQyNDQzIiBkPSJNNjIyIDE4NUw2NDYgMTg4UTY4MSAyMTIgNjcxIDI3MloiLz4KPHBhdGggZD0iTTI0NyAxNTVRMzA5IDEzNiAzNDEgOTBRNDE3IDQ3IDUzMSA4OEw2MjcgMTk2UTcwNiAzMzAgNjQ3IDQyMVE2NDcgNDk0IDU4MyA1NjFMNTE4IDYwNUwzNTcgNTI3UTMxMCA0NDcgMjY1IDM3MVoiLz4KPHBhdGggZmlsbD0iIzQyNDI1NSIgc3Ryb2tlPSJub25lIiBkPSJNMzQ2IDI0MlE0MTYgMzkwIDYxOCAzNDNRNDc2IDMzNSA0MzAgNDgxTDM5NSA0NDNRMzY1IDM4MCAzNDYgMjQyIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTM0OSAzNTBRNDEwIDQwNSA1MDAgMzYzUTU2MyAzMzQgNjI2IDM1N001MTIgMzcwUTQ1OSAzOTAgNDMyIDQ0Nk01NDggNDE4TDUzOSA0NjlMNTEwIDQ3M002MDEgMzc3TDYyMSA0MDJNNDM2IDQ3OUw0MzUgNTMyTTU2NSA2MjNRNTMyIDY3MSA0NzAgNjk4Ii8+CjxwYXRoIGZpbGw9IiMxNjUzNzUiIGQ9Ik0zNDMgNDk3UTQ3MCA1OTEgNjAxIDU0Nkw1MTcgNjI0TDM1OSA1NDhaIi8+CjxwYXRoIGZpbGw9IiMxOTlhY2QiIGQ9Ik00NjIgNTY4UTQ4MyA1NTUgNTE0IDU4MlE1NDYgNTQ5IDU3MyA1NjVMNTE4IDYyM1oiLz4KPHBhdGggZmlsbD0iI2E1Mjc0OSIgZD0iTTE2NiAyMjBRMjA1IDgzIDMwNSAxNjZRMzg0IDIzNSAyOTUgMzQ5TDM1MCA0NjBMMzQ0IDUxNEwzMjQgNTA4UTMzNiA0NDUgMjYzIDQwMloiLz4KPHBhdGggZmlsbD0iIzY5NmI4MCIgZD0iTTkzIDMyN1ExMDEgMjY4IDEzOSAyNDlRMTczIDE1NSAyNTQgMTgxUTMyMiAxOTUgMzE4IDMwM0wyNzMgMzgzTDE3NCA0MzlaIi8+CjxwYXRoIGZpbGw9IiNkOGRkZDgiIGQ9Ik0yMjIgMzcwUTI0MyAyNDQgMjk4IDMxMEwzMTcgMjg5UTMwOCAzODggMjU4IDQwOVoiLz4KPHBhdGggZD0iTTU4IDQ4OFEyMCA0MjAgNjMgMzU2UTU1IDI5NSA5NSAzMjdRMjA5IDI5MCAyNTUgNDExUTI4NiA0MjggMjMyIDUxOFoiLz4KPHBhdGggZmlsbD0iIzY5NmI4MCIgZD0iTTQ4IDUxNlE3MSAzOTkgMTgxIDQzNFEyNDkgNDUzIDIzNSA1MjhMMjIwIDU1MVEyMTYgNjA2IDE0OSA1OTVMMTQwIDU4NFE5MiA2MTAgNTIgNTQ4WiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjkiIGQ9Ik0xNDEgNTgzTDExMyA1NDFNMjIxIDU1MUwyMDQgNTIwTTEwMCA0MjRMOTEgMzUwIi8+CjxwYXRoIGZpbGw9IiM2MjY3N2IiIGQ9Ik0zNTQgMTgyUTMxMCAxNDkgMzY4IDk1UTQxMCA1MCA0NzAgNDBRNDgyIDEzIDUxNyA0MFE2MDUgNzIgNjA1IDE2MUw2MjggMTc5TDU5MCAyMTNMNDI5IDE4M0w0MDggMTUyUTM4NSAxOTMgMzU0IDE4MloiLz4KPHBhdGggZmlsbD0iIzgzOGJhMCIgc3Ryb2tlPSJub25lIiBkPSJNMzQ0IDE0NFEzNzAgNzcgNDgwIDQ2UTUyMyAzMSA1NzYgODdRNDc1IDM2IDM0NCAxNDRaIi8+CjxwYXRoIGZpbGw9IiNlM2UyZDkiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik0zOTMgMTM5TDQwNyAxMjNRNDUxIDEyOCA0OTkgMTIxUTU4NiAxMTMgNjA1IDIwMVE1NTMgMjQ5IDQ2OSAyMjlRNDIzIDIxNiAzOTYgMTc0TDQxNCAxNDVaIi8+CjxwYXRoIGZpbGw9IiM5MDUwNjkiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTQxMyAxNjFRNDgzIDEwMyA1ODAgMTc1TDU4OSAyMDBRNTQwIDE1MSA0MTMgMTYxWiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNNDMyIDE2MUw0NDcgMTQzTDQ1MSAxNjFMNDYwIDE0M0w0NzEgMTYwWk01NjMgMTc5TDU3NyAxNjlMNTg2IDE5NVoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI5IiBkPSJNNDkyIDE5NlE1MjQgMTkzIDU0OCAyMDRNNDQxIDg2TDQ1MCAxMDVNNDYxIDY3TDQ3MyA4NE01OTAgMTE5TDU5OCAxMDlNNTkzIDEzNUw2MDIgMTI2Ii8+CjxlbGxpcHNlIGN4PSI0NTYiIGN5PSI4OCIgcng9IjgiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM3IDQ1NiA4OCkiIGZpbGw9IiMxMTEzMjUiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBmaWxsPSIjZGMzNzU4IiBzdHJva2Utd2lkdGg9IjciIGQ9Ik02MDQgMjU2UTYxMCAyNDAgNjQyIDI2N1oiLz4KPC9nPjwvc3ZnPgo=">'
  const dragon=[
  ['各位評審老師、各位同學，大家好！我是編號第00號，今天我要說的故事是：我變成一隻噴火龍了！','站穩、微笑，把「00」換成自己的號碼。說完題目停一拍。','Smile, say your number for 00, then pause after the title.'],
  ['有一隻蚊子名字叫波泰，他會傳染噴火病。\n波泰最喜歡吸愛生氣的人的血了。','用手指當蚊子飛來飛去，壓低聲音說出波泰的祕密。','Fly a finger like a mosquito. Lower your voice to tell the secret.'],
@@ -1194,16 +1186,16 @@ const Stage=(()=>{
  const key='miya.story.stage.1'
  try{const r=JSON.parse(localStorage.getItem(key));if(Number.isSafeInteger(r?.rounds)&&Number.isInteger(r?.stars)){rounds=r.rounds;stars=r.stars}}catch{}
  function store(){try{localStorage.setItem(key,JSON.stringify({rounds,stars}))}catch{}}
- function gate(){return `<button class="storyGate" onclick="Stage.open()">${bell}<span>${bi('故事小天使大魔王','Storytelling Boss')}</span><b>${bi('2 分鐘 ▶','2 min')}</b></button>`}
+ function gate(){return `<button class="storyGate" onclick="Stage.open()">${boss}<span>${bi('故事小天使大魔王','Storytelling Boss')}</span><b>${bi('2 分鐘 ▶','2 min')}</b></button>`}
  function leave(){clearInterval(clockId);clockId=null}
  function render(html){show('<section class="stagePlay dual">'+html+'</section>')}
  function top(){return '<div class="row">'+btn('open()','‹ 回舞台','Back to stage')+bi('故事小天使','Storytelling')+'</div>'}
  function open(){
  englishActive=false
  render(`<div class="row"><button onclick="home()">${bi("‹ 回星球","Home")}</button><b>${bi('🏅 '+rounds+' 回 · ★ '+stars+'/5','Rounds · Best stars')}</b></div>
- <div class="theatre"><b>✦　BOSS　·　02:00　✦</b><h1>${bi('故事小天使大魔王','The Storytelling Challenge')}</h1>
- <span class="miya" role="img" aria-label="MIYA"></span>　${bell}
- <div>${bi('MIYA，跟鈴鐺王說個故事吧！','MIYA, tell the Bell King a story!')}</div></div>
+ <div class="theatre"><b>✦ Captain Gantu · 02:00 ✦</b><h1>${bi('故事小天使大魔王','The Storytelling Challenge')}</h1>
+ <span class="miya" role="img" aria-label="MIYA"></span>　${boss}
+ <div>${bi('MIYA，跟甘圖艦長說個故事吧！','MIYA, tell Captain Gantu a story!')}</div></div>
  <div class="panel"><label for="storySource"><b>${bi('選擇故事','Choose a story')}</b></label>
  <select id="storySource" onchange="Stage.pick(this.selectedIndex)"><option>我變成一隻噴火龍了！ · Fire Dragon</option><option>學校文稿或自選繪本 · My story</option><option>躲在口袋裡的雷聲 · Pocket Thunder</option></select>
  <div id="customArea" hidden><textarea aria-label="故事稿 Story script" id="myStory" rows="5" placeholder="貼上故事，每段換行。可留空看繪本上台。&#10;One part per line, or leave blank to use a book." oninput="Stage.edit(this.value)"></textarea>${bi('文稿只暫存在這一頁，重新整理就會清除。','Your script stays on this page until you reload.')}</div>
@@ -1273,7 +1265,7 @@ const Stage=(()=>{
  render(`<div class="clock"><div class="row"><strong id="remain">2:00</strong>${btn('finish()','我講完了','Finish','gold')}</div><progress id="seconds" max="120" value="120"></progress></div>
  <div class="panel"><h2 id="cue">${bi('🎤 MIYA，開始說吧！','You’re on stage!')}</h2>
  ${a.length?btn('toggle()','看稿','Show script')+'<p hidden class="storyLines" id="scriptView"></p>':''}
- <div id="audience">${bell}<p>${bi('看著觀眾，慢慢說。','Look at the audience. Take your time.')}</p></div></div>
+ <div id="audience">${boss}<p>${bi('看著觀眾，慢慢說。','Look at the audience. Take your time.')}</p></div></div>
  ${btn('open()','取消這回','Cancel round')}`)
  if(a.length)writeScript(get('scriptView'),a.join('\n\n'))
  startTime=performance.now();clockId=setInterval(tick,100)
@@ -1308,7 +1300,7 @@ const Stage=(()=>{
  function feedback(){
  const n=marked.size,tip=skills.find((v,i)=>!marked.has(i))
  get('earned').innerHTML=bi('★ '+n+' / 5　'+(n===5?'故事小天使！':'我的舞台星星'),n===5?'Storytelling champion!':'My stage stars')
- get('coach').innerHTML=tip?bi('下次試試看，'+tip[2],'Next time, '+tip[3].toLowerCase()):bi('五顆星！鈴鐺王為你鼓掌！','Five stars! The Bell King applauds you!')
+ get('coach').innerHTML=tip?bi('下次試試看，'+tip[2],'Next time, '+tip[3].toLowerCase()):bi('五顆星！甘圖艦長為你鼓掌！','Five stars! Captain Gantu applauds you!')
  }
  function mark(i,el){
  if(marked.has(i))marked.delete(i);else marked.add(i)
