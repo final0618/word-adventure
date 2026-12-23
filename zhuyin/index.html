@@ -127,6 +127,24 @@ button:disabled:hover{transform:none;filter:none}
 .marks button[aria-pressed=true]{background:#fff0b9;box-shadow:0 3px #edbd55}
 .marks button[aria-pressed=true]:before{content:'★';color:#96510b}
 @media(max-width:510px){.storyGate .chime{width:64px}.storyGate{gap:2%;padding:12px 4px}.storyGate [lang=en]{font-size:12px}.stagePlay .panel{padding:12px}.theatre .chime{width:96px}.stagePlay button{padding:10px}.stagePlay .row{font-size:15px}.stagePlay .clock button{font-size:16px}}
+.ohGate{display:block;width:100%;padding:15px;margin:16px auto;background:linear-gradient(110deg,#b5f3e2,#c4e7ff,#e7d6ff);color:#223768}
+.ohNav,.ohGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto}
+.oh button{background:#eef5ff;min-width:0;padding:12px 5px}.oh button[aria-pressed=true]{background:#365ac8;color:white}
+.ohGrid button{background:linear-gradient(#fff3d6,#ffe1da)}.ohGrid small{display:block;font-size:14px}
+.oh select{max-width:100%;background:#f5f1ff;margin:6px auto 16px}.ohFace{display:block;width:min(110px,95%);margin:auto}.ohFace svg{width:100%}.ohGrid button:disabled .ohFace{filter:brightness(.17)}
+.ohIcon{display:block;font-size:36px}#ohMsg{font-weight:800;color:#773275}
+#ohRoom{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;height:clamp(310px,48vw,460px);background:linear-gradient(var(--sky),#fff5 71%,#fff9 71% 73%,transparent 73%),repeating-linear-gradient(90deg,var(--floor) 0 62px,#fff6 62px 65px),var(--floor)}
+.ohWindow{position:absolute;right:8%;top:9%;background:#c0edff;border:9px solid white;border-radius:60px 60px 12px 12px;font-size:65px;width:120px;box-shadow:0 5px #0001}
+.ohCast{display:flex;align-items:end;justify-content:center;position:absolute;bottom:9%;width:100%;filter:drop-shadow(0 6px 2px #0002)}
+.ohCast>*{max-width:24%}.ohCast .miya{background-position:bottom center}
+.ohCast button,.oh .ohProp{padding:0;box-shadow:none;background:transparent}
+.ohCast button{width:96px}.ohCast button svg{width:100%}
+.oh .ohProp,.oh .ohProp:hover{position:absolute;transform:translate(-50%,-50%);touch-action:none;user-select:none;font-size:clamp(30px,6vw,58px);white-space:nowrap;line-height:1.15;filter:drop-shadow(0 3px 1px #0002);cursor:grab}.oh .ohProp:active{z-index:2}
+@media(max-width:650px){.ohGrid,.ohNav{grid-template-columns:repeat(2,minmax(0,1fr))}.oh button,.oh .row{font-size:14px}.oh .row{flex-wrap:wrap}.oh h2{font-size:19px}.oh .ohProp{font-size:29px}.ohCast .miya{height:112px}}
+.ohGrid button[aria-pressed=true] small{color:white}.ohCast button{position:relative}.ohGrid button:disabled small{color:#344563}
+.oh .ohNav button{font-weight:bold}.oh #ohMsg:not(:empty){background:#fff3d6;padding:12px;border-radius:16px;margin:10px auto}
+.oh .ohProp{min-width:42px;min-height:42px}.oh .ohProp[data-id="6"]{filter:hue-rotate(30deg)}
+@media(max-width:480px){.oh .row{gap:5px}.oh .row button{padding:12px 6px}.oh .row b{font-size:13px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
@@ -300,7 +318,7 @@ function cover(l){
 }
 function home(){englishActive=false;unlock()
  const l=lessonIds.find(i=>count(i)<list(i).length)??0
- show(hero(false,`start(${d.miss.length?REVIEW:l},0)`,(d.miss.length?'複習錯題':'開始冒險')+'　▶','每回最多 5 題，答對就能摘星。')+Stage.gate()+menu()+`<div class="row section"><h2>我的冒險地圖</h2><button onclick="lesson(REVIEW)">錯題練習　${d.miss.length}</button></div><div class="row bookIndex"><strong>30 課 · 500 詞<span lang="en">30 lessons · 500 words</span></strong>${directory('lesson')}</div><div id="zhBooks"></div>`)
+ show(hero(false,`start(${d.miss.length?REVIEW:l},0)`,(d.miss.length?'複習錯題':'開始冒險')+'　▶','每回最多 5 題，答對就能摘星。')+Stage.gate()+menu()+Family.gate()+`<div class="row section"><h2>我的冒險地圖</h2><button onclick="lesson(REVIEW)">錯題練習　${d.miss.length}</button></div><div class="row bookIndex"><strong>30 課 · 500 詞<span lang="en">30 lessons · 500 words</span></strong>${directory('lesson')}</div><div id="zhBooks"></div>`)
  showShelf(shelf)
 }
 function directory(action){return `<select class="zhSelect" aria-label="選課 Choose a lesson" onchange="if(this.value!=='')${action}(Number(this.value))"><option value="">選課 · All lessons</option>${paths.map(([a,b,z,en])=>`<optgroup label="${z} · ${en}">${lessonIds.slice(a,b).map(i=>`<option value="${i}">${chapter[i]}　${lessons[i]} · ${uiEN[lessons[i]]}</option>`).join('')}</optgroup>`).join('')}</select>`}
@@ -335,7 +353,7 @@ show(`<div class="box"><div class="row">${back}<b>${lessons[x.l]}　${n+1} / ${p
 function answer(btn){let x=pool[n],ok=btn.innerText===x.w;react(ok);if(!wrong){d.total++;if(ok){d.correct++;done++}}
 if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;completed(n+1,pool.length,'msg')}
 else{wrong=true;btn.classList.add('no');btn.disabled=true;if(!d.miss.includes(x.w))d.miss.push(x.w);get('msg').innerText='再試一次！提示　'+(mode?x.z:x.q);get('msg').scrollIntoView({block:'nearest'})}save()}
-function next(){if(++n<pool.length)return ask();earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===REVIEW&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
+function next(){if(++n<pool.length)return ask();earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<b>+${Family.bonus} 🪙</b><h1>過關了！</h1><p>🍎 +1　<button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===REVIEW&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
 function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()">☁ 家長同步 · Cloud</button><h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">統計包含自行核對的聽寫。完成一回練習或首次勾選一項作業可得一顆蘋果。</p><h3>民國 115 年 12 月作業</h3><p class="small">按日期展開，完成後打勾。依照片整理，簡寫與頁碼請以原聯絡簿為準。12/16 兩張已合併。</p>${Object.entries(jobs).map(([day,t])=>{let tasks=[...t,'課文閱讀（範圍見原圖）'];return `<details><summary>12 月 ${day} 日　<span>${tasks.filter((_,i)=>d.jobs.includes(day+'-'+i)).length} / ${tasks.length}</span></summary>${tasks.map((s,i)=>`<label><input type="checkbox" ${d.jobs.includes(day+'-'+i)?'checked':''} onchange="checkjob(this,'${day}-${i}')"> ${s}</label>`).join('')}</details>`}).join('')}<p class="small">原有三課依課文紅框編題，其餘為自編延伸。語音使用裝置提供的中文朗讀，讀音以課本為準。</p></div>`)}
 function checkjob(el,id){if(el.checked&&!d.claimed.includes(id)){d.claimed.push(id);d.fruit++}d.jobs=el.checked?[...d.jobs,id]:d.jobs.filter(s=>s!==id);save();let p=el.closest('details');p.querySelector('span').innerText=p.querySelectorAll(':checked').length+' / '+p.querySelectorAll('input').length}const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
 d.skin??=3;d.fruit??=0;d.feed??=0;d.rounds??=[0,0,0];d.claimed??=[]
@@ -345,7 +363,7 @@ const albumNames=['小金好朋友','鳳梨派對','陪你讀書','午睡時光'
 const goals=['第一次相遇','餵食 1 次','收集 3 個詞','完成配對 1 回','收集 5 個詞','完成聽寫 1 回','完成氣球 1 回','一天完成 3 回']
 function day(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})}
 function today(){return d.date===day()?d.daily:0}
-function earn(){d.fruit++;d.daily=today()+1;d.date=day();unlock()}
+function earn(perfect=done===pool.length){d.fruit++;d.daily=today()+1;d.date=day();Family.pay(perfect);unlock()}
 function unlock(){let n=d.stars.length;[true,d.feed>=1,n>=3,d.rounds[1],n>=5,d.rounds[2],d.rounds[0],today()>=3].forEach((v,i)=>{if(v&&!d.book.includes(i)){d.book.push(i);d.fresh.push(i)}})}
 d.book??=[0];d.fresh??=[];unlock()
 function shortcut(){return `<button class="albumBtn" onclick="album()">★ 角色圖鑑 ${d.book.length}/8 ${d.fresh.length?'・新！':''}</button>`}
@@ -358,8 +376,8 @@ wear(d.skin)
 const icons=[`<svg viewBox="0 0 100 100">${use('balloon',50,77,.83)}</svg>`,`<svg viewBox="0 0 100 100"><rect x="9" y="12" rx="9" width="54" height="72" fill="#167d82"/><rect x="36" y="24" rx="9" width="54" height="72" fill="#3c6ac1"/><text x="44" y="75" fill="white" font-size="38">字</text></svg>`,`<svg viewBox="0 0 100 100"><g transform="rotate(40 50 50)"><rect x="37" y="8" width="26" height="67" rx="4" fill="#ff9b34"/><path fill="#224582" d="M37 75H63L50 96Z"/><path stroke="#ff6965" stroke-width="15" d="M37 13H63"/></g></svg>`]
 function menu(){return '<div class="games">'+names.map((s,i)=>`<button onclick="${i===3?'pet()':'choose('+i+')'}">${icons[i]||avatar()}${s}</button>`).join('')+'</div>'}
 function pet(msg='每完成一回練習，就能得到一顆蘋果。'){
-show(`<div class="box"><div class="row">${back}<b>史迪奇養成</b></div><div class="pet"><b>Lv. ${1+Math.floor(d.feed/3)}　${['好朋友','最佳拍檔','星際夥伴'][Math.min(2,Math.floor(d.feed/3))]}</b><div class="motion m1">${avatar(msg.startsWith("每")||msg.startsWith("已")?d.skin:4,180)}</div><b>愛心 ${d.feed%3} / 3　每 3 顆升一級</b>${bar(d.feed%3,3)}</div><p>${msg}</p><button class="green" onclick="feed()" ${d.fruit?'':'disabled'}>餵蘋果 🍎 × ${d.fruit}</button><p>${shortcut()}</p><h3>選一個造型</h3><div class="wrap">${outfits.map((s,i)=>`<button class="skin ${i===d.skin?'pick':''}" onclick="wear(${i});pet('已換上${s}！')" aria-pressed="${i===d.skin}">${avatar(i)}<br>${s}</button>`).join('')}</div><button onclick="returnMap()">回去玩遊戲</button></div>`)}
-function feed(){if(!d.fruit)return;d.fruit--;d.feed++;unlock();pet(d.feed%3?'好好吃，謝謝你！':'升級了！我們再一起摘星吧！')}
+show(`<div class="box"><div class="row">${back}<b>史迪奇養成</b></div><div class="pet"><b>Lv. ${1+Math.floor(d.feed/3)}　${['好朋友','最佳拍檔','星際夥伴'][Math.min(2,Math.floor(d.feed/3))]}</b><div class="motion m1">${avatar(msg.startsWith("每")||msg.startsWith("已")?d.skin:4,180)}</div><b>愛心 ${d.feed%3} / 3　每 3 顆升一級</b>${bar(d.feed%3,3)}</div><p>${msg}</p><button class="green" onclick="feed()" ${d.fruit?'':'disabled'}>餵蘋果 🍎 × ${d.fruit}</button><p class="dual">${Family.next()}</p>${Family.gate()}<p>${shortcut()}</p><h3>選一個造型</h3><div class="wrap">${outfits.map((s,i)=>`<button class="skin ${i===d.skin?'pick':''}" onclick="wear(${i});pet('已換上${s}！')" aria-pressed="${i===d.skin}">${avatar(i)}<br>${s}</button>`).join('')}</div><button onclick="returnMap()">回去玩遊戲</button></div>`)}
+function feed(){if(!d.fruit)return;d.fruit--;d.feed++;unlock();Family.grant();if(d.feed%3===0&&Family.level()%5===0&&Family.level()<=30)return Family.welcome(Family.level()/5);pet(d.feed%3?'好好吃，謝謝你！':'升級了！我們再一起摘星吧！')}
 let game,scope,selected,failed,matched
 function choose(g){game=g;show(`<div class="box"><div class="row">${back}<b>${names[g]}</b></div><div class="party"><span class="miya" role="img" aria-label="MIYA"></span>${avatar(d.skin,88)}</div><h2>選一個練習範圍</h2><p>${['聽一聽，點破正確的詞語氣球。','先點國字，再點配對的注音。','準備紙和筆，聽完寫下詞語，再自己核對。'][g]}</p><div class="wrap">${directory('begin')}<button onclick="begin(MIXED)">全部混合</button>${d.miss.length?'<button onclick="begin(REVIEW)">錯題練習</button>':''}</div>${paths.map(([a,b,z,en],j)=>`<details ${j===shelf?'open':''}><summary>${z} · ${en}</summary><div class="wrap">${lessons.slice(a,b).map((s,i)=>`<button onclick="begin(${a+i})">${s}</button>`).join('')}</div></details>`).join('')}</div>`)}
 function begin(l){rememberPath(l);scope=l;const seen=new Set;pool=mix(l===MIXED?bank:list(l)).filter(x=>{if(seen.has(x.z))return false;seen.add(x.z);return true}).slice(0,game===1?4:5);if(!pool.length)return choose(game);n=done=0;selected=null;failed=new Set;matched=new Set;play()}
@@ -387,7 +405,7 @@ matched.add(i);get('left'+i).classList.remove('pick');get('left'+i).disabled=get
 completed(matched.size,pool.length);if(matched.size===pool.length)finish()}
 function reveal(){let x=pool[n];get('stage').innerHTML=`<div class="question">${x.w}</div><p>${x.z}</p><p>${x.q.replace('＿',x.w)}</p><div class="wrap"><button onclick="markWrite(false)">再練一次</button><button class="green" onclick="markWrite(true)">我寫對了</button></div>`}
 function markWrite(ok){logTry(pool[n],ok,true);get('stage').innerHTML='<p>'+(ok?'★ 寫對了！':'已放進錯題練習。請再寫一次「'+pool[n].w+'」。')+'</p>'+forward();completed(n+1,pool.length,'stage')}
-function finish(){d.rounds[game]++;earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<h1>完成了！</h1><p>${game===2?'自己核對寫對':'第一次就答對'} ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)}
+function finish(){d.rounds[game]++;earn();show(`<div class="box">${bar(pool.length,pool.length)}${reward()}<b>+${Family.bonus} 🪙</b><h1>完成了！</h1><p>${game===2?'自己核對寫對':'第一次就答對'} ${done} / ${pool.length} 題　🍎 +1</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)}
 
 const gloss="compare|inside the door|outside the door|what is there|different|morning|evening|prince|host|there is another|path|long|bloomed|white flower|red flower|walk on|toward|say|one flower|from|the other end|hedgehog|happy|afraid|dare not|come closer|thump, thump|soon after|little elephant|think|strong|should|it hurt so much that|marks what is acted on|raised a foot very high|injury|a moment|girl|cry under a tree|far|ask|balloon|stuck in|climb up|branch|take down|thank you|puncture".split('|')
 const uiEN=Object.fromEntries(`語文星球|Word Planet
@@ -698,13 +716,13 @@ function finish(){
  if(mode===2)e.spoken+=round.length
  if(unit<3&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
  if([5,6].includes(mode))e.last=[{date:day(),unit,total,mode},...e.last].slice(0,10)
- e.coins+=5;earn()
- page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+'<h2>+5 🪙　+1 🍎</h2>'+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
+ earn(mode!==0&&mode!==2&&total===round.length)
+ page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+'<h2>+'+Family.bonus+' 🪙　+1 🍎</h2>'+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
 }
-function shop(room){
+function shop(room){if(room)return Family.open(1)
  const labels=room?obj:skins,owned=room?e.items:e.owned,active=i=>room?e.placed.includes(i):e.wear===i
  page('<div class="house">'+e.placed.map(i=>'<span class="decor decor'+i+'">'+deco[i]+'</span>').join('')+pic()+'</div><p>Earn 5 coins per round. 每回獲得 5 金幣。</p><div class="ebox">'+labels.map((s,i)=>btn((room?deco[i]:['🌸','🌊','🌻','🧚'][i])+' '+s+'<small>'+(owned.includes(i)?active(i)?room?'Put away 收起':'Wearing 穿著中':room?'Place 擺放':'Wear 穿上':'Buy 購買 · '+(room?5:10)+' 🪙')+'</small>','buy('+room+','+i+')',active(i)?'pick':'')).join('')+'</div><p id="note"></p>'+btn(room?'Dress Up 換裝':'My Home 小屋','shop('+(1-room)+')'),'map()',room?dual('我的小屋','My Home'):dual('MIYA 換裝','Dress Up'))}
-function buy(room,i){let a=room?e.items:e.owned,c=room?5:10
+function buy(room,i){if(room)return Family.use(i);let a=room?e.items:e.owned,c=room?5:10
  if(!a.includes(i)){if(e.coins<c){$('note').innerText='Play more rounds to earn coins. 再玩幾回賺金幣！';return}a.push(i);e.coins-=c}
  if(room)e.placed=e.placed.includes(i)?e.placed.filter(j=>j!==i):e.placed.concat(i);else e.wear=i
  outfit();shop(room)}
@@ -714,10 +732,10 @@ function report(){
 }
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({miyaEnglish:1,data:e})],{type:'application/json'}));a.download='MIYA-English-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function valid(v){try{const num=n=>Number.isSafeInteger(n)&&n>=0,ids=(arr,n)=>Array.isArray(arr)&&arr.every(i=>num(i)&&i<n)
-return !(![v.coins,v.wear,v.spoken,v.minutes].every(num)||!ids(v.owned,4)||!v.owned.includes(v.wear)||!ids(v.items,6)||!ids(v.placed,6)||!v.wins.every(s=>typeof s==='string'&&/^[012]-[0-6]$/.test(s))||!v.last.every(q=>typeof q.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.date)&&num(q.total)&&num(q.unit)&&q.unit<3)||!Object.values(v.stats).every(s=>Object.entries(s).every(([k,q])=>['1','3','4'].includes(k)&&Array.isArray(q)&&[q[0],q[1],q[3],q[4]].every(num)&&q[4]<=4)))}catch{return false}}
+return !(![v.coins,v.wear,v.spoken,v.minutes].every(num)||!ids(v.owned,4)||!v.owned.includes(v.wear)||!Family.valid(v.ohana)||!ids(v.items,80)||!ids(v.placed,6)||!v.wins.every(s=>typeof s==='string'&&/^[012]-[0-6]$/.test(s))||!v.last.every(q=>typeof q.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.date)&&num(q.total)&&num(q.unit)&&q.unit<3)||!Object.values(v.stats).every(s=>Object.entries(s).every(([k,q])=>['1','3','4'].includes(k)&&Array.isArray(q)&&[q[0],q[1],q[3],q[4]].every(num)&&q[4]<=4)))}catch{return false}}
 async function restore(el){try{let x=JSON.parse(await el.files[0].text()),v=x.data
 if(x.miyaEnglish!==1||!valid(v))throw Error()
-if(confirm('Replace English progress? 取代本機英文進度？')){e=d.en=v;outfit();report()}
+if(confirm('Replace English progress? 取代本機英文進度？')){e=d.en=v;Family.grant();outfit();report()}
 }catch{$('note').textContent='Invalid backup 無法讀取備份'}}
 setInterval(()=>{if(working&&!document.hidden){if(day()!==e.date){e.minutes=0;e.date=day()}e.minutes+=10;save();if(e.minutes===1200){$('enTask')?.insertAdjacentHTML('afterbegin','<p>20 minutes! 休息一下吧！</p>')}}},10000)
 outfit()
@@ -761,7 +779,7 @@ async function run(k){
  if(!row){msg.textContent='No save · 尚無存檔';return}
  if(!validate(row.progress))throw Error('Incompatible save · 存檔格式不符')
  if(!confirm('下載將取代這台裝置的國語、英文及獎勵紀錄。Replace all local progress?')){msg.textContent='';return}
- d=structuredClone(row.progress);EN.sync();known=row.version
+ d=structuredClone(row.progress);EN.sync();Family.grant();known=row.version
  }else{
  if(!validate(d))throw Error('Check local save · 請檢查本機紀錄')
  if(row&&known!==row.version&&!confirm('雲端有其他進度。確定用本機全部進度取代？Replace the cloud save with local progress?')){msg.textContent='';return}
@@ -774,6 +792,190 @@ async function run(k){
  finally{pending=false}
 }
 return {open,run}
+})()
+
+const Family=(()=>{
+const names=['史迪奇 Stitch','莉蘿 Lilo','安琪 Angel','史巴奇 Sparky','魯本 Reuben','霹靂 Pleakley','強霸 Jumba']
+const themes=['溫馨小屋 Cozy Home','夏威夷海灘 Hawaii','粉紅公主房 Princess','森林樹屋 Forest','糖果屋 Candy','星空站 Space','彩虹城堡 Castle']
+const palettes=['#ffe6bc,#ce8655,🪟',' #99eaff,#fbd77a,🌴',' #ffd2e8,#e390be,🎀',' #bcf0bd,#77ac64,🌳',' #e2d6ff,#ffaaa9,🍭',' #35457b,#907fd9,🪐',' #cde9ff,#b99ce5,🌈']
+const groups=['基本 Basics','夥伴 Friends','成就 Awards','臥室 Bedroom','客廳 Lounge','書房 Study','玩具 Toys','燈光 Lights','花園 Garden','牆飾 Walls','廚房 Kitchen','太空 Space']
+const goods=`🪴盆栽 Plant|🧸泰迪熊 Teddy|🖼️掛畫 Art|🛋️沙發 Sofa|🌵仙人掌 Cactus|💡燈泡 Lamp
+🛏️藍色小床 Blue bed|🎸夏威夷吉他 Guitar|💗🛋️愛心沙發 Love seat|⚡閃電燈 Bolt light|🍳小廚房 Kitchen|🔭望遠鏡 Telescope|⚗️實驗桌 Lab
+🌈彩虹毯 Rainbow rug|📚魔法書櫃 Bookshelf|🏆國語獎盃 Trophy|🌍地球儀 Globe|🎤金麥克風 Mic|🎭表演舞台 Stage|🏰星際城堡 Castle
+🪞落地鏡 Mirror|🧺洗衣籃 Basket|🎀抱枕 Cushion|🪟窗簾 Curtains|☁️雲床 Cloud bed|👑公主床 Royal bed|🛏️🛏️上下床 Bunks
+🪑木椅 Chair|🫖茶几 Tea table|📺電視 TV|📻收音機 Radio|🪭折扇 Fan|🎹鋼琴 Piano|⛲噴泉 Fountain
+✏️鉛筆 Pencil|📒筆記本 Notebook|🎨畫架 Easel|🎒書包 Bag|🖥️電腦 PC|🔬顯微鏡 Microscope|🗄️抽屜 Cabinet
+🪀溜溜球 Yo-yo|🧩拼圖 Puzzle|🪁風箏 Kite|🧱積木 Blocks|🦖恐龍 Dino|🚂火車 Train|🏠娃娃屋 Dollhouse
+🕯️蠟燭 Candle|🏮燈籠 Lantern|🌙月亮燈 Moon|⭐星燈 Star|🔮水晶球 Crystal|🪩舞會燈 Disco
+🌷鬱金香 Tulip|🌻向日葵 Sunflower|🌸櫻花 Sakura|🍄蘑菇 Mushroom|🌴椰子樹 Palm|🎋竹子 Bamboo|🪷蓮花 Lotus
+🕰️壁鐘 Clock|🗓️月曆 Calendar|🎏鯉魚旗 Kites|🗺️地圖 Map|🎐風鈴 Chime|🪅彩球 Piñata
+🥛牛奶 Milk|🍪餅乾 Cookies|🍕披薩 Pizza|🍧刨冰 Ice|🎂蛋糕 Cake|🍦冰淇淋 Ice cream|🍱便當 Lunch
+🪐土星 Saturn|☄️彗星 Comet|🛰️衛星 Satellite|🛸飛碟 UFO|🚀火箭 Rocket|🌌傳送門 Portal`.split('\n').flatMap((line,g)=>line.split('|').map((v,j)=>{
+ const [,icon,title]=v.match(/^([^一-龥]+)(.+)$/u)
+ return {g,icon,title,cost:g===0?5:g<3?0:[5,5,15,15,30,60,60][j]}
+}))
+const level=()=>1+Math.floor(d.feed/3),limit=()=>Math.min(6,Math.floor(level()/5)),lv=i=>i?5*i:1
+function data(){
+ const e=d.en
+ if(!e.ohana){
+ let stories=0
+ try{stories=JSON.parse(localStorage.getItem('miya.story.stage.1'))?.rounds||0}catch{}
+ e.ohana={room:0,layouts:[e.placed.map((i,j)=>[i,13+j%3*36,20+Math.floor(j/3)*60]),[],[],[],[],[],[]],guests:[],stories:Number.isSafeInteger(stories)?stories:0,last:d.date||'',streak:d.date?1:0}
+ }
+ const a=e.ohana
+ if(a.room>limit())a.room=0
+ if(Date.parse(day())-Date.parse(a.last)>86400000)a.streak=0
+ return a
+}
+const have=i=>d.en.items.includes(i)
+function goals(){
+ const a=data(),words=Object.values(d.en.stats).filter(s=>Object.values(s).some(q=>q[1]>0)).length
+ return [['連續練習 Streak',a.streak,7],['國語詞語 Words',d.stars.length,100],['國語詞語 Words',d.stars.length,500],['英文答對 Words correct',words,30],['故事演出 Stories',a.stories,1],['故事演出 Stories',a.stories,10],['星際夥伴 Friends',limit(),6]]
+}
+function grant(){
+ const ids=Array.from({length:limit()+1},(_,i)=>6+i)
+ goals().forEach(([,n,t],i)=>{if(n>=t)ids.push(i+13)})
+ for(const id of ids)if(!have(id))d.en.items.push(id)
+}
+function valid(a){
+ const id=(n,k)=>Number.isInteger(n)&&n>=0&&n<k
+ return a===undefined||!!a&&id(a.room,7)&&id(a.stories,1e9)&&id(a.streak,1e9)&&typeof a.last==='string'&&Array.isArray(a.guests)&&a.guests.length<=2&&a.guests.every(i=>id(i,7)&&i>0)&&Array.isArray(a.layouts)&&a.layouts.length===7&&a.layouts.every(arr=>Array.isArray(arr)&&arr.length<=80&&arr.every(([i,x,y])=>id(i,80)&&id(x,101)&&id(y,101)))
+}
+let bonus=0
+function pay(perfect){
+ const a=data()
+ if(a.last!==day()){a.streak=Date.parse(day())-Date.parse(a.last)===86400000?a.streak+1:1;a.last=day()}
+ bonus=5+(perfect?5:0)+(today()===3?15:0)
+ d.en.coins+=bonus;grant()
+}
+function art(i){
+ if(!i)return avatar(d.skin,86)
+ const color=['','#d98752','#f297cf','#ffda42','#ffc21b','#cad879','#ca85ae'][i]
+ const eye=(x,y,r=6)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r+2}" fill="#22203c"/><circle cx="${x-2}" cy="${y-3}" r="2.4" fill="white" stroke="none"/>`
+ const horns='<path fill="none" d="M48 45Q19 -8 14 27M72 45Q101 -8 106 27" stroke-width="4"/>'
+ const ears='<path d="M36 49Q-7 4 5 48Q17 82 38 73M84 49Q127 4 115 48Q103 82 82 73" fill="#ffc0d9"/>'
+ const face=i===5?'<ellipse cx="60" cy="50" rx="23" ry="22" fill="white"/>'+eye(61,51,10):eye(39,57)+eye(81,57)+(i===6?eye(53,42,4)+eye(67,42,4):'')
+ return `<svg viewBox="0 0 120 110" aria-hidden="true"><g stroke="#392748" stroke-width="2.3" stroke-linejoin="round" fill="${color}">
+ ${i===1?'<path fill="#211e31" d="M7 94Q12 86 13 52C12 -9 108 -9 107 52L115 94Z"/>':i===2?ears+horns:i===3||i===5?horns:i===4?'<path d="M54 36Q23 4 57 20Q68 -6 68 14Q99 6 63 36M25 47Q-21 80 28 68M95 47Q141 80 92 68"/>':''}
+ <path fill="${['','#ee4256','#ffc5de','#fff3a9','#fff0a2','#fa709d','#47d6b9'][i]}" d="M23 106Q28 62 60 69Q96 62 99 106Z"/>
+ <ellipse cx="60" cy="58" rx="${[0,39,39,34,39,28,51][i]}" ry="34"/>
+ ${i===1?'<path fill="#211e31" d="M20 51Q19 12 60 17Q98 12 101 52L79 33Q55 49 20 51Z"/>':''}
+ ${face}
+ ${[2,3,4,6].includes(i)?`<ellipse cx="60" cy="64" rx="11" ry="8" fill="${['','','#9967ab','#345787','#ab2157','','#5045aa'][i]}"/>`:''}
+ <path d="M45 76Q60 90 75 76Q60 81 45 76Z" fill="#f85b72"/>
+ ${i===1||i===2?'<path d="M29 26C7 1 4 34 16 34C-1 48 27 55 27 39C43 56 53 27 36 32C54 14 25 8 29 26Z" fill="#fa4564"/><circle cx="27" cy="33" r="5" fill="#ffda40"/>':i===5?'<path d="M53 92h14l-6 14z" fill="#63429b"/>':''}
+ </g></svg>`
+}
+const tags=['星際夥伴 Friends','我的小屋 Home','家具商店 Shop','我的倉庫 Inventory','成就 Awards','每日任務 Daily']
+let tab=0,filter=-1
+const nav=(i,z)=>`<button aria-pressed="${tab===i}" onclick="Family.open(${i})">${z}</button>`
+const gate=()=>`<button class="ohGate dual" onclick="Family.open(0)">🌺 星際夥伴樂園 · Ohana World　 Lv.${level()}　${limit()}/6 ▶</button>`
+const next=()=>limit()===6?'🎉 全員到齊 · All friends!':`🍎 再餵 ${(lv(limit()+1)-1)*3-d.feed} 顆就能邀請 ${names[limit()+1]} · Apples to go`
+function dance(el,i){
+ const pose=['','translateX(10px) rotate(18deg)','scale(1.19) rotate(-8deg)','translateY(-25px) rotate(12deg)','scaleX(1.2) scaleY(.8)','rotate(-32deg)','translateY(-12px) scale(1.12)'][i]
+ el.animate([{transform:'none'},{transform:pose},{transform:'none'}],{duration:450,iterations:2})
+ const effect=document.createElement('span');effect.textContent=sparks[i];effect.style='position:absolute;pointer-events:none;font-size:30px;left:30%;bottom:70%'
+ el.append(effect);effect.animate([{transform:'translateY(0)'},{transform:'translateY(-75px) rotate(35deg)',opacity:0}],1100).onfinish=()=>effect.remove()
+ cheer(i)
+}
+const sparks=['','🌺','💕','⚡','🥪','👔','🧪']
+function friends(){
+ return `<h2>${next()}</h2>${bar(limit()===6?15:(d.feed+3)%15,15)}
+ <p>選兩位到家裡玩 · Invite up to two friends</p><div class="ohGrid">${names.slice(1).map((name,j)=>{
+ const i=j+1,on=data().guests.includes(i),lock=i>limit()
+ return `<button ${lock?'disabled':''} aria-pressed="${on}" onclick="Family.invite(${i})"><span class="ohFace">${art(i)}</span>Lv.${lv(i)} · ${name}<small>${goods[6+i].icon} ${goods[6+i].title}</small><small>${lock?'🔒':on?'✓ 送回家 · Dismiss':'＋ 邀請 · Invite'}</small></button>`
+ }).join('')}</div>`
+}
+function cheer(i,announce=true){if(announce){
+ const el=get('ohMsg')
+ el.innerText=sparks[i]+' '+names[i]+' '+sparks[i]
+ el.animate([{transform:'scale(.7)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],550)}
+ try{const c=new AudioContext()
+ ;[523,659,784].forEach((hz,j)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+j*.12;o.frequency.value=hz;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.start(t);o.stop(t+.36)})
+ setTimeout(()=>c.close(),1100)}catch{}
+}
+function welcome(i){
+ open(0);get('ohMsg').innerHTML=`<div class="ohFace">${art(i)}</div>🎉 歡迎 Welcome ${names[i]} · 🎁 ${goods[6+i].title}`
+ for(let n=0;n<24;n++){
+ const bit=document.createElement('span');bit.textContent=['⭐','🌸','🎊'][n%3];bit.style.cssText='position:fixed;pointer-events:none;z-index:100;top:-40px;left:'+Math.random()*96+'vw';app.append(bit)
+ bit.animate([{transform:'translateY(0)'},{transform:'translateY(110vh) rotate(360deg)'}],1200+Math.random()*1400).onfinish=()=>bit.remove()
+ }
+ cheer(i,false)
+}
+function invite(i){
+ const a=data(),j=a.guests.indexOf(i)
+ if(i>limit())return
+ if(j>=0)a.guests.splice(j,1)
+ else if(a.guests.length>=2){get('ohMsg').innerText='請先送一位回家 · Dismiss a friend first';return}
+ else a.guests.push(i)
+ open(0);if(j<0)cheer(i)
+}
+const layout=()=>data().layouts[data().room]
+function room(){
+ const a=data(),[sky,floor,token]=palettes[a.room].split(',')
+ return `<select aria-label="房間 Room" onchange="Family.change(+this.value)">${themes.map((s,i)=>`<option value="${i}" ${i===a.room?'selected':''} ${i>limit()?'disabled':''}>Lv.${lv(i)} ${s}</option>`).join('')}</select>
+ <div id="ohRoom" style="--sky:${sky};--floor:${floor}"><span class="ohWindow">${token}</span>
+ <div class="ohCast"><span class="miya"></span>${avatar(d.skin,95)}${a.guests.filter(i=>i<=limit()).map(i=>`<button onclick="Family.dance(this,${i})">${art(i)}</button>`).join('')}</div>
+ ${layout().map(([id,x,y])=>`<button class="ohProp" data-id="${id}" aria-label="${goods[id].title}" style="left:${x}%;top:${y}%">${goods[id].icon}</button>`).join('')}</div>
+ <p>拖曳移動，點一下收起 · Drag to move, tap to store</p>
+ ${nav(3,'＋ 擺家具 · Place items')} <button onclick="EN.shop(0)">換裝 · Dress up</button>`
+}
+function bind(){
+ for(const el of document.querySelectorAll('.ohProp')){
+ const id=+el.dataset.id,pos=layout().find(v=>v[0]===id)
+ let moved=false
+ el.onclick=()=>{if(!moved)use(id);moved=false}
+ el.onpointerdown=e=>{
+ moved=false;el.setPointerCapture(e.pointerId)
+ const r=get('ohRoom').getBoundingClientRect()
+ el.onpointermove=v=>{
+ if(!moved&&Math.hypot(v.clientX-e.clientX,v.clientY-e.clientY)<6)return
+ moved=true
+ const clamp=(p,b)=>Math.round(Math.min(100-b,Math.max(b,p)))
+ pos[1]=clamp((v.clientX-r.left)*100/r.width,12);pos[2]=clamp((v.clientY-r.top)*100/r.height,14)
+ el.style.left=pos[1]+'%';el.style.top=pos[2]+'%'
+ }
+ el.onlostpointercapture=()=>{el.onpointermove=null;save()}
+ }
+ }
+}
+const placed=id=>layout().some(x=>x[0]===id)
+function catalog(){
+ return `<select aria-label="種類 Category" onchange="Family.filter(+this.value)"><option value="-1">全部 All · ${d.en.items.length}/80</option>${groups.map((s,i)=>`<option value="${i}" ${filter===i?'selected':''}>${s}</option>`).join('')}</select>
+ <div class="ohGrid">${goods.map(({icon,title,g,cost},i)=>{
+ if(filter>=0&&filter!==g||tab===3&&!have(i))return ''
+ const action=have(i)?placed(i)?'收起 Store':'擺放 Place':cost?['⚪','🟢','🔵','🟣'][[5,15,30,60].indexOf(cost)]+' 購買 Buy 🪙 '+cost:'🔒 '+(g===1?'Lv.'+lv(i-6):'成就 Awards')
+ return `<button onclick="Family.use(${i})" ${!have(i)&&!cost?'disabled':''}><span class="ohIcon">${icon}</span>${title}<small>${action}</small></button>`
+ }).join('')||'尚無物品 · No items'}</div>`
+}
+function use(id){
+ const e=d.en,g=goods[id],a=layout()
+ if(!have(id)){
+ if(!g.cost)return
+ if(e.coins<g.cost){get('ohMsg').innerText='還差 '+(g.cost-e.coins)+' 🪙 · Coins needed';get('ohMsg').scrollIntoView({block:'nearest'});return}
+ e.coins-=g.cost;e.items.push(id)
+ }else if(placed(id)){a.splice(a.findIndex(v=>v[0]===id),1);open(tab);return}
+ if(a.length>=12){open(1);get('ohMsg').innerText='小屋已滿，請先收起一件 · Room full, store one first';return}
+ for(let n=0;n<12;n++){
+ const x=14+n%4*24,y=17+Math.floor(n/4)*33
+ if(!a.some(v=>v[1]===x&&v[2]===y)){a.push([id,x,y]);break}
+ }
+ open(1)
+}
+function awards(){return goals().map(([label,n,t],j)=>{
+ const g=goods[j+13]
+ return `<p>${have(j+13)?'✅':'🔒'} ${g.icon} ${g.title} · ${label} ${Math.min(n,t)}/${t}</p>${bar(Math.min(t,n),t)}`
+}).join('')}
+function open(i=0){
+ if(tab!==i)filter=-1
+ tab=i;grant()
+ const html=[friends,room,catalog,catalog,awards,()=>`<h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}
+ <p>完成每回 +🍎 1 +🪙 5 · Each round</p><p>答題全對 +🪙 5 · Perfect quiz</p><p>每日第三回 +🪙 15 · Third round ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p>`][i]()
+ show(`<div class="box dual oh"><div class="row"><button onclick="returnMap()">‹ 回首頁 Home</button><b>Lv.${level()}　🪙 ${d.en.coins}</b><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div>
+ <div class="ohNav">${tags.map((t,k)=>nav(k,t)).join('')}</div><div id="ohMsg" role="status"></div>${html}</div>`)
+ if(i===1)bind()
+}
+return {gate,grant,valid,pay,open,invite,cheer,dance,welcome,use,next,level,get bonus(){return bonus},story:n=>{data().stories=Math.max(data().stories+1,n);grant();save()},filter:i=>{filter=i;open(tab)},change:i=>{if(i<=limit()){data().room=i;open(1)}}}
 })()
 
 const Stage=(()=>{
@@ -875,7 +1077,7 @@ const Stage=(()=>{
  if(clockId===null)return
  const seconds=elapsed();leave()
  if(seconds===120)sound()
- rounds++;marked.clear();store()
+ rounds++;marked.clear();store();Family.story(rounds)
  render(top()+`<div class="theatre" role="status"><b>✦　${time(seconds)}　✦</b>
  <h1>${seconds===120?bi('🔔 鈴響了，請下台！','Time’s up! Step down.'):bi('演出完成！','Well done!')}</h1>
  ${bi('謝謝 MIYA！沒講完也不扣分。','Thank you, MIYA! No penalty for an unfinished story.')}</div>
@@ -897,5 +1099,5 @@ const Stage=(()=>{
  return {gate,open,leave,practice,start,finish,mark,toggle,read:()=>say(lines()[part]),quiet:()=>window.speechSynthesis?.cancel(),edit:v=>custom=v,pick:i=>{source=i;get('customArea').hidden=!i}}
 })()
 
-if(location.hash==="#story"){Stage.open()}else home()
+Family.grant();if(location.hash==="#story"){Stage.open()}else home()
 </script></html>
