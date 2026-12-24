@@ -197,7 +197,7 @@ button:disabled:hover{transform:none;filter:none}
 .sunPhoto.out .guest{clip-path:polygon(0 0,65% 0,65% 5%,72% 5%,72% 0,100% 0,100% 100%,0 100%)}
 .sunBar{position:relative;overflow:hidden}.sunBar:after{content:"🎈";font-size:32px}
 @media(max-width:480px){.sunBar{gap:8px}.sunBar:after{display:none}.ohGrid small{overflow-wrap:anywhere}}
-.versionBar.dual{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#526286;margin:0 auto 12px}.versionBar button{padding:6px 12px;font-size:13px}.versionBar small{font-size:11px;color:#526286}.layoutDlg{border:0;border-radius:24px;color:#1b3563;padding:24px;width:min(92%,400px)}.layoutDlg:not([open]){display:none}.layoutDlg::backdrop{background:#19274499}.layoutDlg .green small{color:white}.layoutDlg form{display:flex;gap:10px}.layoutDlg button{flex:1}.layoutDlg small,#clubhouse small{display:block;font-weight:600;font-size:12px;line-height:1.4}
+#clubhouse small{display:block;font-weight:600;font-size:12px;line-height:1.4}
 .subjects.dual{display:flex}.subjects.triple{gap:7px;margin-bottom:14px}.subjects.triple button{font-size:clamp(13px,3.8vw,18px);padding:9px 0}.subjects.triple button:last-child{background:#ffdf91}
 .triple`.games{grid-template-columns:repeat(2,minmax(0,1fr))}.triple`.games button:nth-child(3){grid-column:1/-1}
 #clubhouse{display:block;max-width:660px;margin:auto;text-align:center}#clubhouse #ohRoom{aspect-ratio:3/2;height:auto;width:100%;container-type:inline-size}#clubhouse .wall{width:100%;height:100%;position:absolute;inset:0}#clubhouse .ohCast{height:70%;gap:1%}#clubhouse .ohCast .miya{height:100%;width:38%;max-width:38%}#clubhouse .ohCast .guest{width:35%;max-width:35%;margin:0;height:auto}#clubhouse .ohCast:not(:has(button)){gap:0}#clubhouse .ohCast:not(:has(button)) .miya{margin-right:-6%}#clubhouse .ohCast button{width:17%;padding:0}#clubhouse .ohCast:has(button)>*{max-width:30%}#clubhouse .ohCast:has(button) .miya{height:85%}
@@ -398,29 +398,8 @@ function art(l){return `<svg viewBox="0 0 320 135" preserveAspectRatio="xMidYMid
 '<path fill="#4c6498" d="M194 0H320V135H126Q220 60 194 0"/><circle fill="#ffb326" cx="100" cy="68" r="38"/><path fill="#fff6cb" d="M232 24a41 41 0 1 0 31 58q-53 11-31-58M181 74l5 12 11 4-11 4-5 12-4-12-11-4 11-4Z"/><path stroke="#ef8d21" stroke-width="6" stroke-linecap="round" d="M100 9v9M100 118v9M42 68h9M149 68h9M60 27l7 7M133 102l7 7M60 109l7-7M133 34l7-7"/>',
 '<path fill="#8ecb86" d="M0 68Q76 22 158 65Q248 0 320 54V135H0"/><path fill="#bade72" d="M0 91Q186 34 320 106V135H0"/><path fill="#ffedbc" d="M160 59Q234 77 164 94Q140 103 214 135H106Q78 105 155 87Q205 75 160 59"/>'+flowers(40,78,.72)+flowers(220,84,.69),
 use('balloon',231,76,.78)+use('hedge',143,78,.71)][l]}</svg>`}
-let classic=false
-try{classic=localStorage.getItem('miya.layout')==='classic'}catch{}
-function switchLayout(){
- const dlg=document.createElement('dialog')
- dlg.className='layoutDlg dual'
- dlg.setAttribute('aria-labelledby','versionTitle')
- dlg.innerHTML=`<h2 id="versionTitle">${classic?'切換到 MIYA 樂園新版？':'要切回舊版嗎？'}</h2>
- <p>${classic?'養成、換裝和小屋都在「MIYA 樂園」。':'史迪奇養成會回到國語森林，換裝和小屋會回到英文冒險島。'}</p>
- <p>只切換介面，學習進度和獎勵都會保留。<small>Your progress and rewards stay the same.</small></p>
- <form method="dialog"><button autofocus value="stay">取消<small>Cancel</small></button><button class="green" value="switch">${classic?'切到新版':'切回舊版'}<small>${classic?'New layout':'Classic layout'}</small></button></form>`
- document.body.append(dlg)
- dlg.onclose=()=>{
-  dlg.remove()
-  if(dlg.returnValue!=='switch')return
-  classic=!classic
-  try{localStorage.setItem('miya.layout',classic?'classic':'club')}catch{}
-  returnMap()
- }
- dlg.showModal()
-}
 function subjectTabs(english,inClub=false){
- return `<div class="versionBar dual"><b>${classic?'舊版':'新版'}介面 <small>${classic?'Classic':'New'} layout</small></b><button onclick="switchLayout()">↔ ${classic?'切換新版':'切回舊版'} <small>${classic?'New':'Classic'}</small></button></div>
- <div class="subjects dual ${classic?'':'triple'}"><button aria-pressed="${!inClub&&!english}" onclick="home()">國語森林<br>Mandarin</button><button aria-pressed="${!inClub&&english}" onclick="EN.map()">英文冒險島<br>English Island</button>${classic?'':'<button aria-pressed="'+inClub+'" onclick="pet()">MIYA 樂園<br>Clubhouse</button>'}</div>`
+ return `<div class="subjects dual triple"><button aria-pressed="${!inClub&&!english}" onclick="home()">國語森林<br>Mandarin</button><button aria-pressed="${!inClub&&english}" onclick="EN.map()">英文冒險島<br>English Island</button><button aria-pressed="${inClub}" onclick="pet()">MIYA 樂園<br>Clubhouse</button></div>`
 }
 function hero(english,action,label,description){
  const landscape=english?islandScene:forestScene
@@ -456,7 +435,7 @@ function cover(l){
 }
 function home(){englishActive=false;unlock()
  const l=lessonIds.find(i=>count(i)<list(i).length)??0
- show(hero(false,`start(${d.miss.length?REVIEW:l},0)`,(d.miss.length?'複習錯題':'開始冒險')+'　▶','每回最多 5 題，答對就能摘星。')+Stage.gate()+menu()+(classic?Family.gate():'')+`<div class="row section"><h2>我的冒險地圖</h2><button onclick="lesson(REVIEW)">錯題練習　${d.miss.length}</button></div><div class="row bookIndex"><strong>30 課 · 500 詞<span lang="en">30 lessons · 500 words</span></strong>${directory('lesson')}</div><div id="zhBooks"></div>`)
+ show(hero(false,`start(${d.miss.length?REVIEW:l},0)`,(d.miss.length?'複習錯題':'開始冒險')+'　▶','每回最多 5 題，答對就能摘星。')+Stage.gate()+menu()+`<div class="row section"><h2>我的冒險地圖</h2><button onclick="lesson(REVIEW)">錯題練習　${d.miss.length}</button></div><div class="row bookIndex"><strong>30 課 · 500 詞<span lang="en">30 lessons · 500 words</span></strong>${directory('lesson')}</div><div id="zhBooks"></div>`)
  showShelf(shelf)
 }
 function directory(action){return `<select class="zhSelect" aria-label="選課 Choose a lesson" onchange="if(this.value!=='')${action}(Number(this.value))"><option value="">選課 · All lessons</option>${paths.map(([a,b,z,en])=>`<optgroup label="${z} · ${en}">${lessonIds.slice(a,b).map(i=>`<option value="${i}">${chapter[i]}　${lessons[i]} · ${uiEN[lessons[i]]}</option>`).join('')}</optgroup>`).join('')}</select>`}
@@ -503,7 +482,7 @@ function addProfileTask(event){event.preventDefault();const date=get('newTaskDat
 function updateProfileTask(index,key,value){const task=d.profile.tasks[index];if(!task)return;if(key==='done'){task.done=!!value;if(task.done&&!task.rewarded){d.fruit++;task.rewarded=true}}else if(key==='date')task.date=value;else if(key==='text')task.text=String(value).trim();save()}
 function deleteProfileTask(index){if(index<0||index>=d.profile.tasks.length)return;d.profile.tasks.splice(index,1);parentDashboard()}
 function changeParentPin(event){event.preventDefault();const current=get('currentParentPin').value,next=get('newParentPin').value;if(current!==d.parentPin){get('changePinMessage').textContent='目前 PIN 不正確。';return false}if(!/^\d{4}$/.test(next)){get('changePinMessage').textContent='新 PIN 必須是 4 位數字。';return false}d.parentPin=next;save();parentDashboard();return false}
-const names=['氣球消消樂','詞語配對','小小聽寫王','史迪奇養成'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
+const names=['氣球消消樂','詞語配對','小小聽寫王'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
 d.skin??=3;d.fruit??=0;d.feed??=0;d.rounds??=[0,0,0];d.claimed??=[]
 function avatar(i=d.skin,w=68){return `<svg class="guest" width="${w}" viewBox="-101 -106 200 188"><use href="#look${i}"/></svg>`}
 function wear(i){d.skin=i;get('hedge').setAttribute('href','#look'+i);save()}
@@ -540,11 +519,8 @@ function reward(){if(done===pool.length)Fest.flash(11);let i=today()===3?7:today
 function react(ok){Fest.hit(ok);let a=get('reaction');if(a)a.innerHTML=`<span class="motion m${ok?4:5}">${avatar(ok?7:8,68)}</span>`}
 wear(d.skin)
 const icons=[`<svg viewBox="0 0 100 100">${use('balloon',50,77,.83)}</svg>`,`<svg viewBox="0 0 100 100"><rect x="9" y="12" rx="9" width="54" height="72" fill="#167d82"/><rect x="36" y="24" rx="9" width="54" height="72" fill="#3c6ac1"/><text x="44" y="75" fill="white" font-size="38">字</text></svg>`,`<svg viewBox="0 0 100 100"><g transform="rotate(40 50 50)"><rect x="37" y="8" width="26" height="67" rx="4" fill="#ff9b34"/><path fill="#224582" d="M37 75H63L50 96Z"/><path stroke="#ff6965" stroke-width="15" d="M37 13H63"/></g></svg>`]
-function menu(){return '<div class="games">'+names.slice(0,classic?4:3).map((s,i)=>`<button onclick="${i===3?'pet()':'choose('+i+')'}">${icons[i]||avatar()}${s}</button>`).join('')+'</div>'}
-function pet(msg=''){
- if(!classic)return Family.open(6,msg)
- msg||='每天最多 10 回獎勵，同一課同一玩法最多 2 回。'
-show(`<div class="box"><div class="row">${back}<b>史迪奇養成</b></div><div class="pet"><b>Lv. ${1+Math.floor(d.feed/3)}　${['好朋友','最佳拍檔','星際夥伴'][Math.min(2,Math.floor(d.feed/3))]}</b><div class="motion m1">${avatar(msg.startsWith("每")||msg.startsWith("已")?d.skin:4,180)}</div><b>愛心 ${d.feed%3} / 3　每 3 顆升一級</b>${bar(d.feed%3,3)}</div><p>${msg}</p><button class="green" onclick="feed()" ${d.fruit?'':'disabled'}>餵蘋果 🍎 × ${d.fruit}</button><p class="dual">${Family.next()}</p>${Family.gate()}<p>${shortcut()}</p><h3>選一個造型</h3><div class="wrap">${outfits.map((s,i)=>`<button class="skin ${i===d.skin?'pick':''}" onclick="wear(${i});pet('已換上${s}！')" aria-pressed="${i===d.skin}">${avatar(i)}<br>${s}</button>`).join('')}</div><div class="wrap">${Fest.looks()}</div><button onclick="returnMap()">回去玩遊戲</button></div>`)}
+function menu(){return '<div class="games">'+names.map((s,i)=>`<button onclick="choose(${i})">${icons[i]}${s}</button>`).join('')+'</div>'}
+function pet(msg=''){return Family.open(6,msg)}
 function feed(){if(!d.fruit)return;d.fruit--;d.feed++;Fest.sync();unlock();Family.grant();if(d.feed%3===0&&Family.level()%5===0&&Family.level()<=30)return Family.welcome(Family.level()/5);pet(d.feed%3?'好好吃，謝謝你！':'升級了！我們再一起摘星吧！')}
 let game,scope,selected,failed,matched,writeResults=[]
 function choose(g){game=g;show(`<div class="box"><div class="row">${back}<b>${names[g]}</b></div><div class="party"><span class="miya" role="img" aria-label="MIYA"></span>${avatar(d.skin,88)}</div><h2>選一個練習範圍</h2><p>${['聽一聽，點破正確的詞語氣球。','先點國字，再點配對的注音。','準備紙和筆，聽完寫下詞語，再自己核對。'][g]}</p><div class="wrap">${directory('begin')}<button onclick="begin(MIXED)">全部混合</button>${d.miss.length?'<button onclick="begin(REVIEW)">錯題練習</button>':''}</div>${paths.map(([a,b,z,en],j)=>`<details ${j===shelf?'open':''}><summary>${z} · ${en}</summary><div class="wrap">${lessons.slice(a,b).map((s,i)=>`<button onclick="begin(${a+i})">${s}</button>`).join('')}</div></details>`).join('')}</div>`)}
@@ -843,7 +819,6 @@ const lessonsEn=[
 ['Writing','I like fruit ___ it is sweet.','because','but'],['Writing','Which sentence gives an opinion?','I like blue.','The bag is blue.'],
 ['Science','Which is alive?','a tree','a rock'],['Science','What helps a plant grow?','sunlight','a toy'],['Science','Which part takes in water?','roots','flowers'],['Science','Where does a whale live?','in the ocean','in a tree'],
 ['Math','7 and ___ make 10.','3','4'],['Math','12 and ___ make 20.','8','7'],['Math','Start at 14. Move 3 steps left.','11','17'],['Math','MIYA has 12 apples. She gives away 5. How many are left?','7','17']]
-const skins=['Sakura','Ocean Princess','Sunny Explorer','Star Fairy'], deco=['🪴','🧸','🖼️','🛋️','🌵','💡'],obj=['Plant','Teddy','Art','Sofa','Cactus','Lamp']
 const init=()=>({coins:0,owned:[0],wear:0,items:[],placed:[],wins:[],stats:{},minutes:0,date:day(),last:[],spoken:0,speechRewardDate:day(),speechRewardRounds:0})
 let e=d.en??=init(),unit=0,mode=0,round=[],idx=0,res=[],typed='',mistake=false,locked=false,current,opts,rec,url,serial=0,working=false,missing,displayMode=0,category=0,voiceEvidence=new Set
 if(!Number.isSafeInteger(e.speechRewardRounds)||e.speechRewardRounds<0)e.speechRewardRounds=0
@@ -892,9 +867,9 @@ function map(){englishActive=true;
  if(day()!==e.date){e.date=day();e.minutes=0}
  const t=Math.floor(e.minutes/60),nextUnit=[0,1,2,3,4,5,6,7,8,9].find(i=>visits(i)<7)??0
  const info=t>=20?dual('今天已練習 '+t+' 分鐘，休息一下吧！','Time for a break!'):dual('今天 '+t+' / 20 分鐘　·　今日領獎 '+today()+' / 10','Up to 10 rewards per day.')
- const choices=[['定期複習 '+due().length,'Due for review','review(1)'],['延伸練習','Extra Practice','extra()'],['MIYA 換裝','Dress Up','shop(0)'],['我的小屋','My Home','shop(1)']]
+ const choices=[['定期複習 '+due().length,'Due for review','review(1)'],['延伸練習','Extra Practice','extra()']]
  show(hero(true,'EN.hub('+nextUnit+')',dual('開始冒險　▶','Start playing'),info)+
- `<div class="games">${choices.slice(0,classic?4:2).map(([z,en,fn],i)=>btn('<svg viewBox="0 0 100 100" aria-hidden="true">'+quickIcons[i]+'</svg>'+dual(z,en),fn)).join('')}</div>
+ `<div class="games">${choices.map(([z,en,fn],i)=>btn('<svg viewBox="0 0 100 100" aria-hidden="true">'+quickIcons[i]+'</svg>'+dual(z,en),fn)).join('')}</div>
  <div class="row section"><h2>我的冒險地圖</h2>${btn(dual('錯題練習　'+misses().length,'Word review'),'review()')}</div>
  <p role="status" id="note"></p>
  <div class="grid">${places.map((a,i)=>missionCard('EN.hub('+i+')',islandArt(i),dual('第'+(i+1)+'關　'+dates[i],'Level '+(i+1)),dual(levelIcons[i]+' '+a,placeNames[i]),visits(i),7)).join('')}</div>
@@ -989,9 +964,7 @@ function finish(verified=false,practiceOnly=false){
  page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+rewardMessage+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
 }
 function finishPractice(){finish(false,true)}
-function shop(room){if(!classic)return Family.open(room?1:7);if(room)return Family.open(1)
- const labels=room?obj:skins,owned=room?e.items:e.owned,active=i=>room?e.placed.includes(i):e.wear===i
- page('<div class="house">'+e.placed.map(i=>'<span class="decor decor'+i+'">'+deco[i]+'</span>').join('')+pic()+'</div><p>Up to 10 rewards per day. 今日領獎 '+today()+' / 10。</p><div class="ebox">'+labels.map((s,i)=>btn((room?deco[i]:['🌸','🌊','🌻','🧚'][i])+' '+s+'<small>'+(owned.includes(i)?active(i)?room?'Put away 收起':'Wearing 穿著中':room?'Place 擺放':'Wear 穿上':'Buy 購買 · '+(room?5:10)+' '+coinIcon)+'</small>','buy('+room+','+i+')',active(i)?'pick':'')).join('')+'</div><p id="note"></p>'+btn(room?'Dress Up 換裝':'My Home 小屋','shop('+(1-room)+')'),'map()',room?dual('我的小屋','My Home'):dual('MIYA 換裝','Dress Up'))}
+function shop(room){return Family.open(room?1:7)}
 function buy(room,i){if(room)return Family.use(i);let a=room?e.items:e.owned,c=room?5:10
  if(!a.includes(i)){if(e.coins<c){$('note').innerText='Play more rounds to earn coins. 再玩幾回賺金幣！';return}a.push(i);e.coins-=c}
  if(room)e.placed=e.placed.includes(i)?e.placed.filter(j=>j!==i):e.placed.concat(i);else e.wear=i
@@ -1155,7 +1128,6 @@ const tags=[
 ]
 let tab=0,filter=-1
 const nav=(i,z)=>`<button aria-pressed="${tab===i}" onclick="Family.open(${i})">${z}</button>`
-const gate=()=>`<button class="ohGate dual" onclick="Family.open(0)">🌺 星際夥伴樂園 · Ohana World　 Lv.${level()}　${limit()}/6 ▶</button>`
 const next=()=>limit()===6?'🎉 全員到齊 · All friends!':`🍎 再餵 ${(lv(limit()+1)-1)*3-d.feed} 顆就能邀請 ${names[limit()+1]} · Apples to go`
 function dance(el,i){
  const pose=['','translateX(10px) rotate(18deg)','scale(1.19) rotate(-8deg)','translateY(-25px) rotate(12deg)','scaleX(1.2) scaleY(.8)','rotate(-32deg)','translateY(-12px) scale(1.12)'][i]
@@ -1198,11 +1170,11 @@ function invite(i){
 }
 const canVisit=i=>i===7?Fest.owned(28):i<=limit()
 const layout=()=>data().layouts[data().room]
-function room(part='all'){
+function room(part){
  const a=data(),[sky,floor,token]=palettes[a.room].split(',')
  const selector=`<div class="ohRoomTop"><label for="ohRoomSelect">目前的房間 · Room</label><select id="ohRoomSelect" onchange="Family.change(+this.value)">${themes.map((s,i)=>`<option value="${i}" ${i===a.room?'selected':''} ${canVisit(i)?'':'disabled'}>${i===7?'🏅':'Lv.'+lv(i)} ${s}</option>`).join('')}</select></div>`
  if(part==='selector')return selector
- const scene=`<div id="ohRoom" style="--sky:${sky};--floor:${floor}">${!classic&&a.room===0?`<svg class="wall" aria-hidden="true" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+ const scene=`<div id="ohRoom" style="--sky:${sky};--floor:${floor}">${a.room===0?`<svg class="wall" aria-hidden="true" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="planks" width="52" height="300" patternUnits="userSpaceOnUse"><rect width="52" height="300" fill="#ffebc7"/><path d="M0 0V300" stroke="#ffdbac" stroke-width="4"/></pattern>
 <path id="shine" fill="#ffca48" stroke="#f6963c" stroke-width="3" stroke-linejoin="round" d="M0-19L6-7 20-5 10 5 13 19 0 12 -13 19 -10 5 -20-5 -6-7Z"/>
@@ -1222,10 +1194,7 @@ function room(part='all'){
  ${Fest.owned(27)?'<span style="position:absolute;left:6%;top:2%;font-size:3em">🎈</span>':''}
  <div class="ohCast ${a.room===7?'birthdayCast':''}"><span class="miya"></span>${avatar(a.room===7?18:d.skin,95)}${a.guests.filter(i=>i<=limit()).map(i=>`<button onclick="Family.dance(this,${i})">${art(i)}</button>`).join('')}</div>
  ${layout().map(([id,x,y])=>`<button class="ohProp" data-id="${id}" aria-label="${goods[id].title}" style="left:${x}%;top:${y}%">${goods[id].icon}</button>`).join('')}</div>`
- if(part==='scene')return scene
- return selector+scene+`<div class="ohRoomFooter"><p>☝️ 點家具玩，拖曳移動 · Tap to play, drag to move</p><div class="ohActions">
- ${Fest.owned(28)?'<button class="ohParty" onclick="Fest.party(0)">🏅 生日派對房 · Birthday room 🎂</button>':''}
- <button class="ohSecondary" onclick="EN.shop(0)">👕 換裝 · Dress up</button><button class="ohPrimary" onclick="Family.open(3)">＋ 擺家具 · Place items</button></div></div>`
+ return scene
 }
 // Layout entries are [item, x%, y%, size% = 100, scene = 0].
 const sizes=[50,75,100,125,150,175,200]
@@ -1368,7 +1337,7 @@ function use(id){
  }else if(placed(id)){a.splice(a.findIndex(v=>v[0]===id),1);open(tab);return}
  if(a.length>=12){open(1);get('ohMsg').innerText='小屋已滿，請先收起一件 · Room full, store one first';return}
  for(let n=0;n<12;n++){
- const floorFirst=!classic&&![2,5].includes(id)&&![7,9].includes(g.g)
+ const floorFirst=![2,5].includes(id)&&![7,9].includes(g.g)
  const x=floorFirst?[12,88,36,64][n%4]:14+n%4*24,y=floorFirst?[80,49,16][Math.floor(n/4)]:17+Math.floor(n/4)*33
  if(!a.some(v=>v[1]===x&&v[2]===y)){a.push([id,x,y]);break}
  }
@@ -1401,20 +1370,20 @@ function clubhouse(i,msg=''){
  if(msg)get('clubhouse').querySelector('.guest')?.animate([{transform:'translateY(0)'},{transform:'translateY(-16px)'},{transform:'translateY(0)'}],440)
 }
 function open(i=0,msg=''){
- if(!classic&&[1,6,7].includes(i)){grant();return clubhouse(i,msg)}
+ if([1,6,7].includes(i)){grant();return clubhouse(i,msg)}
  if(tab!==i)filter=-1
  tab=i;grant()
- const html=[friends,room,catalog,catalog,awards,()=>`<div class="ohIntro"><h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}</div>
+ const html=[friends,null,catalog,catalog,awards,()=>`<div class="ohIntro"><h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}</div>
  <div class="ohDaily"><p>今日已領 ${today()} / 10 · Rewards today</p><p>同課同玩法每天最多 2 回 · Twice per lesson and mode</p><p>每次領獎 +🍎 1 +${coinIcon} 5 · Each reward</p><p>答題全對 +${coinIcon} 5 · Perfect quiz</p><p>每日第三次領獎 +${coinIcon} 15 · Third reward ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p></div>`][i]()
  show(`<div class="box oh"><div class="ohTop"><div class="ohBrand"><span class="ohBrandIcon">🌺</span><div><b>星際夥伴樂園</b><small>OHANA WORLD</small></div></div>
- <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button>${classic?'':'<button onclick="pet()">MIYA 樂園 · Clubhouse</button>'}<span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
+ <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button><button onclick="pet()">MIYA 樂園 · Clubhouse</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
  <div class="ohLayout"><aside class="ohSidebar"><div class="ohSidebarTitle">EXPLORE · 探索</div><nav class="ohNav" aria-label="小屋功能 House navigation">${tags.map(([icon,name,en],k)=>nav(k,`<span class="ohNavIcon">${icon}</span><span class="dual">${name}<span lang="en">${en}</span></span>`)).join('')}</nav><p class="ohSidebarHint">✨ 和夥伴一起，把小屋佈置成喜歡的模樣。</p></aside>
  <section class="ohMain"><div class="ohHeading"><div><h1 class="dual">${tags[i][1]}</h1><p>${tags[i][3]}</p></div><span class="ohTag">${tags[i][2]}</span></div><div id="ohMsg" role="status"></div>${html}</section></div></div>`)
  const navigation=document.querySelector('.ohNav'),active=navigation.querySelector('[aria-pressed=true]')
  if(navigation.scrollWidth>navigation.clientWidth)navigation.scrollLeft+=active.getBoundingClientRect().left-navigation.getBoundingClientRect().left
- if(i===1){bind();if(data().room===1)Fest.flash(14)}
+
 }
-return {art,names,gate,grant,valid,pay,open,invite,cheer,dance,welcome,use,next,level,get bonus(){return bonus},story:n=>{data().stories=Math.max(data().stories+1,n);grant();save()},filter:i=>{filter=i;open(tab)},change:i=>{if(canVisit(i)){data().room=i;open(1)}}}
+return {art,names,grant,valid,pay,open,invite,cheer,dance,welcome,use,next,level,get bonus(){return bonus},story:n=>{data().stories=Math.max(data().stories+1,n);grant();save()},filter:i=>{filter=i;open(tab)},change:i=>{if(canVisit(i)){data().room=i;open(1)}}}
 })()
 
 const Fest=(()=>{
