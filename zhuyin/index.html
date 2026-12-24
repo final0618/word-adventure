@@ -202,7 +202,26 @@ button:disabled:hover{transform:none;filter:none}
 .triple`.games{grid-template-columns:repeat(2,minmax(0,1fr))}.triple`.games button:nth-child(3){grid-column:1/-1}
 #clubhouse{display:block;max-width:660px;margin:auto;text-align:center}#clubhouse #ohRoom{aspect-ratio:3/2;height:auto;width:100%;container-type:inline-size}#clubhouse .wall{width:100%;height:100%;position:absolute;inset:0}#clubhouse .ohCast{height:70%;gap:1%}#clubhouse .ohCast .miya{height:100%;width:38%;max-width:38%}#clubhouse .ohCast .guest{width:35%;max-width:35%;margin:0;height:auto}#clubhouse .ohCast:not(:has(button)){gap:0}#clubhouse .ohCast:not(:has(button)) .miya{margin-right:-6%}#clubhouse .ohCast button{width:17%;padding:0}#clubhouse .ohCast:has(button)>*{max-width:30%}#clubhouse .ohCast:has(button) .miya{height:85%}
 .ctabs,.suits{display:flex;gap:8px;margin:14px 0}.ctabs button,.suits button{flex:1;padding:10px 1px;font-size:clamp(13px,3.8vw,18px);line-height:1.6}.ctabs button[aria-pressed=true],#clubhouse .green:not(:disabled){background:#365bcd;color:white;box-shadow:0 4px #243f96}#clubhouse button small{color:inherit}.cpanel{background:white;padding:15px;border-radius:21px;box-shadow:0 3px #dce5fc}.hearts{color:#e84170;font-size:25px}.feedNow{width:100%;margin:12px 0}.feedNow:disabled{background:#e6edf8;color:#435374}.cpanel p{font-size:14px}.cpanel details{margin-top:15px}.suits button{background:#f2f6ff;border:2px solid transparent}.suits button[aria-pressed=true]{border-color:#3a61cd;background:#e9f1ff}.suits i{display:block;font-size:26px;font-style:normal}.cextra{margin:16px 0}.cextra button{font-size:14px}#clubhouse .ohGrid button{padding:8px 3px;overflow-wrap:anywhere}#clubhouse .ohProp{padding:0;box-shadow:none;border:0;background:transparent;font-size:clamp(30px,9cqw,52px)}#clubhouse #ohRoom .ohCast button{border:none;background:none}.ctabs small{white-space:nowrap}#clubhouse .ohWindow{font-size:10cqw;width:22%}
-.payout{display:block;background:#fff5d9;color:#573808;border-radius:18px;padding:12px;margin:10px auto;text-align:center}.payout small{display:block;font-size:14px;color:#614724}.payout p{margin:7px 0;font-size:14px}.payout [lang=en]{color:#614724}.brand .appVersion{display:inline-block;font-size:max(11px,.72em);color:#455d91;white-space:nowrap;vertical-align:middle}@media(max-width:400px){header,header .row{gap:5px}header .brand{font-size:13px}}@media(max-width:355px){header .portrait{width:23px;height:23px}header .brand{font-size:12px}}</style>
+.payout{display:block;background:#fff5d9;color:#573808;border-radius:18px;padding:12px;margin:10px auto;text-align:center}.payout small{display:block;font-size:14px;color:#614724}.payout p{margin:7px 0;font-size:14px}.payout [lang=en]{color:#614724}.brand .appVersion{display:inline-block;font-size:max(11px,.72em);color:#455d91;white-space:nowrap;vertical-align:middle}@media(max-width:400px){header,header .row{gap:5px}header .brand{font-size:13px}}@media(max-width:355px){header .portrait{width:23px;height:23px}header .brand{font-size:12px}}#ohRoom{container-type:inline-size}
+#ohRoom .ohProp{--unit:clamp(36px,11cqw,68px);--side:max(44px,calc(var(--unit)*var(--zoom)));--edge:calc(var(--side)/2 + 3px);width:var(--side);height:var(--side);left:clamp(var(--edge),var(--px),100% - var(--edge));top:clamp(var(--edge),var(--py),100% - var(--edge));border-radius:22%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#ohRoom .toyArt{font-size:calc(var(--unit)*var(--zoom));width:1em;height:1em;line-height:1;display:block;transform-origin:center bottom;pointer-events:none}
+#ohRoom .toyArt svg{width:100%;height:100%;overflow:visible}
+#ohRoom .ohProp:is([data-id="8"],[data-id="26"]) .toyArt{font-size:calc(var(--unit)*var(--zoom)*.5);width:2em}
+#ohRoom .toySelected{z-index:2;outline:2px dashed #3554aca6;outline-offset:1px}
+#ohRoom .shining:before{content:'';position:absolute;inset:-95%;background:radial-gradient(circle,#fffdd2 5%,#ffe16da6 30%,transparent 70%);z-index:-1;pointer-events:none}
+#ohRoom .ohProp:is([data-id="9"],[data-id="48"],[data-id="49"],[data-id="50"],[data-id="51"],[data-id="53"]):not(.shining) .toyArt{filter:grayscale(1) brightness(.75)}
+.toyPop{position:absolute;pointer-events:none;font-size:clamp(20px,6cqw,36px)}
+.toyBar.dual{display:block;background:#f0f4ff;border-radius:18px;padding:9px;margin:8px auto;text-align:center}
+.toyRow{display:flex;justify-content:center;align-items:center;gap:6px}
+.toyRow+.toyRow{margin-top:7px}
+.oh .toyBar select,.oh .toyBar button{margin:0;min-height:44px;padding:5px 9px;color:#23437b;font-size:14px;border:1px solid #cbd8ff;white-space:nowrap;background:white;box-shadow:0 2px #d9e3fc}
+.oh .toyBar select{flex:1;min-width:0}
+.oh .toyBar .toyPlay{color:white;background:#375bcd}
+.oh .toyBar button[aria-label]{font-size:22px;min-width:44px;line-height:1}
+.oh .toyBar button:disabled{opacity:.5}
+.toyBar output{font-weight:700;min-width:51px;font-size:15px}
+.toyStatus:not(:empty){font-size:14px;color:#384f86;padding-top:5px}
+</style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
 <g id="ear"><path d="M828 436Q688 423 708 313L730 309L722 282Q774 212 769 311Q768 346 828 436Z"/><path fill="#bb8eaf" d="M784 416Q685 393 709 306Q748 317 722 282Q773 213 769 311Q761 382 784 416Z"/></g>
@@ -1051,7 +1070,7 @@ const names=['史迪奇 Stitch','莉蘿 Lilo','安琪 Angel','史巴奇 Sparky',
 const themes=['溫馨小屋 Cozy Home','夏威夷海灘 Hawaii','粉紅公主房 Princess','森林樹屋 Forest','糖果屋 Candy','星空站 Space','彩虹城堡 Castle','🎂 生日派對 Birthday party']
 const palettes=['#ffe6bc,#ce8655,🪟',' #99eaff,#fbd77a,🌴',' #ffd2e8,#e390be,🎀',' #bcf0bd,#77ac64,🌳',' #e2d6ff,#ffaaa9,🍭',' #35457b,#907fd9,🪐',' #cde9ff,#b99ce5,🌈','#ffd3e9,#ba90db,🎂']
 const groups=['基本 Basics','夥伴 Friends','成就 Awards','臥室 Bedroom','客廳 Lounge','書房 Study','玩具 Toys','燈光 Lights','花園 Garden','牆飾 Walls','廚房 Kitchen','太空 Space','夏威夷 Aloha']
-const goods=`🪴盆栽 Plant|🧸泰迪熊 Teddy|🖼️掛畫 Art|🛋️沙發 Sofa|🌵仙人掌 Cactus|💡燈泡 Lamp
+const goods=`🪴盆栽 Plant|🧸泰迪熊 Teddy|🖼️掛畫 Art|🛋️沙發 Sofa|🌵仙人掌 Cactus|💡檯燈 Desk lamp
 🛏️藍色小床 Blue bed|🎸夏威夷吉他 Guitar|💗🛋️愛心沙發 Love seat|⚡閃電燈 Bolt light|🍳小廚房 Kitchen|🔭望遠鏡 Telescope|⚗️實驗桌 Lab
 🌈彩虹毯 Rainbow rug|📚魔法書櫃 Bookshelf|🏆國語獎盃 Trophy|🌍地球儀 Globe|🎤金麥克風 Mic|🎭表演舞台 Stage|🏰星際城堡 Castle
 🪞落地鏡 Mirror|🧺洗衣籃 Basket|🎀抱枕 Cushion|🪟窗簾 Curtains|☁️雲床 Cloud bed|👑公主床 Royal bed|🛏️🛏️上下床 Bunks
@@ -1092,7 +1111,7 @@ function grant(){
 }
 function valid(a){
  const id=(n,k)=>Number.isInteger(n)&&n>=0&&n<k
- return a===undefined||!!a&&id(a.room,8)&&id(a.stories,1e9)&&id(a.streak,1e9)&&typeof a.last==='string'&&Array.isArray(a.guests)&&a.guests.length<=2&&a.guests.every(i=>id(i,7)&&i>0)&&Array.isArray(a.layouts)&&[7,8].includes(a.layouts.length)&&a.layouts.every(arr=>Array.isArray(arr)&&arr.length<=92&&arr.every(([i,x,y])=>id(i,92)&&id(x,101)&&id(y,101)))
+ return a===undefined||!!a&&id(a.room,8)&&id(a.stories,1e9)&&id(a.streak,1e9)&&typeof a.last==='string'&&Array.isArray(a.guests)&&a.guests.length<=2&&a.guests.every(i=>id(i,7)&&i>0)&&Array.isArray(a.layouts)&&[7,8].includes(a.layouts.length)&&a.layouts.every(arr=>Array.isArray(arr)&&arr.length<=92&&arr.every(([i,x,y,size=100,state=0])=>id(i,92)&&id(x,101)&&id(y,101)&&sizes.includes(size)&&id(state,i===29?3:lightIds.includes(i)?2:effects[i].length)))
 }
 let bonus=0
 function pay(perfect){
@@ -1204,28 +1223,132 @@ function room(part='all'){
  <div class="ohCast ${a.room===7?'birthdayCast':''}"><span class="miya"></span>${avatar(a.room===7?18:d.skin,95)}${a.guests.filter(i=>i<=limit()).map(i=>`<button onclick="Family.dance(this,${i})">${art(i)}</button>`).join('')}</div>
  ${layout().map(([id,x,y])=>`<button class="ohProp" data-id="${id}" aria-label="${goods[id].title}" style="left:${x}%;top:${y}%">${goods[id].icon}</button>`).join('')}</div>`
  if(part==='scene')return scene
- return selector+scene+`<div class="ohRoomFooter"><p>☝️ 拖曳移動，點一下收起 · Drag to move, tap to store</p><div class="ohActions">
+ return selector+scene+`<div class="ohRoomFooter"><p>☝️ 點家具玩，拖曳移動 · Tap to play, drag to move</p><div class="ohActions">
  ${Fest.owned(28)?'<button class="ohParty" onclick="Fest.party(0)">🏅 生日派對房 · Birthday room 🎂</button>':''}
  <button class="ohSecondary" onclick="EN.shop(0)">👕 換裝 · Dress up</button><button class="ohPrimary" onclick="Family.open(3)">＋ 擺家具 · Place items</button></div></div>`
 }
+// Layout entries are [item, x%, y%, size% = 100, scene = 0].
+const sizes=[50,75,100,125,150,175,200]
+const lightIds=[5,9,48,49,50,51,53]
+const effects=[
+ '🌱 🌷 🌼','💗','🌄 🌃 🌅','💤 📖','🌵 🌺','💡',
+ '🌙 💤','🎵 🎶','💕 💓','⚡','🍳 🥞','🌙 🪐','🫧 🧪',
+ '🌈 ✨','📖 📚','🥇 ✨','🌍 🌎 🌏','🎤 🎶','🎭 👏','🏰 🏳️',
+ '🪞 ✨','🧦 👕','💗 🎀','🌞 🌙','☁️ 💤','👑 💕','🌜 🌛',
+ '🪑 📖','🍵 🫖','📺','🎶 📻','🍃 🌬️','🎵 🎹','💦 🌈',
+ '✏️ 📝','📖 🔖','🎨 🖌️','📒 ✏️','💻 🌐','🔬 🦠','📎 🗝️',
+ '🪀 ✨','🧩 ⭐','🪁 ☁️','🧱 🏠','🦖 🦕','🚂 💨','🏡 🧸',
+ '🕯️','🏮','🌙','⭐','🔮 ✨','🪩',
+ '🌱 🌷','🌻 ☀️','🌸 🍃','🍄 🌱','🥥 🌴','🍃 🎋','🪷 💧',
+ '⏰ 🕰️','📅 📆','🎏 🌬️','🗺️ 📍','🍃 🎐','🎊 🍬',
+ '🥛 🐄','🍪 🍫','🍕 🧀','🍧 🍓','🎂 🎉','🍦 🍒','🍱 🍙',
+ '🪐 ⭐','☄️ 💫','📡 🌍','🛸 👽','🚀 🌙','🌀 🌌',
+ '🥥 🌴','💤 🌴','🎶 🌺','🥥 🍹','🍧 🌈','🌸 🌺','🌊 🏄','🐚 🦀','☀️ ⛱️','🐬 🌊','🌅 🌙','🌺 🦋'
+].map(s=>s.split(' '))
+const channels=[
+ '<rect width="64" height="43" fill="#6fdcff"/><circle cx="48" cy="11" r="8" fill="#fff091"/><path fill="#2194d1" d="M0 24Q12 16 30 25T64 22V43H0Z"/><path d="M11 25H40L34 31H17Z" fill="white"/><path d="M24 5V23H10Z" fill="#ff535f"/><path d="M26 9V23H37Z" fill="#fffcdf"/>',
+ '<rect width="64" height="43" fill="#453d97"/><path d="M4 8h4m37 19h5M54 9h5M9 34h4" stroke="white" stroke-width="3"/><circle cx="30" cy="21" r="14" fill="#f69178"/><ellipse cx="30" cy="21" rx="26" ry="5" transform="rotate(-22 30 21)" stroke="#ffea93" stroke-width="4" fill="none"/>',
+ '<rect width="64" height="43" fill="#ffcb93"/><path d="M0 34L25 6L46 33L56 14L64 28V43H0" fill="#2a9994"/><path d="M13 20L25 6L36 20L25 17Z" fill="#fff"/><path d="M0 34Q32 26 64 33V43H0" fill="#9cda66"/>'
+]
+function toyArt(id,state){
+ let art=''
+ if(id===1)art=`<g fill="#c67b46" stroke="#723827" stroke-width="4"><circle cx="21" cy="22" r="15"/><circle cx="79" cy="22" r="15"/><ellipse cx="50" cy="69" rx="28" ry="26"/><ellipse cx="50" cy="35" rx="36" ry="30"/><ellipse cx="22" cy="83" rx="16" ry="13"/><ellipse cx="78" cy="83" rx="16" ry="13"/></g>
+ <ellipse cx="50" cy="47" rx="17" ry="12" fill="#ffe3b9"/><g fill="#482739"><circle cx="34" cy="33" r="4"/><circle cx="66" cy="33" r="4"/><ellipse cx="50" cy="43" rx="6" ry="4"/></g><path d="M44 50Q50 57 56 50" fill="none" stroke="#482739" stroke-width="3"/><path d="M50 90L33 75C21 59 42 53 50 64C58 53 79 59 67 75Z" fill="#f53e68"/><g stroke="#874526" stroke-width="3" fill="#e9a66c"><ellipse class="pawL" cx="19" cy="65" rx="13" ry="10"/><ellipse class="pawR" cx="81" cy="65" rx="13" ry="10"/></g>`
+ if(id===5)art=`<g stroke="#343561" stroke-linejoin="round" stroke-width="5"><path d="M50 48V84" stroke-width="9"/><rect x="22" y="82" width="56" height="10" rx="5" fill="#7389d9"/><path d="M73 48V69"/><circle cx="73" cy="69" r="4" fill="#ff965c"/><circle cx="50" cy="47" r="15" fill="${state?'#fffccb':'#adc6ee'}"/><path d="M30 9H70L88 49H12Z" fill="${state?'#ffd444':'#8695d6'}"/></g><path d="M38 17L29 41" stroke="white" opacity=".6" stroke-width="6" stroke-linecap="round"/>`
+ if(id===29)art=`<path d="M26 6L48 23L71 5M27 80L19 94M73 80L81 94" stroke="#31304d" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="3" y="18" width="94" height="67" rx="12" fill="#f27751" stroke="#353456" stroke-width="5"/><rect x="9" y="26" width="70" height="50" rx="4" fill="#353456"/><g transform="translate(12 29)">${channels[state]}</g><circle cx="86" cy="39" r="5" fill="#fff4be"/><circle cx="86" cy="55" r="5" fill="#353456"/>`
+ return art?`<svg viewBox="0 0 100 100" aria-hidden="true">${art}</svg>`:goods[id].icon
+}
 function bind(){
- for(const el of document.querySelectorAll('.ohProp')){
- const id=+el.dataset.id,pos=layout().find(v=>v[0]===id)
- let moved=false
- el.onclick=()=>{if(!moved)use(id);moved=false}
- el.onpointerdown=e=>{
- moved=false;el.setPointerCapture(e.pointerId)
- const r=get('ohRoom').getBoundingClientRect()
- el.onpointermove=v=>{
- if(!moved&&Math.hypot(v.clientX-e.clientX,v.clientY-e.clientY)<6)return
- moved=true
- const clamp=(p,b)=>Math.round(Math.min(100-b,Math.max(b,p)))
- pos[1]=clamp((v.clientX-r.left)*100/r.width,12);pos[2]=clamp((v.clientY-r.top)*100/r.height,14)
- el.style.left=pos[1]+'%';el.style.top=pos[2]+'%'
+ const room=get('ohRoom'), items=layout()
+ if(!items.length)return
+ const tools=document.createElement('div')
+ tools.className='toyBar dual'
+ tools.innerHTML=`<div class="toyRow"><select aria-label="選擇家具 · Select item">${items.map(([i])=>`<option value="${i}">${goods[i].title}</option>`).join('')}</select><button class="toyPlay">玩一下 Play</button></div>
+ <div class="toyRow"><button aria-label="縮小 Smaller">−</button><output></output><button aria-label="放大 Bigger">＋</button><button>收起 Store</button></div><div role="status" class="toyStatus"></div>`
+ room.after(tools)
+ const select=tools.querySelector('select'),[play,minus,plus,store]=tools.querySelectorAll('button'),status=tools.querySelector('.toyStatus')
+ const buttons=[...room.querySelectorAll('.ohProp')]
+ let current
+ function display(i){
+  const el=buttons[i], [id,x,y,size=100,state=0]=items[i]
+  el.style.setProperty('--zoom',size/100)
+  el.style.setProperty('--px',x+'%');el.style.setProperty('--py',y+'%')
+  el.classList.toggle('shining',lightIds.includes(id)&&!!state)
+  el.innerHTML='<span class="toyArt">'+toyArt(id,state)+'</span>'
+  el.setAttribute('aria-label',goods[id].title+' '+size+'%')
  }
- el.onlostpointercapture=()=>{el.onpointermove=null;save()}
+ function focusItem(i){
+  current=i;select.selectedIndex=i
+  buttons.forEach((b,k)=>b.classList.toggle('toySelected',i===k))
+  const [id,,,size=100,state=0]=items[i]
+  minus.disabled=size<=50;plus.disabled=size>=200
+  tools.querySelector('output').textContent=size+'%'
+  play.textContent=id===1?'抱抱 Hug':id===29?'換台 Next':lightIds.includes(id)?(state?'關燈 Off':'開燈 On'):'玩一下 Play'
+  status.textContent=id===29?['小帆船 · Sailing','外太空 · Space','高山 · Mountains'][state]:lightIds.includes(id)?(state?'燈亮了 · Light on':'燈關了 · Light off'):''
  }
+ function resize(step){
+  const pos=items[current]
+  pos[3]=sizes[sizes.indexOf(pos[3]??100)+step]??100
+  display(current);focusItem(current);save()
  }
+ function interact(i){
+  const pos=items[i],id=pos[0],el=buttons[i],light=lightIds.includes(id)
+  pos[3]??=100
+  pos[4]=((pos[4]||0)+1)%(light?2:id===29?3:effects[id].length)
+  display(i);focusItem(i);save()
+  if(light)return
+  const icon=el.firstElementChild
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(id!==29)status.textContent=effects[id][pos[4]];return}
+  if(id===1){
+   icon.animate([{transform:'scaleY(1)'},{transform:'scaleY(.87)'},{transform:'translateY(-40%) rotate(-8deg)'},{transform:'translateY(0) scaleY(.93)'},{transform:'none'}],800)
+   for(const side of ['L','R'])icon.querySelector('.paw'+side).animate([{transform:'none'},{transform:'translateX('+(side==='L'?15:-15)+'px)',offset:.3},{transform:'translateX('+(side==='L'?15:-15)+'px)',offset:.7},{transform:'none'}],800)
+  }else if(id===29)icon.animate([{opacity:.45},{opacity:1}],260)
+  else{
+   let poses
+   if([43,75,77,78].includes(id))poses=['translate(14%,-60%) rotate(12deg)','translate(-9%,-40%)']
+   else if([46,86,45].includes(id))poses=['translateX(-30%) rotate(-9deg)','translate(36%,-14%) rotate(6deg)']
+   else if([16,52,74,76,79].includes(id))poses=['rotate(180deg)','rotate(360deg)']
+   else if([6,24,25,26,3,8,22,81].includes(id))poses=['scale(1.12,.75)','scale(.9,1.12)']
+   else if([7,17,30,32,65,82].includes(id))poses=['rotate(12deg)','rotate(-12deg)','rotate(9deg)','rotate(-9deg)']
+   else if([33,41].includes(id))poses=['translateY(-48%)','translateY(0)','translateY(-22%)']
+   else if([0,4,54,55,56,57,58,59,60,80,91].includes(id))poses=['scale(.75)','scale(1.28) rotate(-6deg)']
+   else if(goods[id].g===10)poses=['rotate(12deg) scale(.75)','rotate(-9deg) scale(1.2)']
+   else poses=['rotate(-14deg) scale(1.15)','rotate(8deg)']
+   icon.animate(['none',...poses,poses.at(-1)==='rotate(360deg)'?'rotate(360deg)':'none'].map(transform=>({transform,transformOrigin:'center'})),720)
+  }
+  if(id!==29){
+   const pop=document.createElement('span')
+   pop.className='toyPop';pop.textContent=effects[id][pos[4]];el.append(pop)
+   const up=pos[2]>34?'-':''
+   pop.animate([{opacity:0},{opacity:1,offset:.24},{transform:'translateY('+up+'155%)',opacity:0}],1100).onfinish=()=>pop.remove()
+  }
+ }
+ select.onchange=()=>focusItem(select.selectedIndex)
+ minus.onclick=()=>resize(-1);plus.onclick=()=>resize(1)
+ store.onclick=()=>use(items[current][0]);play.onclick=()=>interact(current)
+ buttons.forEach((el,i)=>{
+  display(i)
+  let drag=null,moved=false
+  el.onclick=e=>{if(!moved||e.detail===0)interact(i);moved=false}
+  el.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   moved=false;el.setPointerCapture(e.pointerId)
+   drag={x:e.clientX,y:e.clientY,r:room.getBoundingClientRect(),box:el.getBoundingClientRect()}
+  }
+  el.onpointermove=e=>{
+   if(!drag||!el.hasPointerCapture(e.pointerId))return
+   const {x,y,r,box}=drag,dx=e.clientX-x,dy=e.clientY-y
+   if(!moved&&Math.hypot(dx,dy)<6)return
+   if(!moved)focusItem(i)
+   moved=true
+   const percent=(v,b,w)=>Math.round(100*Math.max(b/2,Math.min(w-b/2,v))/w)
+   items[i][1]=percent(box.left+box.width/2-r.left+dx,box.width,r.width)
+   items[i][2]=percent(box.top+box.height/2-r.top+dy,box.height,r.height)
+   el.style.setProperty('--px',items[i][1]+'%');el.style.setProperty('--py',items[i][2]+'%')
+  }
+  el.onlostpointercapture=()=>{drag=null;if(moved)save()}
+ })
+ focusItem(items.length-1)
 }
 const placed=id=>layout().some(x=>x[0]===id)
 function catalog(){
@@ -1268,7 +1391,7 @@ function clubhouse(i,msg=''){
  <p>${next()}</p><button onclick="Family.open(0)">🌺 邀請夥伴 · Friends</button>
  <details><summary>史迪奇造型 · Stitch looks</summary><div class="wrap">${looks()}</div></details>`:
  dress?`<b>選一套衣服 · Choose an outfit</b><div class="suits">${[['🌸','櫻花','Sakura'],['🌊','海洋','Ocean'],['🌻','陽光','Sunny'],['🧚','星光','Fairy']].map(([icon,zh,en],j)=>`<button aria-pressed="${e.wear===j}" onclick="EN.buy(0,${j})"><i>${icon}</i>${zh}<small>${en}</small><small>${e.wear===j?'穿著中 · On':e.owned.includes(j)?'穿上 · Wear':'買 · 10 '+coinIcon}</small></button>`).join('')}</div><p id="note" role="status"></p>`:
- `<div class="oh">${room('selector')}<p>拖曳移動，點一下收起 · Drag or tap to store</p><div class="wrap"><button class="green" onclick="Family.open(2)">家具商店 · Shop</button><button onclick="Family.open(3)">我的倉庫 · Items</button></div>
+ `<div class="oh">${room('selector')}<p>點家具玩，拖曳移動 · Tap to play, drag to move</p><div class="wrap"><button class="green" onclick="Family.open(2)">家具商店 · Shop</button><button onclick="Family.open(3)">我的倉庫 · Items</button></div>
  <div class="ohGrid">${e.items.map(j=>`<button onclick="Family.use(${j})" aria-pressed="${placed(j)}"><span class="ohIcon">${goods[j].icon}</span>${goods[j].title}<small>${placed(j)?'收起 Store':'擺放 Place'}</small></button>`).join('')}</div>
  ${Fest.owned(28)?'<button onclick="Fest.party(0)">🎂 生日派對 · Party</button>':''}</div>`
  show(subjectTabs(englishActive,true)+`<section id="clubhouse" class="dual"><div class="oh">${room('scene')} </div><div class="ctabs">${tabs}</div><div class="cpanel"><div id="ohMsg" role="status"></div>${panel}</div>
