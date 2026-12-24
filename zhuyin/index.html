@@ -1242,6 +1242,7 @@ function bind(){
   const el=buttons[i], [id,x,y,size=100,state=0]=items[i]
   el.style.setProperty('--zoom',size/100)
   el.style.setProperty('--px',x+'%');el.style.setProperty('--py',y+'%')
+  el.style.removeProperty('left');el.style.removeProperty('top')
   el.classList.toggle('shining',lightIds.includes(id)&&!!state)
   el.innerHTML='<span class="toyArt">'+toyArt(id,state)+'</span>'
   el.setAttribute('aria-label',goods[id].title+' '+size+'%')
