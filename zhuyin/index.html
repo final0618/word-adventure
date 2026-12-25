@@ -262,6 +262,31 @@ button:disabled:hover{transform:none;filter:none}
 @media(max-width:520px){.school.scRead h2{font-size:21px}.school.scRead .pass{font-size:19px}.school.scRead #scInput .schoolTiles:has(.scHan:nth-of-type(5)){grid-template-columns:1fr}}
 
 .scTeddy{display:block;width:64px;margin:auto}.scTeddy svg{display:block;width:100%}.scJump .pawL{transform:translateX(13px)}.scJump .pawR{transform:translateX(-13px)}
+.rChests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0}
+.rChests button,.school .rChests button{margin:0;display:grid;align-content:center;justify-items:center;gap:4px;padding:10px 3px;font-size:17px;line-height:1.38;min-width:0;border:2px solid #d5dbeb;border-radius:17px;background:#fff;color:#30456e;opacity:1}
+.rChests button span{font-size:22px}.rChests .ripe,.school .rChests .ripe{background:#ffedab;border-color:#eeaf35;box-shadow:0 4px #efc15f}
+.rChests small,.school .rChests small{margin:0;font-size:14px}
+.rPop,.rMeter,.rParent{border-radius:20px;padding:16px;background:#edf5ff;color:#253960;margin:12px auto}
+.rPop{background:#fff0b3;animation:rise105 .6s ease-out}
+.rParent summary{cursor:pointer;font-weight:800}
+.rParent label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #d3def3;flex-wrap:wrap}
+.rParent input[type=number],.rCode{width:85px;height:48px;background:white;border-radius:12px;border:2px solid #b2bfdf;padding:6px;font:inherit;color:#22315b;text-align:center}
+.rCode{width:min(10em,90%);margin:10px}
+.rParent input[type=checkbox]{width:25px;height:25px}
+.rLines{max-height:235px;overflow:auto}.rLines div{display:flex;gap:8px;justify-content:space-between;align-items:center;background:white;border-radius:12px;margin:6px 0;padding:9px;font-size:16px;overflow-wrap:anywhere}.rLines b{flex-shrink:0}
+.rFriend{display:flex;gap:14px;justify-content:center;align-items:center;font-size:16px}
+.rFriend span{filter:brightness(.18);opacity:.72;pointer-events:none}.rFriend span>*{max-width:62px;max-height:65px}
+.rMeter .bar{margin:10px auto}
+@keyframes rise105{0%{transform:scale(.78)}60%{transform:scale(1.04)}100%{transform:none}}
+@media(max-width:600px){.rChests{grid-template-columns:1fr 1fr}.rParent{padding:10px}.rLines div{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.rPop{animation:none}}
+.rFriend span{display:block;flex:0 0 58px}
+.rFriend svg{display:block;width:58px;height:64px}
+.rFriend{margin-top:10px}
+.rChests .rBox{display:block;width:64px;height:50px;margin:0 auto 3px;overflow:visible}
+.rChests .ripe .rBox{animation:rise105 .55s ease-out}
+.rChests .ripe{cursor:pointer}.rChests button:disabled{cursor:default}
+.rParent input[type=number]{box-sizing:border-box}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
@@ -321,7 +346,7 @@ button:disabled:hover{transform:none;filter:none}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">v1.04</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">v1.05</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 const lessons=['比一比','小路','擁抱'], chapter=['第五課','第六課','閱讀階梯']
@@ -530,16 +555,16 @@ show(`<div class="box"><div class="row">${back}<b>${lessons[x.l]}　${n+1} / ${p
 function answer(btn){let x=pool[n],ok=btn.innerText===x.w;react(ok);if(!wrong){d.total++;if(ok){d.correct++;done++}}
 if(ok){document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('yes');btn.style.opacity=1;if(!d.stars.includes(x.w))d.stars.push(x.w);if(!wrong)d.miss=d.miss.filter(w=>w!==x.w);get('msg').innerHTML=`★ 答對了！ ${x.w}　${x.z}<p>${x.q.replace('＿',x.w)}</p><button class="green" onclick="next()">${n+1===pool.length?'看成果':'下一題'} ▶</button>`;completed(n+1,pool.length,'msg')}
 else{wrong=true;btn.classList.add('no');btn.disabled=true;if(!d.miss.includes(x.w))d.miss.push(x.w);get('msg').innerText='再試一次！提示　'+(mode?x.z:x.q);get('msg').scrollIntoView({block:'nearest'})}save()}
-function next(){if(++n<pool.length)return ask();Bgm.resume();const receipt=earn("zh:"+lvl+":"+mode,done===pool.length);show(`<div class="box">${bar(pool.length,pool.length)}${reward()}${receipt}<h1>過關了！</h1><p><button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===REVIEW&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
+function next(){if(n>=pool.length)return;if(++n<pool.length)return ask();Bgm.resume();const receipt=earn("zh:"+lvl+":"+mode,done,pool.length,{label:(lessons[lvl]||'錯題')+' · '+(mode?'填空':'注音'),review:lvl===REVIEW,task:lvl===REVIEW?-1:0});show(`<div class="box">${bar(pool.length,pool.length)}${reward()}${receipt}<h1>過關了！</h1><p><button onclick="pet()">餵史迪奇</button></p><p>第一次就答對 ${done} / ${n} 題</p><p>${pool.map(b=>b.w).join('、')}</p>${d.miss.length?'錯題下次一次答對，就會從錯題區移除。':''}<div class="wrap">${back}<button class="green" onclick="start(${lvl===REVIEW&&!d.miss.length?pool[0].l:lvl},${mode})">再玩一回</button></div></div>`)}
 function parents(){show(`<div class="box left"><div class="row">${back}<h2>家長驗證</h2></div><form onsubmit="return unlockParents(event)"><label>請輸入 4 位數 PIN<input id="parentPinInput" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button class="green" type="submit">解鎖家長專區</button><p id="parentPinMessage" role="status"></p></form></div>`)}
 function unlockParents(event){event.preventDefault();if(get('parentPinInput').value!==d.parentPin){get('parentPinMessage').textContent='PIN 不正確，請再試一次。';get('parentPinInput').select();return false}parentDashboard();return false}
 function parentDashboard(){
  const tasks=d.profile.tasks.map((task,i)=>`<div class="row" style="align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #eee;padding:8px 0"><input aria-label="作業日期" type="date" value="${escapeHTML(task.date)}" onchange="updateProfileTask(${i},'date',this.value)" style="width:160px;height:auto"><input aria-label="作業內容" value="${escapeHTML(task.text)}" onchange="updateProfileTask(${i},'text',this.value)" style="width:min(360px,100%);height:auto"><label style="padding:0"><input type="checkbox" ${task.done?'checked':''} onchange="updateProfileTask(${i},'done',this.checked)"> 完成</label><button type="button" onclick="deleteProfileTask(${i})">刪除</button></div>`).join('')
- show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div>${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成可得一顆蘋果。</p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
+ show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div>${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.settings().homework}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
 }
 function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;get('birthdayCountdown').textContent=birthdayCountdown(d.profile.birthday);save()}
 function addProfileTask(event){event.preventDefault();const date=get('newTaskDate').value,text=get('newTaskText').value.trim();if(!date||!text)return false;d.profile.tasks.push({id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),date,text,done:false,rewarded:false});parentDashboard();return false}
-function updateProfileTask(index,key,value){const task=d.profile.tasks[index];if(!task)return;if(key==='done'){task.done=!!value;if(task.done&&!task.rewarded){d.fruit++;task.rewarded=true}}else if(key==='date')task.date=value;else if(key==='text')task.text=String(value).trim();save()}
+function updateProfileTask(index,key,value){const task=d.profile.tasks[index];if(!task)return;if(key==='done'){task.done=!!value;if(task.done&&!task.rewarded){Rewards.homework(task)}}else if(key==='date')task.date=value;else if(key==='text')task.text=String(value).trim();save()}
 function deleteProfileTask(index){if(index<0||index>=d.profile.tasks.length)return;d.profile.tasks.splice(index,1);parentDashboard()}
 function changeParentPin(event){event.preventDefault();const current=get('currentParentPin').value,next=get('newParentPin').value;if(current!==d.parentPin){get('changePinMessage').textContent='目前 PIN 不正確。';return false}if(!/^\d{4}$/.test(next)){get('changePinMessage').textContent='新 PIN 必須是 4 位數字。';return false}d.parentPin=next;save();parentDashboard();return false}
 const names=['氣球消消樂','詞語配對','小小聽寫王'], outfits=['海灘墨鏡','浴巾寶寶','布偶夥伴']
@@ -550,27 +575,159 @@ const albumNames=['小金好朋友','鳳梨派對','陪你讀書','午睡時光'
 const goals=['第一次相遇','餵食 1 次','收集 3 個詞','完成配對 1 回','收集 5 個詞','完成聽寫 1 回','完成氣球 1 回','一天完成 3 回']
 function day(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})}
 function today(){return d.date===day()?d.daily:0}
-const rewardCaps={lesson:2,day:10,speech:3}
-function earn(bucket,perfect,speech=false){
- const date=day()
+const Rewards=(()=>{
+ const fields=[
+  ['day','每日獎勵回合 · Daily rounds',10,1,50],
+  ['lesson','同課同模式 · Lesson & mode',2,1,10],
+  ['speech','每日英文跟讀 · Speaking',3,0,10],
+  ['homework','每日作業蘋果 · Homework',3,0,20],
+  ['accuracy','最低正確率 % · Accuracy',60,1,100],
+  ['boxes','每日任務寶箱 · Chests',true],
+  ['streak','連續學習獎勵 · Streak rewards',true],
+  ['weekend','週末練習金幣雙倍 · Weekend practice coins ×2',false]]
+ const defaults=Object.fromEntries(fields.map(([k,,v])=>[k,v]))
+ function settings(){
+  return Object.fromEntries(fields.map(([k,,fallback,min,max])=>{
+   const v=d.rewardSettings?.[k]
+   return [k,(min===undefined?typeof v==='boolean':Number.isInteger(v)&&v>=min&&v<=max)?v:fallback]
+  }))
+ }
+ const boxes=[['木','Wood','🟫',5],['銀','Silver','⬜',10],['金','Gold','🟨',15],['彩虹','Rainbow','🌈',20]]
+ function ledger(){
+  const date=day()
+  if(d.rewardDay?.date!==date){
+   const counts=d.date===date?d.rewardCounts||{}:{}
+   const review=Object.entries(counts).reduce((n,[k,v])=>n+(/^(zh:-1:|game:-1:|en:10:)/.test(k)?v:0),0)
+   d.rewardDay={date,review,homework:0,claims:[],log:[],previous:today()}
+  }
+  return d.rewardDay
+ }
+ function log(label,fruit,coins,lang='',ok=0,n=0){
+  const a=ledger()
+  a.log.push({label,fruit,coins,lang,ok,n,time:new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'})})
+ }
+ function homework(task){
+  const a=ledger()
+  task.rewarded=true
+  const paid=a.homework<settings().homework
+  if(paid){a.homework++;d.fruit++;log('家長作業 Homework',1,0)}
+  get('hwInfo').textContent=(paid?'🍎 +1':'今天作業獎勵已滿 · Limit')+' · '+a.homework+' / '+settings().homework
+  if(get('rewardLog'))get('rewardLog').innerHTML=report()
+ }
+ const tasks=()=>d.school?.date===day()?d.school.tasks:[]
+ function chestArt(i,got,ready){
+  const [top,base,trim]=[['#ffa764','#b95530','#ffdf8d'],['#edf8ff','#86a6cc','#fff'],['#ffe65f','#f29c1d','#fff2ab'],['#ff9fb3','#9272ea','#fff4a7']][i]
+  return `<svg aria-hidden="true" viewBox="0 0 80 64" class="rBox">
+  <ellipse cx="40" cy="59" rx="34" ry="4" fill="#433472" opacity=".12"/>
+  <g stroke="#47305f" stroke-width="2.6" stroke-linejoin="round">
+  <rect x="10" y="26" width="60" height="31" rx="6" fill="${base}"/>
+  ${i===3?'<path stroke="none" fill="#69dfdb" d="M12 35h56v7H12z"/><path stroke="none" fill="#87acff" d="M12 42h56v6H12z"/>':''}
+  <g transform="${got?'translate(0 -9) rotate(-6 40 25)':''}"><path fill="${top}" d="M7 32v-8q0-13 13-13h40q13 0 13 13v8Z"/>
+  <path fill="${trim}" d="M18 11h7v21h-7zM55 11h7v21h-7z"/></g>
+  <path fill="${trim}" d="M18 32h7v24h-7zM55 32h7v24h-7z"/>
+  <rect fill="${trim}" x="31" y="25" width="18" height="18" rx="5"/>
+  ${got?'<path fill="none" d="m35 33 4 4 6-7"/>':ready?'<path fill="#ff829a" stroke-width="1.3" d="M40 26l3 5 5 1-4 4 1 5-5-3-5 3 1-5-4-4 5-1z"/>':'<circle cx="40" cy="33" r="2" fill="#47305f"/><path d="M40 33v6"/>'}
+  </g>${ready?'<path fill="#f88b33" d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM72 1l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>':''}</svg>`
+ }
+ function chests(){
+  if(!settings().boxes)return ''
+  const a=ledger(),n=tasks().length
+  return '<div class="rChests dual">'+boxes.map(([z,en,icon,c],i)=>{
+   const got=a.claims.includes(i),ready=n>i&&!got
+   return `<button type="button" class="${ready?'ripe':''}" onclick="Rewards.claim(${i})" ${ready?'':'disabled'}>${chestArt(i,got,ready)}${z}寶箱<small>${en} · ${got?'已領 Claimed':ready?'領取 Open':(i+1)+'/4'}</small><small>${coinIcon} ${c}${i===3?' 🍎 2':''}</small></button>`
+  }).join('')+'</div>'
+ }
+ function claim(i){
+  const a=ledger()
+  if(!settings().boxes||!boxes[i]||i>=tasks().length||a.claims.includes(i))return
+  const [z,en,,coins]=boxes[i],fruit=i===3?2:0
+  a.claims.push(i);d.en.coins+=coins;d.fruit+=fruit
+  log(z+'寶箱 '+en,fruit,coins);save()
+  const el=get('chestSlot')
+  if(el)el.innerHTML=chests()+'<div class="rPop" role="status">🎉 '+z+'寶箱 · '+en+' +'+coins+' '+coinIcon+(fruit?' +2 🍎':'')+'</div>'
+ }
+ function report(){
+  const a=ledger(),c=settings(),sum=f=>a.log.reduce((n,r)=>n+f(r),0),n=sum(r=>r.n)
+  const lines=a.log.slice().reverse().map(r=>`<div><time>${escapeHTML(r.time)}</time> ${escapeHTML(r.label)} ${r.n?'· '+r.ok+'/'+r.n:''}<b>🍎 ${+r.fruit}　${coinIcon} ${+r.coins}</b></div>`).join('')
+  return `<p>今日已領 · Paid ${today()}/${c.day}　作業 · Homework ${a.homework}/${c.homework}<br>國語 ZH ${sum(r=>+(r.lang==='zh'))}　英文 EN ${sum(r=>+(r.lang==='en'))}　首答 · Accuracy ${n?Math.round(100*sum(r=>r.ok)/n)+'%':'—'}<br>任務 · Tasks ${tasks().length}/4　🔥 ${d.en.ohana?.streak||0} 天 Days<br>今日收入 · Earned 🍎 ${sum(r=>r.fruit)}　${coinIcon} ${sum(r=>r.coins)}</p>${a.previous?'<small>升級前的 '+a.previous+' 回已計入上限，收入明細自新版起記錄。 · Earlier rounds count toward limits only.</small>':''}<div class="rLines">${lines}</div>`
+ }
+ function panel(){
+  const cfg=settings()
+  return `<details class="rParent dual"><summary>🎁 獎勵設定與明細 · Rewards</summary><section id="rewardLog">${report()}</section><form onsubmit="return Rewards.apply(event)">
+  ${fields.map(([k,label,v,min,max])=>`<label>${label}<input name="${k}" ${min===undefined?'type="checkbox" '+(cfg[k]?'checked':''):'type="number" required min="'+min+'" max="'+max+'" value="'+cfg[k]+'"'}></label>`).join('')}
+  <small>週末加倍只適用練習金幣。關閉連續獎勵仍保留天數。<br>Practice coins only. Streak days are preserved.</small>
+  <div class="wrap"><button type="button" onclick="Rewards.reset(this.form)">恢復預設 Defaults</button><button class="green">儲存設定 Save</button></div><p role="status" id="rSaved"></p></form></details>`
+ }
+ function reset(form){
+  fields.forEach(([k,,,min])=>form.elements[k][min===undefined?'checked':'value']=defaults[k])
+  get('rSaved').textContent='請按儲存套用 · Save to apply'
+ }
+ function apply(e){
+  e.preventDefault()
+  const form=e.target
+  if(!form.reportValidity())return false
+  d.rewardSettings=Object.fromEntries(fields.map(([k,,,min])=>[k,min===undefined?form.elements[k].checked:form.elements[k].valueAsNumber]))
+  save();get('rSaved').textContent='✓ 已儲存 Saved';get('rewardLog').innerHTML=report()
+  get('hwInfo').textContent='🍎 '+ledger().homework+' / '+settings().homework
+  return false
+ }
+ // Keep the lifetime feed count unchanged. Add a fixed credit for levels earned under v1.04.
+ const need=l=>l>=40?24:l>=30?21:3*(1+Math.floor(l/5))
+ function cost(l){
+  let n=0
+  for(let j=1;j<Math.min(l,40);j++)n+=need(j)
+  return n+Math.max(0,l-40)*24
+ }
+ function growth(){
+  if(!Number.isSafeInteger(d.growthCredit)||d.growthCredit<0){
+   const old=Math.floor(d.feed/3)
+   d.growthCredit=cost(old+1)-old*3
+  }
+  const xp=d.feed+d.growthCredit
+  let level=1,left=xp
+  while(level<40&&left>=need(level)){left-=need(level);level++}
+  if(level===40){level+=Math.floor(left/24);left%=24}
+  return {level,xp,ate:left,need:need(level),remaining:need(level)-left}
+ }
+ function meter(){
+  const {level,ate,need}=growth(),next=Math.floor(level/5)+1
+  return `<div class="rMeter"><b>史迪奇 Stitch · Lv. ${level}　🍎 ${ate} / ${need}</b>${bar(ate,need)}
+  ${next<=6?'<div class="rFriend"><span aria-hidden="true">'+Family.art(next)+'</span><div>神祕夥伴 · Mystery friend<br>Lv. '+next*5+' · 還差 '+(next*5-level)+' 級 Levels</div></div>':'全員到齊！ All friends!'}</div>`
+ }
+ function eligible(ok,n,min=0){return n>0&&ok>=0&&ok<=n&&ok*100>=Math.max(settings().accuracy,min)*n}
+ function weekend(){return settings().weekend&&[0,6].includes(new Date(day()+'T00:00:00Z').getUTCDay())}
+ return {settings,ledger,log,homework,panel,apply,reset,claim,chests,tasks,growth,cost,meter,eligible,weekend}
+})()
+function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label='',lang='zh',task=-1}={}){
+ const c=Rewards.settings(),a=Rewards.ledger(),date=day(),e=d.en
+ const note=t=>'<p role="status" class="dual">'+t+'</p>'
+ if(!manual&&!Rewards.eligible(ok,n,min)){
+  Rewards.log(label+' · 再試 Try again',0,0,lang,ok,n)
+  return note('💙 MIYA，再試一次！ Try again! '+ok+'/'+n+' · 目標 Target '+Math.max(min,c.accuracy)+'%<br>未扣次數 · No reward used')
+ }
  if(d.date!==date){d.daily=0;d.date=date;d.rewardCounts={}}
  const counts=d.rewardCounts??={}
- const e=d.en
  if(e.speechRewardDate!==date){e.speechRewardDate=date;e.speechRewardRounds=0}
- const limit=()=>d.daily>=rewardCaps.day?'今日獎勵已領滿 · Daily limit':(counts[bucket]||0)>=rewardCaps.lesson?'這一課的這種玩法已領滿 · Lesson and mode limit':speech&&e.speechRewardRounds>=rewardCaps.speech?'跟讀獎勵已領滿 · Speaking limit':''
+ if(task>=0)School.completeTask(task)
+ const limit=()=>d.daily>=c.day?'每日上限 · Daily limit':review&&a.review>=2?'錯題上限 · Review limit':(counts[bucket]||0)>=c.lesson?'同課同玩法上限 · Lesson limit':speech&&e.speechRewardRounds>=c.speech?'跟讀上限 · Speaking limit':''
  const paid=!limit()
  if(paid){
   counts[bucket]=(counts[bucket]||0)+1
   if(speech)e.speechRewardRounds++
-  d.fruit++;d.daily++;Family.pay(perfect)
+  if(review)a.review++
+  d.fruit++;d.daily++;Family.pay(manual?5:ok===n?10:ok*5>=n*4?8:5)
  }
+ Rewards.log(label,paid?1:0,paid?Family.bonus:0,lang,manual?0:ok,manual?0:n)
  unlock();Fest.sync()
  if(paid&&today()===3)Fest.flash(13)
  const reason=limit()
  const result=paid?'<b>🍎 +1　'+coinIcon+' +'+Family.bonus+'</b>':'本回只記錄練習 · Practice only'
- return '<div class="dual payout" role="status">'+result+'<small>今日已領 '+today()+' / 10 · Rewards today</small>'+
- (reason?'<p>'+reason+'</p><b>今天已經很棒了！明天再來挑戰吧！</b><span lang="en">Great work today! Come back tomorrow!</span><small>可以繼續練習 · Keep practicing</small>':'')+'</div>'
+ const ready=c.boxes&&Rewards.tasks().length>a.claims.length
+ return '<div class="dual payout" role="status">'+result+'<small>今日已領 '+today()+' / '+c.day+' · Rewards today</small>'+
+ (reason?'<p>'+reason+'</p><b>今天已經很棒了！明天再來挑戰吧！</b><span lang="en">Great work today! Come back tomorrow!</span><small>可以繼續練習 · Keep practicing</small>':'')+
+ (ready?'<button onclick="School.open('+englishActive+')">🎁 領取寶箱 · Open chests</button>':'')+'</div>'
 }
+
 function unlock(){let n=d.stars.length;[true,d.feed>=1,n>=3,d.rounds[1],n>=5,d.rounds[2],d.rounds[0],today()>=3].forEach((v,i)=>{if(v&&!d.book.includes(i)){d.book.push(i);d.fresh.push(i)}})}
 d.book??=[0];d.fresh??=[];unlock()
 function shortcut(){return `<button class="albumBtn" onclick="album()">★ 角色圖鑑 ${Fest.total()}/22 ${d.fresh.length?'・新！':''}</button>`}
@@ -581,7 +738,15 @@ wear(d.skin)
 const icons=[`<svg viewBox="0 0 100 100">${use('balloon',50,77,.83)}</svg>`,`<svg viewBox="0 0 100 100"><rect x="9" y="12" rx="9" width="54" height="72" fill="#167d82"/><rect x="36" y="24" rx="9" width="54" height="72" fill="#3c6ac1"/><text x="44" y="75" fill="white" font-size="38">字</text></svg>`,`<svg viewBox="0 0 100 100"><g transform="rotate(40 50 50)"><rect x="37" y="8" width="26" height="67" rx="4" fill="#ff9b34"/><path fill="#224582" d="M37 75H63L50 96Z"/><path stroke="#ff6965" stroke-width="15" d="M37 13H63"/></g></svg>`]
 function menu(){return '<div class="games">'+names.map((s,i)=>`<button onclick="choose(${i})">${icons[i]}${s}</button>`).join('')+'</div>'}
 function pet(msg=''){return Family.open(6,msg)}
-function feed(){if(!d.fruit)return;d.fruit--;d.feed++;Fest.sync();unlock();Family.grant();if(d.feed%3===0&&Family.level()%5===0&&Family.level()<=30)return Family.welcome(Family.level()/5);pet(d.feed%3?'好好吃，謝謝你！':'升級了！我們再一起摘星吧！')}
+function feed(){
+ if(!d.fruit)return
+ const before=Family.level()
+ d.fruit--;d.feed++;Fest.sync();unlock();Family.grant()
+ const level=Family.level()
+ if(before!==level&&level%5===0&&level<=30)return Family.welcome(level/5)
+ pet(level===before?'好好吃，謝謝你！ Yum!':'🎉 升級了！ Level up! Lv. '+level)
+ if(before!==level)get('clubhouse')?.querySelector('.rMeter')?.classList.add('rPop')
+}
 let game,scope,selected,failed,matched,writeResults=[]
 function choose(g){game=g;show(`<div class="box"><div class="row">${back}<b>${names[g]}</b></div><div class="party"><span class="miya" role="img" aria-label="MIYA"></span>${avatar(d.skin,88)}</div><h2>選一個練習範圍</h2><p>${['聽一聽，點破正確的詞語氣球。','先點國字，再點配對的注音。','準備紙和筆，聽完寫下詞語，再自己核對。'][g]}</p><div class="wrap">${directory('begin')}<button onclick="begin(MIXED)">全部混合</button>${d.miss.length?'<button onclick="begin(REVIEW)">錯題練習</button>':''}</div>${paths.map(([a,b,z,en],j)=>`<details ${j===shelf?'open':''}><summary>${z} · ${en}</summary><div class="wrap">${lessons.slice(a,b).map((s,i)=>`<button onclick="begin(${a+i})">${s}</button>`).join('')}</div></details>`).join('')}</div>`)}
 function begin(l){rememberPath(l);Bgm.pause();scope=l;const seen=new Set;pool=mix(l===MIXED?bank:list(l)).filter(x=>{if(seen.has(x.z))return false;seen.add(x.z);return true}).slice(0,game===1?4:5);if(!pool.length){Bgm.resume();return choose(game)}n=done=0;selected=null;failed=new Set;matched=new Set;writeResults=[];play()}
@@ -615,11 +780,11 @@ function finish(verified=false,practiceOnly=false){
  if(game===2&&!verified&&!practiceOnly){show(`<div class="box"><h2>紙筆聽寫完成</h2><p>你剛才自評寫對 ${writeResults.filter(v=>v&&v.ok).length} / ${pool.length} 題。自評只會記錄練習，不會增加星星或獎勵。</p><form onsubmit="return verifyDictation(event)"><label><input id="dictationChecked" type="checkbox" required> 我已查看紙本作答</label><label>家長 PIN<input id="dictationParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button class="green" type="submit">確認作答並領取獎勵</button><p id="dictationPinMessage" role="status"></p></form><button type="button" onclick="finish(false,true)">只記錄練習，不領獎</button></div>`);return}
  if(game===2){
   let receipt=''
-  if(verified){done=0;writeResults.forEach(result=>{if(!result)return;d.total++;if(result.ok){d.correct++;done++;if(!d.stars.includes(result.word))d.stars.push(result.word);d.miss=d.miss.filter(word=>word!==result.word)}else if(!d.miss.includes(result.word))d.miss.push(result.word)});d.rounds[game]++;receipt=earn("game:"+scope+":"+game,done===pool.length)}
+  if(verified){done=0;writeResults.forEach(result=>{if(!result)return;d.total++;if(result.ok){d.correct++;done++;if(!d.stars.includes(result.word))d.stars.push(result.word);d.miss=d.miss.filter(word=>word!==result.word)}else if(!d.miss.includes(result.word))d.miss.push(result.word)});d.rounds[game]++;receipt=earn("game:"+scope+":"+game,done,pool.length,{label:names[game]+' · '+(lessons[scope]||'綜合'),review:scope===REVIEW,task:scope===REVIEW?-1:0})}
   else{d.dictationPracticeRounds++;d.dictationPracticeLog.unshift({date:day(),checked:writeResults.filter(v=>v&&v.ok).length,total:pool.length});d.dictationPracticeLog=d.dictationPracticeLog.slice(0,20);save()}
   show(`<div class="box">${verified?`${bar(pool.length,pool.length)}${reward()}${receipt}`:''}<h1>${verified?'完成了！':'練習完成'}</h1><p>${verified?'家長已確認作答':'自評已記錄，未計入成績或獎勵'}　${verified?`${done} / ${pool.length} 題`:''}</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button>${verified?'<button class="green" onclick="pet()">餵史迪奇</button>':''}</div></div>`);return
  }
- d.rounds[game]++;const receipt=earn("game:"+scope+":"+game,done===pool.length);show(`<div class="box">${bar(pool.length,pool.length)}${reward()}${receipt}<h1>完成了！</h1><p>第一次就答對 ${done} / ${pool.length} 題</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)
+ d.rounds[game]++;const receipt=earn("game:"+scope+":"+game,done,pool.length,{label:names[game]+' · '+(lessons[scope]||'綜合'),review:scope===REVIEW,task:scope===REVIEW?-1:0});show(`<div class="box">${bar(pool.length,pool.length)}${reward()}${receipt}<h1>完成了！</h1><p>第一次就答對 ${done} / ${pool.length} 題</p><p>${pool.map(x=>x.w).join('、')}</p><div class="wrap">${back}<button onclick="begin(${scope})">再玩一回</button><button class="green" onclick="pet()">餵史迪奇</button></div></div>`)
 }
 
 const gloss="compare|inside the door|outside the door|what is there|different|morning|evening|prince|host|there is another|path|long|bloomed|white flower|red flower|walk on|toward|say|one flower|from|the other end|hedgehog|happy|afraid|dare not|come closer|thump, thump|soon after|little elephant|think|strong|should|it hurt so much that|marks what is acted on|raised a foot very high|injury|a moment|girl|cry under a tree|far|ask|balloon|stuck in|climb up|branch|take down|thank you|puncture".split('|')
@@ -696,7 +861,7 @@ const uiEN=Object.fromEntries(`語文星球|Word Planet
 待解鎖|Locked
 今天完成三回了！休息一下吧。|Three rounds today! Time for a break.
 讓眼睛休息一下吧！|Give your eyes a rest!
-每天最多 10 回獎勵，同一課同一玩法最多 2 回。|Up to 10 rewards daily, 2 per lesson and mode.
+獎勵上限由家長設定。|Reward limits are set by parents.
 好朋友|Friends
 最佳拍檔|Best Buddies
 星際夥伴|Space Pals
@@ -927,7 +1092,7 @@ const quickIcons=[
 function map(){englishActive=true;Bgm.resume();
  if(day()!==e.date){e.date=day();e.minutes=0}
  const t=Math.floor(e.minutes/60),nextUnit=[0,1,2,3,4,5,6,7,8,9].find(i=>visits(i)<7)??0
- const info=t>=20?dual('今天已練習 '+t+' 分鐘，休息一下吧！','Time for a break!'):dual('今天 '+t+' / 20 分鐘　·　今日領獎 '+today()+' / 10','Up to 10 rewards per day.')
+ const info=t>=20?dual('今天已練習 '+t+' 分鐘，休息一下吧！','Time for a break!'):dual('今天 '+t+' / 20 分鐘　·　今日領獎 '+today()+' / '+Rewards.settings().day,'Daily reward limit · '+Rewards.settings().day)
  const choices=[['定期複習 '+due().length,'Due for review','review(1)'],['延伸練習','Extra Practice','extra()']]
  show(hero(true,'EN.hub('+nextUnit+')',dual('開始冒險　▶','Start playing'),info)+
  `<div class="games">${choices.map(([z,en,fn],i)=>btn('<svg viewBox="0 0 100 100" aria-hidden="true">'+quickIcons[i]+'</svg>'+dual(z,en),fn)).join('')}</div>
@@ -955,6 +1120,7 @@ const audio=()=>'<div class="wrap">'+btn(dual('♫ 聽一聽','Listen'),'sound()
 async function record(){
  if(rec?.state==='recording'){rec.stop();return}
  let token=serial,el=$('mic'),card=idx
+ $('listenBack').dataset.valid='0';voiceEvidence.delete(card)
  el.disabled=true
  try{
  window.speechSynthesis?.cancel()
@@ -965,11 +1131,12 @@ async function record(){
  rec=r;let chunks=[]
  r.ondataavailable=v=>chunks.push(v.data)
  const recordingStarted=performance.now()
- r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==serial)return;if(url)URL.revokeObjectURL(url);const blob=new Blob(chunks,{type:r.mimeType}),duration=(performance.now()-recordingStarted)/1000;url=URL.createObjectURL(blob);$('listenBack').src=url;$('listenBack').hidden=false;el.innerText='🎤 Record again 再錄一次';if(blob.size&&duration>=2){voiceEvidence.add(card);$('audioMsg').textContent='已完成錄音。Recording saved.'}else{voiceEvidence.delete(card);$('audioMsg').textContent='錄音至少 2 秒才算完成；也可請家長輸入 PIN 確認。Record for at least 2 seconds or ask a parent to confirm.'}}
+ r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(token!==serial)return;if(url)URL.revokeObjectURL(url);const blob=new Blob(chunks,{type:r.mimeType}),duration=(performance.now()-recordingStarted)/1000;url=URL.createObjectURL(blob);$('listenBack').src=url;$('listenBack').hidden=false;el.innerText='🎤 Record again 再錄一次';if(blob.size&&duration>=2){$('listenBack').dataset.valid='1';voiceEvidence.add(card);$('audioMsg').textContent='已完成錄音。Recording saved.'}else{voiceEvidence.delete(card);$('audioMsg').textContent='錄音至少 2 秒才算完成；也可請家長輸入 PIN 確認。Record for at least 2 seconds or ask a parent to confirm.'}}
  r.start();el.disabled=false;el.innerText='⏹ Stop 停止';setTimeout(()=>{if(r.state==='recording')r.stop()},12000)
  }catch{if(token===serial){stop();el.innerText='Mic unavailable · 請直接跟讀';working=true}}
 }
-function start(m,a){Bgm.pause();if(m===0)Fest.flash(8);mode=m;idx=0;res=[];voiceEvidence.clear();round=a||mix(group(unit)).slice(0,m>=5?10:5);task()}
+let mini=null,settled=false
+function start(m,a){mini=null;settled=false;Bgm.pause();if(m===0)Fest.flash(8);mode=m;idx=0;res=[];voiceEvidence.clear();round=a||mix(group(unit)).slice(0,m>=5?10:5);task()}
 function task(){
  current=round[idx];let x=current;locked=mistake=false;typed=''
  let w=x.w,z=x.z,part='',title=modes[mode],hint='<details><summary>中文提示 · Hint</summary>'+z+'</details>'
@@ -983,7 +1150,7 @@ function task(){
  if([1,2,5,6].includes(mode))sound()
 }
 function keyIn(c){if(locked)return;typed=c?(typed+c).slice(0,18):typed.slice(0,-1);$('typed').textContent=typed||'_'}
-document.addEventListener('keydown',v=>{if(!working||locked||![4,5].includes(mode)||v.ctrlKey||v.altKey||v.metaKey)return
+document.addEventListener('keydown',v=>{if(!working||!get("enTask")||locked||![4,5].includes(mode)||v.ctrlKey||v.altKey||v.metaKey)return
  if(/^[a-z]$/i.test(v.key))keyIn(v.key.toLowerCase());else if(v.key==='Backspace')keyIn(0);else if(v.key==='Enter'){v.preventDefault();answer(0)}})
 function score(x,m,ok){
  const stats=e.stats[x.id]??={},q=stats[m]??=[0,0,false,0,0];q[0]++;if(ok)q[1]++;q[2]=!ok;q[4]=ok?Math.min(4,q[4]+1):0;q[3]=Date.now()+[1,1,3,7,14][q[4]]*86400000;save()}
@@ -1003,28 +1170,52 @@ function answer(i){
  $('parts').inert=true
  r.innerHTML='★ Correct! 答對了！ '+(mode===7?x[2]:x.w+' · '+x.z)+'<br>'+btn(idx+1===round.length?dual('看成果','Results'):dual('下一題','Next'),'advance()','green');completed(idx+1,round.length,'response')
 }
+function cardCheck(){
+ const x=mini.list[mini.i]
+ mini.opts=mix([x,...mix(round.filter(y=>y.z!==x.z)).slice(0,2)])
+ page('<div id="cardCheck"><h2>單字小考 · Quick quiz '+(mini.i+1)+'/3</h2>'+bar(mini.i,3)+'<p>至少答對 2 題 · Get at least two right</p><h2>'+x.w+'</h2><div class="wrap">'+mini.opts.map((v,i)=>btn(v.z,'checkCard('+i+')')).join('')+'</div><div id="miniResult"></div></div>')
+}
+function checkCard(i){
+ if(!mini||mini.lock||!get('cardCheck'))return
+ mini.lock=true
+ const x=mini.list[mini.i],ok=mini.opts[i]===x
+ res.push({x,ok})
+ get('cardCheck').querySelector('.wrap').inert=true;get('cardCheck').querySelector('.bar>div').style.width=100*(mini.i+1)/3+'%'
+ get('miniResult').innerHTML=(ok?'✓ 答對了 Correct':'再加油 Try again')+' · '+x.w+' '+x.z+btn(mini.i===2?'看成果 Results':'下一題 Next','nextCard()','green')
+}
+function nextCard(){
+ if(!mini?.lock)return
+ mini.lock=false
+ if(++mini.i<3)return cardCheck()
+ round=mini.list;mini=null;finish()
+}
 function advance(){if(++idx<round.length)return task()
- if(mode===6)return page(bar(round.length,round.length)+'<h2>核對聽寫<span lang="en">Check on paper</span></h2>勾選寫對的字。Tick each correct word.'+round.map((x,i)=>'<label><input class="paper" type="checkbox">'+(i+1)+'. '+x.w+'</label>').join('')+btn(dual('完成','Finish'),'mark()','green'))
+ if(mode===0){mini={list:mix(round).slice(0,3),i:0};res=[];return cardCheck()}
+ if(mode===6)return page(bar(round.length,round.length)+'<h2>核對聽寫<span lang="en">Check on paper</span></h2>勾選寫對的字。Tick each correct word.'+round.map((x,i)=>'<label><input class="paper" type="checkbox">'+(i+1)+'. '+x.w+'</label>').join('')+'<p><input class="rCode" id="paperPin" type="password" maxlength="4" inputmode="numeric" aria-label="家長 PIN" placeholder="PIN">家長確認 · Parent PIN</p><div id="paperMsg"></div>'+btn(dual('確認','Verify'),'mark()','green')+btn(dual('只練習','Practice only'),'finishPractice()'))
  finish()}
-function mark(){document.querySelectorAll('.paper').forEach((el,i)=>{res[i].ok=el.checked;score(round[i],4,el.checked)});finish()}
+function mark(){if(get('paperPin')?.value!==d.parentPin){get('paperMsg').innerText='PIN 不正確 · Try again';return}document.querySelectorAll('.paper').forEach((el,i)=>{res[i].ok=el.checked;score(round[i],4,el.checked)});finish(true)}
 
 function confirmSpeechRound(event){event.preventDefault();if($('speechParentPin').value!==d.parentPin){$('speechParentPinMessage').textContent='PIN 不正確，請再試一次。';$('speechParentPin').select();return false}finish(true);return false}
 function finish(verified=false,practiceOnly=false){
  Bgm.resume()
+ if(settled)return
+ if(mode===6&&!verified){settled=true;return page('<h2>自評完成 · Practice only</h2>未計入正式成績或獎勵 · No rewards')}
  const hasAllRecordings=mode===2&&round.every((_,i)=>voiceEvidence.has(i))
  if(mode===2&&!hasAllRecordings&&!verified&&!practiceOnly){page('<h2>跟讀完成 · 家長確認</h2><p>尚未為每一題完成有效錄音。請由家長輸入 PIN 確認，或只記錄本次練習。</p><form onsubmit="return EN.confirmSpeechRound(event)"><label>家長 PIN<input id="speechParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button class="green" type="submit">確認本回合</button><p id="speechParentPinMessage" role="status"></p></form>'+btn(dual('只記錄練習，不領獎','Practice only, no reward'),'finishPractice()','gold'),'map()',modes[mode]);return}
+ settled=true
  const speechVerified=mode===2&&(hasAllRecordings||verified)
  if(mode===2){if(speechVerified)e.spoken+=round.length;else e.spokenPractice=(e.spokenPractice||0)+round.length}
  if(mode===5)res.forEach(r=>score(r.x,4,r.ok));let total=res.filter(r=>r.ok).length
- if(unit<10&&(mode!==2||speechVerified)&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
+ const qualified=mode===2?speechVerified:Rewards.eligible(total,round.length,mode===0?66:0)
+ if(unit<10&&qualified&&!e.wins.includes(unit+'-'+mode))e.wins.push(unit+'-'+mode)
  if([5,6].includes(mode))e.last=[{date:day(),unit,total,mode},...e.last].slice(0,10)
- if(mode!==2||speechVerified)Fest.state().english++
+ if(qualified)Fest.state().english++
  if(![0,2].includes(mode))Fest.state().correct+=total
  const bucket=unit===11?'extra:'+category:'en:'+unit+':'+mode
- const rewardMessage=mode===2&&!speechVerified?'<p>自評練習已記錄，未計入獎勵或正式完成次數。 · Practice only</p>':earn(bucket,mode!==0&&mode!==2&&total===round.length,mode===2)
+ const rewardMessage=mode===2&&!speechVerified?'<p>自評練習已記錄，未計入獎勵或正式完成次數。 · Practice only</p>':earn(bucket,total,round.length,{lang:'en',manual:mode===2,speech:mode===2,review:unit===10,min:mode===0?66:0,label:(unit===10?'錯題 Review':unit===11?'延伸 '+(category+1):'第 '+(unit+1)+' 關')+' · '+modes[mode],task:unit===10?-1:[0,1].includes(mode)?2:3})
  if(![0,2].includes(mode)&&total===round.length)Fest.flash(11)
 
- page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+rewardMessage+(mode===0||mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
+ page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+rewardMessage+(mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
 }
 function finishPractice(){finish(false,true)}
 function shop(room){return Family.open(room?1:7)}
@@ -1045,7 +1236,7 @@ if(confirm('Replace English progress? 取代本機英文進度？')){e=d.en=v;Fa
 }catch{$('note').textContent='Invalid backup 無法讀取備份'}}
 setInterval(()=>{if(working&&!document.hidden){if(day()!==e.date){e.minutes=0;e.date=day()}e.minutes+=10;save();if(e.minutes===1200){Fest.flash(10);$('enTask')?.insertAdjacentHTML('afterbegin','<p>20 minutes! 休息一下吧！</p>')}}},10000)
 outfit()
-return {speak,schoolTime(){working=true},valid,sync(){e=d.en;wear(d.skin);outfit()},map,exit,stop,hub,start,extra,extend,voice,sound,record,answer,keyIn,advance,mark,shop,buy,report,backup,restore,review,confirmSpeechRound,finishPractice}
+return {speak,schoolTime(){working=true},valid,sync(){e=d.en;wear(d.skin);outfit()},map,exit,stop,hub,start,checkCard,nextCard,extra,extend,voice,sound,record,answer,keyIn,advance,mark,shop,buy,report,backup,restore,review,confirmSpeechRound,finishPractice}
 })()
 const Cloud=(()=>{
 const base='https://ssgfuriodxrhpowwxdwz.supabase.co',pub='sb_publishable_FVq71znbi6S_zvKSVtc0IQ_oUveVyky',path='/rest/v1/miya_saves'
@@ -1123,7 +1314,7 @@ const goods=`🪴盆栽 Plant|🧸泰迪熊 Teddy|🖼️掛畫 Art|🛋️沙�
  const [,icon,title]=v.match(/^([^一-龥]+)(.+)$/u)
  return {g,icon,title,cost:g===13?0:g===0?5:g<3?0:[5,5,15,15,30,60,60][j%7]}
 }))
-const level=()=>1+Math.floor(d.feed/3),limit=()=>Math.min(6,Math.floor(level()/5)),lv=i=>i?5*i:1
+const level=()=>Rewards.growth().level,limit=()=>Math.min(6,Math.floor(level()/5)),lv=i=>i?5*i:1
 function data(){
  const e=d.en
  if(!e.ohana){
@@ -1139,7 +1330,7 @@ function data(){
 const have=i=>d.en.items.includes(i)
 function goals(){
  const a=data(),words=Object.values(d.en.stats).filter(s=>Object.values(s).some(q=>q[1]>0)).length
- return [['連續練習 Streak',a.streak,7],['國語詞語 Words',d.stars.length,100],['國語詞語 Words',d.stars.length,500],['英文答對 Words correct',words,30],['故事演出 Stories',a.stories,1],['故事演出 Stories',a.stories,10],['星際夥伴 Friends',limit(),6]]
+ return [['連續練習 Streak',Rewards.settings().streak?a.streak:0,7],['國語詞語 Words',d.stars.length,100],['國語詞語 Words',d.stars.length,500],['英文答對 Words correct',words,30],['故事演出 Stories',a.stories,1],['故事演出 Stories',a.stories,10],['星際夥伴 Friends',limit(),6]]
 }
 function grant(){
  const ids=Array.from({length:limit()+1},(_,i)=>6+i)
@@ -1151,10 +1342,10 @@ function valid(a){
  return a===undefined||!!a&&id(a.room,8)&&id(a.stories,1e9)&&id(a.streak,1e9)&&typeof a.last==='string'&&Array.isArray(a.guests)&&a.guests.length<=2&&a.guests.every(i=>id(i,7)&&i>0)&&Array.isArray(a.layouts)&&[7,8].includes(a.layouts.length)&&a.layouts.every(arr=>Array.isArray(arr)&&arr.length<=102&&arr.every(([i,x,y,size=100,state=0])=>id(i,102)&&id(x,101)&&id(y,101)&&sizes.includes(size)&&id(state,i===29?3:lightIds.includes(i)?2:effects[i].length)))
 }
 let bonus=0
-function pay(perfect){
+function pay(base){
  const a=data()
  if(a.last!==day()){a.streak=Date.parse(day())-Date.parse(a.last)===86400000?a.streak+1:1;a.last=day()}
- bonus=5+(perfect?5:0)+(today()===3?15:0)
+ bonus=(base+(today()===3?15:0))*(Rewards.weekend()?2:1)
  d.en.coins+=bonus;grant()
 }
 function art(i){
@@ -1192,7 +1383,7 @@ const tags=[
 ]
 let tab=0,filter=-1
 const nav=(i,z)=>`<button aria-pressed="${tab===i}" onclick="Family.open(${i})">${z}</button>`
-const next=()=>limit()===6?'🎉 全員到齊 · All friends!':`🍎 再餵 ${(lv(limit()+1)-1)*3-d.feed} 顆就能邀請 ${names[limit()+1]} · Apples to go`
+const next=()=>limit()===6?'🎉 全員到齊 · All friends!':`🍎 再餵 ${Rewards.cost(lv(limit()+1))-Rewards.growth().xp} 顆就能邀請新夥伴 · Apples to go`
 function dance(el,i){
  const pose=['','translateX(10px) rotate(18deg)','scale(1.19) rotate(-8deg)','translateY(-25px) rotate(12deg)','scaleX(1.2) scaleY(.8)','rotate(-32deg)','translateY(-12px) scale(1.12)'][i]
  el.animate([{transform:'none'},{transform:pose},{transform:'none'}],{duration:450,iterations:2})
@@ -1202,7 +1393,7 @@ function dance(el,i){
 }
 const sparks=['','🌺','💕','⚡','🥪','👔','🧪']
 function friends(){
- return `<div class="ohIntro"><h2>${next()}</h2>${bar(limit()===6?15:(d.feed+3)%15,15)}</div>
+ return `<div class="ohIntro"><h2>${next()}</h2>${limit()===6?bar(1,1):bar(Rewards.growth().xp-Rewards.cost(lv(limit())),Rewards.cost(lv(limit()+1))-Rewards.cost(lv(limit())))}</div>
  <div class="ohSectionHead"><div><h2>我的夥伴 · My friends</h2><p>選兩位到家裡玩 · Invite up to two friends</p></div><span class="ohTag">${data().guests.length} / 2</span></div><div class="ohGrid">${names.slice(1).map((name,j)=>{
  const i=j+1,on=data().guests.includes(i),lock=i>limit()
  return `<button ${lock?'disabled':''} aria-pressed="${on}" onclick="Family.invite(${i})"><span class="ohFace">${art(i)}</span>Lv.${lv(i)} · ${name}<small>${goods[6+i].icon} ${goods[6+i].title}</small><small>${lock?'🔒':on?'✓ 送回家 · Dismiss':'＋ 邀請 · Invite'}</small></button>`
@@ -1419,9 +1610,9 @@ function clubhouse(i,msg=''){
  const labels=[['史迪奇養成','Care for Stitch'],['MIYA 換裝','Dress Up'],['我的小屋','My Home']]
  const tabs=labels.map(([zh,en],j)=>`<button aria-pressed="${[6,7,1][j]===i}" onclick="Family.open(${[6,7,1][j]})">${zh}<small>${en}</small></button>`).join('')
  const looks=()=>outfits.map((s,j)=>`<button class="skin ${j===d.skin?'pick':''}" onclick="wear(${j});pet()" aria-pressed="${j===d.skin}">${avatar(j)}<br>${s}<small>${['Sunglasses','Bath time','Doll'][j]}</small></button>`).join('')+Fest.looks()
- const panel=care?`<div class="row"><b>史迪奇　Lv. ${level()}<small>Stitch · ${d.feed%3} / 3</small></b><span class="hearts">${'♥ '.repeat(d.feed%3)+'♡ '.repeat(3-d.feed%3)}</span></div>
- <button class="green feedNow" onclick="feed()" ${d.fruit?'':'disabled'}>🍎 餵蘋果 × ${d.fruit}<small>Feed Stitch</small></button>
- <p role="status">${msg||'再餵 '+(3-d.feed%3)+' 顆蘋果就升級！'}<small>${3-d.feed%3} more to level up!</small></p>
+ const panel=care?`${Rewards.meter()}
+<button class="green feedNow" onclick="feed()" ${d.fruit?'':'disabled'}>🍎 餵蘋果 × ${d.fruit}<small>Feed Stitch</small></button>
+ <p role="status">${msg||'再餵 '+Rewards.growth().remaining+' 顆蘋果就升級！'}<small>${Rewards.growth().remaining} more to level up!</small></p>
  <p>${next()}</p><button onclick="Family.open(0)">🌺 邀請夥伴 · Friends</button>
  <details><summary>史迪奇造型 · Stitch looks</summary><div class="wrap">${looks()}</div></details>`:
  dress?`<b>選一套衣服 · Choose an outfit</b><div class="suits">${[['🌸','櫻花','Sakura'],['🌊','海洋','Ocean'],['🌻','陽光','Sunny'],['🧚','星光','Fairy']].map(([icon,zh,en],j)=>`<button aria-pressed="${e.wear===j}" onclick="EN.buy(0,${j})"><i>${icon}</i>${zh}<small>${en}</small><small>${e.wear===j?'穿著中 · On':e.owned.includes(j)?'穿上 · Wear':'買 · 10 '+coinIcon}</small></button>`).join('')}</div><p id="note" role="status"></p>`:
@@ -1439,7 +1630,8 @@ function open(i=0,msg=''){
  if(tab!==i)filter=-1
  tab=i;grant()
  const html=[friends,null,catalog,catalog,awards,()=>`<div class="ohIntro"><h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}</div>
- <div class="ohDaily"><p>今日已領 ${today()} / 10 · Rewards today</p><p>同課同玩法每天最多 2 回 · Twice per lesson and mode</p><p>每次領獎 +🍎 1 +${coinIcon} 5 · Each reward</p><p>答題全對 +${coinIcon} 5 · Perfect quiz</p><p>每日第三次領獎 +${coinIcon} 15 · Third reward ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p></div>`][i]()
+ <div class="ohDaily"><p>今日已領 ${today()} / ${Rewards.settings().day} · Rewards today</p><p>同課同玩法 · Per mode ${Rewards.settings().lesson} 回</p><p>首答目標 · Accuracy ${Rewards.settings().accuracy}%</p><p>🍎 1 ＋ ${coinIcon} 5 / 8 / 10 · ${Rewards.weekend()?'× 2':''}</p><p>每日第三回 +15 · Third bonus ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p><button onclick="School.open(false)">🎁 今日任務 · Daily missions</button>
+</div>`][i]()
  show(`<div class="box oh"><div class="ohTop"><div class="ohBrand"><span class="ohBrandIcon">🌺</span><div><b>星際夥伴樂園</b><small>OHANA WORLD</small></div></div>
  <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button><button onclick="pet()">MIYA 樂園 · Clubhouse</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
  <div class="ohLayout"><aside class="ohSidebar"><div class="ohSidebarTitle">EXPLORE · 探索</div><nav class="ohNav" aria-label="小屋功能 House navigation">${tags.map(([icon,name,en],k)=>nav(k,`<span class="ohNavIcon">${icon}</span><span class="dual">${name}<span lang="en">${en}</span></span>`)).join('')}</nav><p class="ohSidebarHint">✨ 和夥伴一起，把小屋佈置成喜歡的模樣。</p></aside>
@@ -1461,7 +1653,7 @@ const cats=['經典 Classic','生活 Daily','夏威夷 Aloha','夥伴 Ohana','�
 let tab=0,first=true,combo=0,lastHome='',music,sim=null,mock=[],blown=false
 function sync(){
  const a=state(),l=Family.level(),unlocked=[...d.book]
- ;[a.english>=5,d.correct+a.correct>=30,l>=5,l>=8,d.en.ohana?.streak>=3,l>=10,l>=15,owned(28)].forEach((v,i)=>{if(v)unlocked.push(i+8)})
+ ;[a.english>=5,d.correct+a.correct>=30,l>=5,l>=8,Rewards.settings().streak&&d.en.ohana?.streak>=3,l>=10,l>=15,owned(28)].forEach((v,i)=>{if(v)unlocked.push(i+8)})
  for(let j=1;j<=6;j++)if(l>=5*j)unlocked.push(15+j)
  for(const i of unlocked)if(!a.dates[i])a.dates[i]=first&&i!==15?'已收藏 · Collected':day()
  first=false
@@ -1531,7 +1723,7 @@ function claim(i){if(sim===0)return;
  if(!active()||![27,28].includes(i)||+day().slice(-2)<i)return
  const code=day().slice(0,4)+'-'+i,a=state()
  if(a.claimed.includes(code))return
- a.claimed.push(code);d.en.coins+=i===27?50:128;d.fruit+=i===27?5:12
+ Rewards.log('生日 Birthday 12/'+i,i===27?5:12,i===27?50:128);a.claimed.push(code);d.en.coins+=i===27?50:128;d.fruit+=i===27?5:12
  if(i===28){sync()}
  save();draw()
 }
@@ -1711,14 +1903,14 @@ const Stage=(()=>{
  const seconds=elapsed();finalSeconds=seconds;leave()
  Bgm.resume()
  if(seconds===120)sound()
- rounds++;marked.clear();store();Family.story(rounds)
+ rounds++;marked.clear();store()
  render(top()+`<div class="theatre" role="status"><b>✦　${time(seconds)}　✦</b>
  <h1>${seconds===120?bi('🔔 鈴響了，請下台！','Time’s up! Step down.'):bi('演出完成！','Well done!')}</h1>
  ${bi('謝謝 MIYA！沒講完也不扣分。','Thank you, MIYA! No penalty for an unfinished story.')}
  ${seconds<30?`<p class="prompt">${bi('這次練習了 '+seconds+' 秒。下次慢慢多說一會，再挑戰五顆星！','You practiced for '+seconds+' seconds. Take your time and tell a little more to earn all five stars!')}</p>`:''}</div>
  <div class="panel"><h2 id="earned" aria-live="polite"></h2>${bi('和家人一起點亮做到的項目。練習星星不代表正式分數。','Tap each skill you showed. Practice stars are not official scores.')}
  <div class="marks">${skills.map(([z,e,a,b],i)=>`<button aria-pressed="false" onclick="Stage.mark(${i},this)"><span>${bi(z+' · '+a,e+' · '+b)}</span></button>`).join('')}</div>
- <p class="prompt" id="coach"></p><div class="actions">${btn('practice(0)','再練一次','Rehearse','gold')}${btn('start()','再挑戰','Play again','go')}</div></div>`)
+ <p class="prompt" id="coach"></p><div id="storyClaim">${seconds>=60?'<input class="rCode" type="password" id="storyPin" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="家長 PIN"><button onclick="Stage.confirmStory()">家長確認領獎 · Parent check</button><p id="storyError"></p>':'滿 60 秒並由家長確認可領獎 · 60s + parent check'}</div><div class="actions">${btn('practice(0)','再練一次','Rehearse','gold')}${btn('start()','再挑戰','Play again','go')}</div></div>`)
  feedback()
  }
   function feedback(){
@@ -1732,12 +1924,19 @@ const Stage=(()=>{
  el.setAttribute('aria-pressed',marked.has(i));feedback()
  stars=Math.max(stars,marked.size);store()
  }
- return {boss,gate,open,leave,practice,start,finish,mark,toggle,read:()=>say(lines()[part]),quiet:()=>window.speechSynthesis?.cancel(),edit:v=>{custom=v;preview()},pick,annotate}
+ function confirmStory(){
+ if(finalSeconds<60||!get('storyPin'))return
+ if(get('storyPin').value!==d.parentPin){get('storyError').textContent='PIN 不正確 · Try again';return}
+ Family.story(0)
+ get('storyClaim').innerHTML=earn('story',0,0,{manual:true,label:'故事小天使 Story',task:1})
+ save()
+}
+ return {confirmStory,boss,gate,open,leave,practice,start,finish,mark,toggle,read:()=>say(lines()[part]),quiet:()=>window.speechSynthesis?.cancel(),edit:v=>{custom=v;preview()},pick,annotate}
 })()
 
 const School=(()=>{
 // 第一冊課文及題庫用字。注音顯示在字側，保留原始文字供朗讀及排序比對。
-const sounds={"數":"ㄕㄨˋ","字":"ㄗˋ","王":"ㄨㄤˊ","國":"ㄍㄨㄛˊ","一":"ㄧ","二":"ㄦˋ","三":"ㄙㄢ","四":"ㄙˋ","五":"ㄨˇ","六":"ㄌㄧㄡˋ","七":"ㄑㄧ","八":"ㄅㄚ","九":"ㄐㄧㄡˇ","十":"ㄕˊ","起":"ㄑㄧˇ","月":"ㄩㄝˋ","角":"ㄐㄧㄠˇ","形":"ㄒㄧㄥˊ","季":"ㄐㄧˋ","彩":"ㄘㄞˇ","我":"ㄨㄛˇ","們":"˙ㄇㄣ","上":"ㄕㄤˋ","學":"ㄒㄩㄝˊ","這":"ㄓㄜˋ","年":"ㄋㄧㄢˊ","的":"˙ㄉㄜ","有":"ㄧㄡˇ","天":"ㄊㄧㄢ","條":"ㄊㄧㄠˊ","邊":"ㄅㄧㄢ","過":"ㄍㄨㄛˋ","完":"ㄨㄢˊ","是":"ㄕˋ","虹":"ㄏㄨㄥˊ","種":"ㄓㄨㄥˇ","顏":"ㄧㄢˊ","色":"ㄙㄜˋ","暑":"ㄕㄨˇ","假":"ㄐㄧㄚˋ","之":"ㄓ","後":"ㄏㄡˋ","雙":"ㄕㄨㄤ","手":"ㄕㄡˇ","共":"ㄍㄨㄥˋ","根":"ㄍㄣ","指":"ㄓˇ","拍":"ㄆㄞ","左":"ㄗㄨㄛˇ","右":"ㄧㄡˋ","你":"ㄋㄧˇ","他":"ㄊㄚ","也":"ㄧㄝˇ","下":"ㄒㄧㄚˋ","照":"ㄓㄠˋ","轉":"ㄓㄨㄢˇ","好":"ㄏㄠˇ","山":"ㄕㄢ","雨":"ㄩˇ","拿":"ㄋㄚˊ","相":"ㄒㄧㄤ","機":"ㄐㄧ","來":"ㄌㄞˊ","用":"ㄩㄥˋ","接":"ㄐㄧㄝ","球":"ㄑㄧㄡˊ","反":"ㄈㄢˇ","先":"ㄒㄧㄢ","向":"ㄒㄧㄤˋ","再":"ㄗㄞˋ","往":"ㄨㄤˇ","方":"ㄈㄤ","見":"ㄐㄧㄢˋ","面":"ㄇㄧㄢˋ","時":"ㄕˊ","對":"ㄉㄨㄟˋ","小":"ㄒㄧㄠˇ","明":"ㄇㄧㄥˊ","說":"ㄕㄨㄛ","和":"ㄏㄢˋ","弟":"ㄉㄧˋ","了":"˙ㄌㄜ","玩":"ㄨㄢˊ","哥":"ㄍㄜ","生":"ㄕㄥ","從":"ㄘㄨㄥˊ","腳":"ㄐㄧㄠˇ","爬":"ㄆㄚˊ","空":"ㄎㄨㄥ","誰":"ㄕㄟˊ","分":"ㄈㄣ","啊":"˙ㄚ","多":"ㄉㄨㄛ","個":"ㄍㄜˋ","裡":"ㄌㄧˇ","非":"ㄈㄟ","享":"ㄒㄧㄤˇ","吃":"ㄔ","到":"ㄉㄠˋ","許":"ㄒㄩˇ","請":"ㄑㄧㄥˇ","狗":"ㄍㄡˇ","動":"ㄉㄨㄥˋ","物":"ㄨˋ","叫":"ㄐㄧㄠˋ","什":"ㄕㄣˊ","麼":"˙ㄇㄜ","名":"ㄇㄧㄥˊ","妹":"ㄇㄟˋ","書":"ㄕㄨ","讀":"ㄉㄨˊ","把":"ㄅㄚˇ","蘋":"ㄆㄧㄥˊ","果":"ㄍㄨㄛˇ","成":"ㄔㄥˊ","兩":"ㄌㄧㄤˇ","半":"ㄅㄢˋ","碗":"ㄨㄢˇ","麵":"ㄇㄧㄢˋ","真":"ㄓㄣ","春":"ㄔㄨㄣ","花":"ㄏㄨㄚ","開":"ㄎㄞ","美":"ㄇㄟˇ","操":"ㄘㄠ","場":"ㄔㄤˇ","人":"ㄖㄣˊ","朋":"ㄆㄥˊ","友":"ㄧㄡˇ","秋":"ㄑㄧㄡ","千":"ㄑㄧㄢ","陪":"ㄆㄟˊ","高":"ㄍㄠ","大":"ㄉㄚˋ","海":"ㄏㄞˇ","具":"ㄐㄩˋ","伴":"ㄅㄢˋ","頂":"ㄉㄧㄥˇ","看":"ㄎㄢˋ","象":"ㄒㄧㄤˋ","水":"ㄕㄨㄟˇ","床":"ㄔㄨㄤˊ","夏":"ㄒㄧㄚˋ","喜":"ㄒㄧˇ","歡":"ㄏㄨㄢ","盪":"ㄉㄤˋ","都":"ㄉㄡ","愛":"ㄞˋ","畫":"ㄏㄨㄚˋ","積":"ㄐㄧ","木":"ㄇㄨˋ","長":"ㄔㄤˊ","頸":"ㄐㄧㄥˇ","鹿":"ㄌㄨˋ","得":"˙ㄉㄜ","很":"ㄏㄣˇ","找":"ㄓㄠˇ","鑰":"ㄧㄠˋ","匙":"˙ㄕ","鼻":"ㄅㄧˊ","子":"ㄗˇ","鹹":"ㄒㄧㄢˊ","要":"ㄧㄠˋ","去":"ㄑㄩˋ","哪":"ㄋㄚˇ","早":"ㄗㄠˇ","快":"ㄎㄨㄞˋ","樂":"ㄌㄜˋ","課":"ㄎㄜˋ","拉":"ㄌㄚ","隻":"ㄓ","青":"ㄑㄧㄥ","蛙":"ㄨㄚ","心":"ㄒㄧㄣ","孩":"ㄏㄞˊ","口":"ㄎㄡˇ","草":"ㄘㄠˇ","門":"ㄇㄣˊ","情":"ㄑㄧㄥˊ","兒":"ㄦˊ","老":"ㄌㄠˇ","師":"ㄕ","鞋":"ㄒㄧㄝˊ","帶":"ㄉㄞˋ","著":"˙ㄓㄜ","力":"ㄌㄧˋ","抽":"ㄔㄡ","屜":"ㄊㄧˋ","眼":"ㄧㄢˇ","睛":"ㄐㄧㄥ","筆":"ㄅㄧˇ","不":"ㄅㄨˋ","正":"ㄓㄥˋ","在":"ㄗㄞˋ","它":"ㄊㄚ","鳥":"ㄋㄧㄠˇ","飛":"ㄈㄟ","綠":"ㄌㄩˋ","池":"ㄔˊ","塘":"ㄊㄤˊ","跳":"ㄊㄧㄠˋ","打":"ㄉㄚˇ","外":"ㄨㄞˋ","比":"ㄅㄧˇ","同":"ㄊㄨㄥˊ","晚":"ㄨㄢˇ","主":"ㄓㄨˇ","又":"ㄧㄡˋ","賽":"ㄙㄞˋ","趣":"ㄑㄩˋ","怎":"ㄗㄣˇ","安":"ㄢ","公":"ㄍㄨㄥ","跑":"ㄆㄠˇ","步":"ㄅㄨˋ","始":"ㄕˇ","敲":"ㄑㄧㄠ","樹":"ㄕㄨˋ","想":"ㄒㄧㄤˇ","題":"ㄊㄧˊ","寫":"ㄒㄧㄝˇ","點":"ㄉㄧㄢˇ","累":"ㄌㄟˋ","她":"ㄊㄚ","睡":"ㄕㄨㄟˋ","前":"ㄑㄧㄢˊ","戴":"ㄉㄞˋ","皇":"ㄏㄨㄤˊ","冠":"ㄍㄨㄢ","童":"ㄊㄨㄥˊ","話":"ㄏㄨㄚˋ","位":"ㄨㄟˋ","昨":"ㄗㄨㄛˊ","今":"ㄐㄧㄣ","朵":"ㄉㄨㄛˇ","路":"ㄌㄨˋ","白":"ㄅㄞˊ","紅":"ㄏㄨㄥˊ","走":"ㄗㄡˇ","頭":"ㄊㄡˊ","那":"ㄋㄚˋ","短":"ㄉㄨㄢˇ","雲":"ㄩㄣˊ","園":"ㄩㄢˊ","髮":"ㄈㄚˋ","馬":"ㄇㄚˇ","雪":"ㄒㄩㄝˇ","蜜":"ㄇㄧˋ","蜂":"ㄈㄥ","採":"ㄘㄞˇ","莓":"ㄇㄟˊ","熟":"ㄕㄨˊ","變":"ㄅㄧㄢˋ","每":"ㄇㄟˇ","魚":"ㄩˊ","游":"ㄧㄡˊ","太":"ㄊㄞˋ","陽":"ㄧㄤˊ","升":"ㄕㄥ","東":"ㄉㄨㄥ","嘴":"ㄗㄨㄟˇ","巴":"ㄅㄚ","可":"ㄎㄜˇ","以":"ㄧˇ","麗":"ㄌㄧˋ","故":"ㄍㄨˋ","事":"ㄕˋ","座":"ㄗㄨㄛˋ","黑":"ㄏㄟ","近":"ㄐㄧㄣˋ","遠":"ㄩㄢˇ","擁":"ㄩㄥ","抱":"ㄅㄠˋ","孤":"ㄍㄨ","單":"ㄉㄢ","刺":"ㄘˋ","蝟":"ㄨㄟˋ","家":"ㄐㄧㄚ","怕":"ㄆㄚˋ","被":"ㄅㄟˋ","身":"ㄕㄣ","敢":"ㄍㄢˇ","靠":"ㄎㄠˋ","就":"ㄐㄧㄡˋ","聲":"ㄕㄥ","難":"ㄋㄢˊ","女":"ㄋㄩˇ","尖":"ㄐㄧㄢ","夜":"ㄧㄝˋ","熊":"ㄒㄩㄥˊ","離":"ㄌㄧˊ","如":"ㄖㄨˊ","何":"ㄏㄜˊ","興":"ㄒㄧㄥˋ","氣":"ㄑㄧˋ","強":"ㄑㄧㄤˊ","壯":"ㄓㄨㄤˋ","應":"ㄧㄥ","該":"ㄍㄞ","沒":"ㄇㄟˊ","還":"ㄏㄞˊ","痛":"ㄊㄨㄥˋ","抬":"ㄊㄞˊ","傷":"ㄕㄤ","地":"ㄉㄧˋ","覺":"ㄐㄩㄝˊ","為":"ㄨㄟˋ","舞":"ㄨˇ","意":"ㄧˋ","思":"ㄙ","體":"ㄊㄧˇ","音":"ㄧㄣ","差":"ㄔㄚˋ","結":"ㄐㄧㄝˊ","樣":"ㄧㄤˋ","嗎":"˙ㄇㄚ","會":"ㄏㄨㄟˋ","哭":"ㄎㄨ","卡":"ㄎㄚˇ","枝":"ㄓ","謝":"ㄒㄧㄝˋ","破":"ㄆㄛˋ","發":"ㄈㄚ","現":"ㄒㄧㄢˋ","自":"ㄗˋ","己":"ㄐㄧˇ","住":"ㄓㄨˋ","迷":"ㄇㄧˊ","屋":"ㄨ","幫":"ㄅㄤ","忙":"ㄇㄤˊ","砍":"ㄎㄢˇ","倒":"ㄉㄠˇ","買":"ㄇㄞˇ","新":"ㄒㄧㄣ","別":"ㄅㄧㄝˊ","全":"ㄑㄩㄢˊ","森":"ㄙㄣ","林":"ㄌㄧㄣˊ","遇":"ㄩˋ","輕":"ㄑㄧㄥ","背":"ㄅㄟˋ","驚":"ㄐㄧㄥ","訝":"ㄧㄚˋ","因":"ㄧㄣ","交":"ㄐㄧㄠ","教":"ㄐㄧㄠˋ","室":"ㄕˋ","推":"ㄊㄨㄟ","朝":"ㄔㄠˊ","最":"ㄗㄨㄟˋ","害":"ㄏㄞˋ","泳":"ㄩㄥˇ","唱":"ㄔㄤˋ","歌":"ㄍㄜ","認":"ㄖㄣˋ","識":"ㄕˊ","掃":"ㄙㄠˇ","壞":"ㄏㄨㄞˋ","總":"ㄗㄨㄥˇ","務":"ㄨˋ","處":"ㄔㄨˋ","卻":"ㄑㄩㄝˋ","闆":"ㄅㄢˇ","原":"ㄩㄢˊ","李":"ㄌㄧˇ","組":"ㄗㄨˇ","爺":"ㄧㄝˊ","校":"ㄒㄧㄠˋ","撿":"ㄐㄧㄢˇ","紙":"ㄓˇ","屑":"ㄒㄧㄝˋ","工":"ㄍㄨㄥ","笑":"ㄒㄧㄠˋ","整":"ㄓㄥˇ","理":"ㄌㄧˇ","餐":"ㄘㄢ","廳":"ㄊㄧㄥ","招":"ㄓㄠ","呼":"ㄏㄨ","拇":"ㄇㄨˇ","伸":"ㄕㄣ","出":"ㄔㄨ","念":"ㄋㄧㄢˋ","中":"ㄓㄨㄥ","娘":"ㄋㄧㄤˊ","妞":"ㄋㄧㄡ","排":"ㄆㄞˊ","站":"ㄓㄢˋ","翻":"ㄈㄢ","第":"ㄉㄧˋ","城":"ㄔㄥˊ","丈":"ㄓㄤˋ","騎":"ㄑㄧˊ","掛":"ㄍㄨㄚˋ","腰":"ㄧㄠ","刀":"ㄉㄠ","進":"ㄐㄧㄣˋ","滑":"ㄏㄨㄚˊ","跤":"ㄐㄧㄠ","牛":"ㄋㄧㄡˊ","荷":"ㄏㄜˊ","幾":"ㄐㄧˇ","龍":"ㄌㄨㄥˊ","次":"ㄘˋ","直":"ㄓˊ","陰":"ㄧㄣ","涼":"ㄌㄧㄤˊ","枕":"ㄓㄣˇ","葉":"ㄧㄝˋ","柔":"ㄖㄡˊ","軟":"ㄖㄨㄢˇ","親":"ㄑㄧㄣ","吻":"ㄨㄣˇ","院":"ㄩㄢˋ","熱":"ㄖㄜˋ","濕":"ㄕ","感":"ㄍㄢˇ","堅":"ㄐㄧㄢ","硬":"ㄧㄥˋ","光":"ㄍㄨㄤ","粗":"ㄘㄨ","糙":"ㄘㄠ","曬":"ㄕㄞˋ","提":"ㄊㄧˊ","議":"ㄧˋ","落":"ㄌㄨㄛˋ","堆":"ㄉㄨㄟ","蔭":"ㄧㄣˋ","像":"ㄒㄧㄤˋ","舔":"ㄊㄧㄢˇ","臉":"ㄌㄧㄢˇ","讓":"ㄖㄤˋ","泰":"ㄊㄞˋ","迪":"ㄉㄧˊ","桌":"ㄓㄨㄛ","玻":"ㄅㄛ","璃":"ㄌㄧˊ","窗":"ㄔㄨㄤ","墊":"ㄉㄧㄢˋ","滴":"ㄉㄧ","語":"ㄩˇ","魔":"ㄇㄛˊ","習":"ㄒㄧˊ","聽":"ㄊㄧㄥ","挑":"ㄊㄧㄠˇ","戰":"ㄓㄢˋ","拼":"ㄆㄧㄣ","閱":"ㄩㄝˋ","解":"ㄐㄧㄝˇ","配":"ㄆㄟˋ","官":"ㄍㄨㄢ","英":"ㄧㄥ","文":"ㄨㄣˊ","跟":"ㄍㄣ","作":"ㄗㄨㄛˋ","選":"ㄒㄩㄢˇ","注":"ㄓㄨˋ","造":"ㄗㄠˋ","詞":"ㄘˊ","句":"ㄐㄩˋ","填":"ㄊㄧㄢˊ","練":"ㄌㄧㄢˋ","考":"ㄎㄠˇ","試":"ㄕˋ","序":"ㄒㄩˋ","順":"ㄕㄨㄣˋ","摸":"ㄇㄛ","觸":"ㄔㄨˋ","櫃":"ㄍㄨㄟˋ","偶":"ㄡˇ","堡":"ㄅㄠˇ","星":"ㄒㄧㄥ","麥":"ㄇㄞˋ","克":"ㄎㄜˋ","風":"ㄈㄥ","日":"ㄖˋ","記":"ㄐㄧˋ","本":"ㄅㄣˇ","博":"ㄅㄛˊ","士":"ㄕˋ","帽":"ㄇㄠˋ","冒":"ㄇㄠˋ","險":"ㄒㄧㄢˇ","島":"ㄉㄠˇ","冊":"ㄘㄜˋ","與":"ㄩˇ","圖":"ㄊㄨˊ","錯":"ㄘㄨㄛˋ","任":"ㄖㄣˋ","項":"ㄒㄧㄤˋ","約":"ㄩㄝ","鐘":"ㄓㄨㄥ","遊":"ㄧㄡˊ","甘":"ㄍㄢ","艦":"ㄐㄧㄢˋ","收":"ㄕㄡ","藏":"ㄘㄤˊ","隨":"ㄙㄨㄟˊ","模":"ㄇㄛˊ","式":"ㄕˋ","或":"ㄏㄨㄛˋ","即":"ㄐㄧˊ","關":"ㄍㄨㄢ","金":"ㄐㄧㄣ","牌":"ㄆㄞˊ","朗":"ㄌㄤˇ","改":"ㄍㄞˇ","示":"ㄕˋ","例":"ㄌㄧˋ","確":"ㄑㄩㄝˋ","田":"ㄊㄧㄢˊ","格":"ㄍㄜˊ","描":"ㄇㄧㄠˊ","默":"ㄇㄛˋ","錄":"ㄌㄨˋ","已":"ㄧˇ","存":"ㄘㄨㄣˊ","品":"ㄆㄧㄣˇ","重":"ㄔㄨㄥˊ","慢":"ㄇㄢˋ","速":"ㄙㄨˋ","答":"ㄉㄚˊ","加":"ㄐㄧㄚ","油":"ㄧㄡˊ","實":"ㄕˊ","際":"ㄐㄧˋ","領":"ㄌㄧㄥˇ","獎":"ㄐㄧㄤˇ","只":"ㄓˇ","無":"ㄨˊ","法":"ㄈㄚˇ","儲":"ㄔㄨˇ","首":"ㄕㄡˇ","繼":"ㄐㄧˋ","續":"ㄒㄩˋ","篇":"ㄆㄧㄢ","停":"ㄊㄧㄥˊ","止":"ㄓˇ","裝":"ㄓㄨㄤ","置":"ㄓˋ","啟":"ㄑㄧˇ","協":"ㄒㄧㄝˊ","助":"ㄓㄨˋ","秒":"ㄇㄧㄠˇ","至":"ㄓˋ","少":"ㄕㄠˇ","才":"ㄘㄞˊ","算":"ㄙㄨㄢˋ","輸":"ㄕㄨ","入":"ㄖㄨˋ","滿":"ㄇㄢˇ","勵":"ㄌㄧˋ","回":"ㄏㄨㄟˊ","經":"ㄐㄧㄥ","棒":"ㄅㄤˋ","吧":"˙ㄅㄚ","載":"ㄗㄞˋ","敗":"ㄅㄞˋ","間":"ㄐㄧㄢ","顯":"ㄒㄧㄢˇ","按":"ㄢˋ","鍵":"ㄐㄧㄢˋ","能":"ㄋㄥˊ","遍":"ㄅㄧㄢˋ"}
+const sounds={"由":"ㄧㄡˊ","數":"ㄕㄨˋ","字":"ㄗˋ","王":"ㄨㄤˊ","國":"ㄍㄨㄛˊ","一":"ㄧ","二":"ㄦˋ","三":"ㄙㄢ","四":"ㄙˋ","五":"ㄨˇ","六":"ㄌㄧㄡˋ","七":"ㄑㄧ","八":"ㄅㄚ","九":"ㄐㄧㄡˇ","十":"ㄕˊ","起":"ㄑㄧˇ","月":"ㄩㄝˋ","角":"ㄐㄧㄠˇ","形":"ㄒㄧㄥˊ","季":"ㄐㄧˋ","彩":"ㄘㄞˇ","我":"ㄨㄛˇ","們":"˙ㄇㄣ","上":"ㄕㄤˋ","學":"ㄒㄩㄝˊ","這":"ㄓㄜˋ","年":"ㄋㄧㄢˊ","的":"˙ㄉㄜ","有":"ㄧㄡˇ","天":"ㄊㄧㄢ","條":"ㄊㄧㄠˊ","邊":"ㄅㄧㄢ","過":"ㄍㄨㄛˋ","完":"ㄨㄢˊ","是":"ㄕˋ","虹":"ㄏㄨㄥˊ","種":"ㄓㄨㄥˇ","顏":"ㄧㄢˊ","色":"ㄙㄜˋ","暑":"ㄕㄨˇ","假":"ㄐㄧㄚˋ","之":"ㄓ","後":"ㄏㄡˋ","雙":"ㄕㄨㄤ","手":"ㄕㄡˇ","共":"ㄍㄨㄥˋ","根":"ㄍㄣ","指":"ㄓˇ","拍":"ㄆㄞ","左":"ㄗㄨㄛˇ","右":"ㄧㄡˋ","你":"ㄋㄧˇ","他":"ㄊㄚ","也":"ㄧㄝˇ","下":"ㄒㄧㄚˋ","照":"ㄓㄠˋ","轉":"ㄓㄨㄢˇ","好":"ㄏㄠˇ","山":"ㄕㄢ","雨":"ㄩˇ","拿":"ㄋㄚˊ","相":"ㄒㄧㄤ","機":"ㄐㄧ","來":"ㄌㄞˊ","用":"ㄩㄥˋ","接":"ㄐㄧㄝ","球":"ㄑㄧㄡˊ","反":"ㄈㄢˇ","先":"ㄒㄧㄢ","向":"ㄒㄧㄤˋ","再":"ㄗㄞˋ","往":"ㄨㄤˇ","方":"ㄈㄤ","見":"ㄐㄧㄢˋ","面":"ㄇㄧㄢˋ","時":"ㄕˊ","對":"ㄉㄨㄟˋ","小":"ㄒㄧㄠˇ","明":"ㄇㄧㄥˊ","說":"ㄕㄨㄛ","和":"ㄏㄢˋ","弟":"ㄉㄧˋ","了":"˙ㄌㄜ","玩":"ㄨㄢˊ","哥":"ㄍㄜ","生":"ㄕㄥ","從":"ㄘㄨㄥˊ","腳":"ㄐㄧㄠˇ","爬":"ㄆㄚˊ","空":"ㄎㄨㄥ","誰":"ㄕㄟˊ","分":"ㄈㄣ","啊":"˙ㄚ","多":"ㄉㄨㄛ","個":"ㄍㄜˋ","裡":"ㄌㄧˇ","非":"ㄈㄟ","享":"ㄒㄧㄤˇ","吃":"ㄔ","到":"ㄉㄠˋ","許":"ㄒㄩˇ","請":"ㄑㄧㄥˇ","狗":"ㄍㄡˇ","動":"ㄉㄨㄥˋ","物":"ㄨˋ","叫":"ㄐㄧㄠˋ","什":"ㄕㄣˊ","麼":"˙ㄇㄜ","名":"ㄇㄧㄥˊ","妹":"ㄇㄟˋ","書":"ㄕㄨ","讀":"ㄉㄨˊ","把":"ㄅㄚˇ","蘋":"ㄆㄧㄥˊ","果":"ㄍㄨㄛˇ","成":"ㄔㄥˊ","兩":"ㄌㄧㄤˇ","半":"ㄅㄢˋ","碗":"ㄨㄢˇ","麵":"ㄇㄧㄢˋ","真":"ㄓㄣ","春":"ㄔㄨㄣ","花":"ㄏㄨㄚ","開":"ㄎㄞ","美":"ㄇㄟˇ","操":"ㄘㄠ","場":"ㄔㄤˇ","人":"ㄖㄣˊ","朋":"ㄆㄥˊ","友":"ㄧㄡˇ","秋":"ㄑㄧㄡ","千":"ㄑㄧㄢ","陪":"ㄆㄟˊ","高":"ㄍㄠ","大":"ㄉㄚˋ","海":"ㄏㄞˇ","具":"ㄐㄩˋ","伴":"ㄅㄢˋ","頂":"ㄉㄧㄥˇ","看":"ㄎㄢˋ","象":"ㄒㄧㄤˋ","水":"ㄕㄨㄟˇ","床":"ㄔㄨㄤˊ","夏":"ㄒㄧㄚˋ","喜":"ㄒㄧˇ","歡":"ㄏㄨㄢ","盪":"ㄉㄤˋ","都":"ㄉㄡ","愛":"ㄞˋ","畫":"ㄏㄨㄚˋ","積":"ㄐㄧ","木":"ㄇㄨˋ","長":"ㄔㄤˊ","頸":"ㄐㄧㄥˇ","鹿":"ㄌㄨˋ","得":"˙ㄉㄜ","很":"ㄏㄣˇ","找":"ㄓㄠˇ","鑰":"ㄧㄠˋ","匙":"˙ㄕ","鼻":"ㄅㄧˊ","子":"ㄗˇ","鹹":"ㄒㄧㄢˊ","要":"ㄧㄠˋ","去":"ㄑㄩˋ","哪":"ㄋㄚˇ","早":"ㄗㄠˇ","快":"ㄎㄨㄞˋ","樂":"ㄌㄜˋ","課":"ㄎㄜˋ","拉":"ㄌㄚ","隻":"ㄓ","青":"ㄑㄧㄥ","蛙":"ㄨㄚ","心":"ㄒㄧㄣ","孩":"ㄏㄞˊ","口":"ㄎㄡˇ","草":"ㄘㄠˇ","門":"ㄇㄣˊ","情":"ㄑㄧㄥˊ","兒":"ㄦˊ","老":"ㄌㄠˇ","師":"ㄕ","鞋":"ㄒㄧㄝˊ","帶":"ㄉㄞˋ","著":"˙ㄓㄜ","力":"ㄌㄧˋ","抽":"ㄔㄡ","屜":"ㄊㄧˋ","眼":"ㄧㄢˇ","睛":"ㄐㄧㄥ","筆":"ㄅㄧˇ","不":"ㄅㄨˋ","正":"ㄓㄥˋ","在":"ㄗㄞˋ","它":"ㄊㄚ","鳥":"ㄋㄧㄠˇ","飛":"ㄈㄟ","綠":"ㄌㄩˋ","池":"ㄔˊ","塘":"ㄊㄤˊ","跳":"ㄊㄧㄠˋ","打":"ㄉㄚˇ","外":"ㄨㄞˋ","比":"ㄅㄧˇ","同":"ㄊㄨㄥˊ","晚":"ㄨㄢˇ","主":"ㄓㄨˇ","又":"ㄧㄡˋ","賽":"ㄙㄞˋ","趣":"ㄑㄩˋ","怎":"ㄗㄣˇ","安":"ㄢ","公":"ㄍㄨㄥ","跑":"ㄆㄠˇ","步":"ㄅㄨˋ","始":"ㄕˇ","敲":"ㄑㄧㄠ","樹":"ㄕㄨˋ","想":"ㄒㄧㄤˇ","題":"ㄊㄧˊ","寫":"ㄒㄧㄝˇ","點":"ㄉㄧㄢˇ","累":"ㄌㄟˋ","她":"ㄊㄚ","睡":"ㄕㄨㄟˋ","前":"ㄑㄧㄢˊ","戴":"ㄉㄞˋ","皇":"ㄏㄨㄤˊ","冠":"ㄍㄨㄢ","童":"ㄊㄨㄥˊ","話":"ㄏㄨㄚˋ","位":"ㄨㄟˋ","昨":"ㄗㄨㄛˊ","今":"ㄐㄧㄣ","朵":"ㄉㄨㄛˇ","路":"ㄌㄨˋ","白":"ㄅㄞˊ","紅":"ㄏㄨㄥˊ","走":"ㄗㄡˇ","頭":"ㄊㄡˊ","那":"ㄋㄚˋ","短":"ㄉㄨㄢˇ","雲":"ㄩㄣˊ","園":"ㄩㄢˊ","髮":"ㄈㄚˋ","馬":"ㄇㄚˇ","雪":"ㄒㄩㄝˇ","蜜":"ㄇㄧˋ","蜂":"ㄈㄥ","採":"ㄘㄞˇ","莓":"ㄇㄟˊ","熟":"ㄕㄨˊ","變":"ㄅㄧㄢˋ","每":"ㄇㄟˇ","魚":"ㄩˊ","游":"ㄧㄡˊ","太":"ㄊㄞˋ","陽":"ㄧㄤˊ","升":"ㄕㄥ","東":"ㄉㄨㄥ","嘴":"ㄗㄨㄟˇ","巴":"ㄅㄚ","可":"ㄎㄜˇ","以":"ㄧˇ","麗":"ㄌㄧˋ","故":"ㄍㄨˋ","事":"ㄕˋ","座":"ㄗㄨㄛˋ","黑":"ㄏㄟ","近":"ㄐㄧㄣˋ","遠":"ㄩㄢˇ","擁":"ㄩㄥ","抱":"ㄅㄠˋ","孤":"ㄍㄨ","單":"ㄉㄢ","刺":"ㄘˋ","蝟":"ㄨㄟˋ","家":"ㄐㄧㄚ","怕":"ㄆㄚˋ","被":"ㄅㄟˋ","身":"ㄕㄣ","敢":"ㄍㄢˇ","靠":"ㄎㄠˋ","就":"ㄐㄧㄡˋ","聲":"ㄕㄥ","難":"ㄋㄢˊ","女":"ㄋㄩˇ","尖":"ㄐㄧㄢ","夜":"ㄧㄝˋ","熊":"ㄒㄩㄥˊ","離":"ㄌㄧˊ","如":"ㄖㄨˊ","何":"ㄏㄜˊ","興":"ㄒㄧㄥˋ","氣":"ㄑㄧˋ","強":"ㄑㄧㄤˊ","壯":"ㄓㄨㄤˋ","應":"ㄧㄥ","該":"ㄍㄞ","沒":"ㄇㄟˊ","還":"ㄏㄞˊ","痛":"ㄊㄨㄥˋ","抬":"ㄊㄞˊ","傷":"ㄕㄤ","地":"ㄉㄧˋ","覺":"ㄐㄩㄝˊ","為":"ㄨㄟˋ","舞":"ㄨˇ","意":"ㄧˋ","思":"ㄙ","體":"ㄊㄧˇ","音":"ㄧㄣ","差":"ㄔㄚˋ","結":"ㄐㄧㄝˊ","樣":"ㄧㄤˋ","嗎":"˙ㄇㄚ","會":"ㄏㄨㄟˋ","哭":"ㄎㄨ","卡":"ㄎㄚˇ","枝":"ㄓ","謝":"ㄒㄧㄝˋ","破":"ㄆㄛˋ","發":"ㄈㄚ","現":"ㄒㄧㄢˋ","自":"ㄗˋ","己":"ㄐㄧˇ","住":"ㄓㄨˋ","迷":"ㄇㄧˊ","屋":"ㄨ","幫":"ㄅㄤ","忙":"ㄇㄤˊ","砍":"ㄎㄢˇ","倒":"ㄉㄠˇ","買":"ㄇㄞˇ","新":"ㄒㄧㄣ","別":"ㄅㄧㄝˊ","全":"ㄑㄩㄢˊ","森":"ㄙㄣ","林":"ㄌㄧㄣˊ","遇":"ㄩˋ","輕":"ㄑㄧㄥ","背":"ㄅㄟˋ","驚":"ㄐㄧㄥ","訝":"ㄧㄚˋ","因":"ㄧㄣ","交":"ㄐㄧㄠ","教":"ㄐㄧㄠˋ","室":"ㄕˋ","推":"ㄊㄨㄟ","朝":"ㄔㄠˊ","最":"ㄗㄨㄟˋ","害":"ㄏㄞˋ","泳":"ㄩㄥˇ","唱":"ㄔㄤˋ","歌":"ㄍㄜ","認":"ㄖㄣˋ","識":"ㄕˊ","掃":"ㄙㄠˇ","壞":"ㄏㄨㄞˋ","總":"ㄗㄨㄥˇ","務":"ㄨˋ","處":"ㄔㄨˋ","卻":"ㄑㄩㄝˋ","闆":"ㄅㄢˇ","原":"ㄩㄢˊ","李":"ㄌㄧˇ","組":"ㄗㄨˇ","爺":"ㄧㄝˊ","校":"ㄒㄧㄠˋ","撿":"ㄐㄧㄢˇ","紙":"ㄓˇ","屑":"ㄒㄧㄝˋ","工":"ㄍㄨㄥ","笑":"ㄒㄧㄠˋ","整":"ㄓㄥˇ","理":"ㄌㄧˇ","餐":"ㄘㄢ","廳":"ㄊㄧㄥ","招":"ㄓㄠ","呼":"ㄏㄨ","拇":"ㄇㄨˇ","伸":"ㄕㄣ","出":"ㄔㄨ","念":"ㄋㄧㄢˋ","中":"ㄓㄨㄥ","娘":"ㄋㄧㄤˊ","妞":"ㄋㄧㄡ","排":"ㄆㄞˊ","站":"ㄓㄢˋ","翻":"ㄈㄢ","第":"ㄉㄧˋ","城":"ㄔㄥˊ","丈":"ㄓㄤˋ","騎":"ㄑㄧˊ","掛":"ㄍㄨㄚˋ","腰":"ㄧㄠ","刀":"ㄉㄠ","進":"ㄐㄧㄣˋ","滑":"ㄏㄨㄚˊ","跤":"ㄐㄧㄠ","牛":"ㄋㄧㄡˊ","荷":"ㄏㄜˊ","幾":"ㄐㄧˇ","龍":"ㄌㄨㄥˊ","次":"ㄘˋ","直":"ㄓˊ","陰":"ㄧㄣ","涼":"ㄌㄧㄤˊ","枕":"ㄓㄣˇ","葉":"ㄧㄝˋ","柔":"ㄖㄡˊ","軟":"ㄖㄨㄢˇ","親":"ㄑㄧㄣ","吻":"ㄨㄣˇ","院":"ㄩㄢˋ","熱":"ㄖㄜˋ","濕":"ㄕ","感":"ㄍㄢˇ","堅":"ㄐㄧㄢ","硬":"ㄧㄥˋ","光":"ㄍㄨㄤ","粗":"ㄘㄨ","糙":"ㄘㄠ","曬":"ㄕㄞˋ","提":"ㄊㄧˊ","議":"ㄧˋ","落":"ㄌㄨㄛˋ","堆":"ㄉㄨㄟ","蔭":"ㄧㄣˋ","像":"ㄒㄧㄤˋ","舔":"ㄊㄧㄢˇ","臉":"ㄌㄧㄢˇ","讓":"ㄖㄤˋ","泰":"ㄊㄞˋ","迪":"ㄉㄧˊ","桌":"ㄓㄨㄛ","玻":"ㄅㄛ","璃":"ㄌㄧˊ","窗":"ㄔㄨㄤ","墊":"ㄉㄧㄢˋ","滴":"ㄉㄧ","語":"ㄩˇ","魔":"ㄇㄛˊ","習":"ㄒㄧˊ","聽":"ㄊㄧㄥ","挑":"ㄊㄧㄠˇ","戰":"ㄓㄢˋ","拼":"ㄆㄧㄣ","閱":"ㄩㄝˋ","解":"ㄐㄧㄝˇ","配":"ㄆㄟˋ","官":"ㄍㄨㄢ","英":"ㄧㄥ","文":"ㄨㄣˊ","跟":"ㄍㄣ","作":"ㄗㄨㄛˋ","選":"ㄒㄩㄢˇ","注":"ㄓㄨˋ","造":"ㄗㄠˋ","詞":"ㄘˊ","句":"ㄐㄩˋ","填":"ㄊㄧㄢˊ","練":"ㄌㄧㄢˋ","考":"ㄎㄠˇ","試":"ㄕˋ","序":"ㄒㄩˋ","順":"ㄕㄨㄣˋ","摸":"ㄇㄛ","觸":"ㄔㄨˋ","櫃":"ㄍㄨㄟˋ","偶":"ㄡˇ","堡":"ㄅㄠˇ","星":"ㄒㄧㄥ","麥":"ㄇㄞˋ","克":"ㄎㄜˋ","風":"ㄈㄥ","日":"ㄖˋ","記":"ㄐㄧˋ","本":"ㄅㄣˇ","博":"ㄅㄛˊ","士":"ㄕˋ","帽":"ㄇㄠˋ","冒":"ㄇㄠˋ","險":"ㄒㄧㄢˇ","島":"ㄉㄠˇ","冊":"ㄘㄜˋ","與":"ㄩˇ","圖":"ㄊㄨˊ","錯":"ㄘㄨㄛˋ","任":"ㄖㄣˋ","項":"ㄒㄧㄤˋ","約":"ㄩㄝ","鐘":"ㄓㄨㄥ","遊":"ㄧㄡˊ","甘":"ㄍㄢ","艦":"ㄐㄧㄢˋ","收":"ㄕㄡ","藏":"ㄘㄤˊ","隨":"ㄙㄨㄟˊ","模":"ㄇㄛˊ","式":"ㄕˋ","或":"ㄏㄨㄛˋ","即":"ㄐㄧˊ","關":"ㄍㄨㄢ","金":"ㄐㄧㄣ","牌":"ㄆㄞˊ","朗":"ㄌㄤˇ","改":"ㄍㄞˇ","示":"ㄕˋ","例":"ㄌㄧˋ","確":"ㄑㄩㄝˋ","田":"ㄊㄧㄢˊ","格":"ㄍㄜˊ","描":"ㄇㄧㄠˊ","默":"ㄇㄛˋ","錄":"ㄌㄨˋ","已":"ㄧˇ","存":"ㄘㄨㄣˊ","品":"ㄆㄧㄣˇ","重":"ㄔㄨㄥˊ","慢":"ㄇㄢˋ","速":"ㄙㄨˋ","答":"ㄉㄚˊ","加":"ㄐㄧㄚ","油":"ㄧㄡˊ","實":"ㄕˊ","際":"ㄐㄧˋ","領":"ㄌㄧㄥˇ","獎":"ㄐㄧㄤˇ","只":"ㄓˇ","無":"ㄨˊ","法":"ㄈㄚˇ","儲":"ㄔㄨˇ","首":"ㄕㄡˇ","繼":"ㄐㄧˋ","續":"ㄒㄩˋ","篇":"ㄆㄧㄢ","停":"ㄊㄧㄥˊ","止":"ㄓˇ","裝":"ㄓㄨㄤ","置":"ㄓˋ","啟":"ㄑㄧˇ","協":"ㄒㄧㄝˊ","助":"ㄓㄨˋ","秒":"ㄇㄧㄠˇ","至":"ㄓˋ","少":"ㄕㄠˇ","才":"ㄘㄞˊ","算":"ㄙㄨㄢˋ","輸":"ㄕㄨ","入":"ㄖㄨˋ","滿":"ㄇㄢˇ","勵":"ㄌㄧˋ","回":"ㄏㄨㄟˊ","經":"ㄐㄧㄥ","棒":"ㄅㄤˋ","吧":"˙ㄅㄚ","載":"ㄗㄞˋ","敗":"ㄅㄞˋ","間":"ㄐㄧㄢ","顯":"ㄒㄧㄢˇ","按":"ㄢˋ","鍵":"ㄐㄧㄢˋ","能":"ㄋㄥˊ","遍":"ㄅㄧㄢˋ"}
 const contextual=[
  ['相機',0,'ㄒㄧㄤˋ'],['數到',0,'ㄕㄨˇ'],['數一',0,'ㄕㄨˇ'],
  ...['校長','組長','家長','艦長'].map(w=>[w,1,'ㄓㄤˇ']),
@@ -1919,9 +2118,16 @@ const progress=l=>state().done.includes(l)
 const ui=s=>{readingObserver.disconnect();show('<section class="box school dual">'+s+'</section>')}
 const backBtn=()=>b('‹ 學校同步 School Review','open('+englishActive+')')
 let level,mode,queue=[],step,points,locked,ended,attempt,parts,distance,review,writing
+const recordings=new Set()
+const needsParent=()=>queue.some(q=>q.trace||q.write||(q.speech&&!recordings.has(q.id)))
+function completeTask(i){
+ const s=state()
+ if(s.date!==day()){s.date=day();s.tasks=[]}
+ if(!s.tasks.includes(i))s.tasks.push(i)
+}
 function gate(en){
  const total=en?10:16,done=titles.filter((_,i)=>(i>=16)===en&&progress(i)).length
- return `<button class="schoolGate" onclick="School.open(${en})"><span>${en?'🐶':'📚'}</span><span>學校同步 · School Review<small>${en?'Feeling Fun · 感官冒險島':'第一冊 · 生字、閱讀與兒歌'}</small></span><b>${done}/${total} ›</b></button>`
+ return `<button class="schoolGate" onclick="School.open(${en})"><span>${en?'🐶':'📚'}</span><span>學校同步 · School Review<small>🎁 今日任務 Daily ${Rewards.tasks().length}/4 · ${en?'Feeling Fun':'第一冊'}</small></span><b>${done}/${total} ›</b></button>`
 }
 function open(en){
  englishActive=en;Bgm.resume()
@@ -1937,7 +2143,7 @@ function open(en){
  }).join('')+'</div>'
  ui(`<div class="schoolRow"><button onclick="returnMap()">‹ 地圖 Map</button>${b('錯題 Review · '+wrong(en).length,'retry()',wrong(en).length?'':'muted')}</div>
  <h2>${en?'🐶 Feeling Fun':'📚 國語第一冊 Mandarin'}</h2>
- <details open><summary>今日任務 · Daily ${s.tasks.length}/4</summary><div class="schoolTiles">${['生字 Characters','閱讀 Stories','單字 Words','英文練習 Practice'].map((t,i)=>b((s.tasks.includes(i)?'✓ ':'')+t,'daily('+i+')',s.tasks.includes(i)?'mint':'')).join('')}</div><small>每項約 5 分鐘 · About 5 min each</small></details>
+ <details open><summary>今日任務 · Daily ${s.tasks.length}/4</summary><div class="schoolTiles">${['生字 Characters','閱讀 Stories','單字 Words','英文練習 Practice'].map((t,i)=>b((s.tasks.includes(i)?'✓ ':'')+t,'daily('+i+')',s.tasks.includes(i)?'mint':'')).join('')}</div><small>首答目標 ${Rewards.settings().accuracy}% · First try</small><div id="chestSlot">${Rewards.chests()}</div></details>
  ${en?section('感官冒險島 · Feeling Fun',16,24):section('課本生字島 · Characters',0,6)+section('閱讀故事屋 · Stories',7,11)+section('兒歌遊樂園 · Rhymes',12,14)}
  ${section('甘圖艦長 · Captain Gantu',en?25:15,en?25:15)}
  <details><summary>小屋收藏 · Rewards ${gifts.filter((_,i)=>d.en.items.includes(i+92)).length}/10</summary>${gifts.map((g,i)=>'<p>'+(d.en.items.includes(i+92)?'✓ ':'🔒 ')+g+' · '+(i===0?'生字 0–6':i===1?'擁抱 ①–④':i===5?'Vocabulary → Touch & Feel':names(goals[i][0]))+'</p>').join('')}</details>`)
@@ -1951,7 +2157,7 @@ function lesson(l){
  let body=''
  if(l<7)body='<div class="schoolTiles">'+modes.map((t,i)=>b(t+'<small>'+(i===5?'隨機 5 題 · Quiz':group(l,i).filter(q=>state().seen.includes(q.id)).length+' / '+zh[l][2].length)+'</small>','start('+i+')',i===0?'green':'')).join('')+'</div><p>完成任一模式或小考即可過關。 Finish one mode or quiz.<br>點字聽詞 · Tap to listen</p><div class="wrap">'+zh[l][2].map(([c,z,w],i)=>b('<strong>'+c+'</strong><small>'+w+'</small>','word('+i+')')).join('')+'</div>'
  else {
- if(boss(l))body=Stage.boss+'<p>20 題 · 16 過關 / 18 金牌 / 20 完美<br>20 questions · Pass 16 · Gold 18 · Perfect 20</p>'
+ if(boss(l))body=Stage.boss+'<p>20 題 · '+Math.max(16,Math.ceil(Rewards.settings().accuracy/5))+' 過關 / '+Math.max(18,Math.ceil(Rewards.settings().accuracy/5))+' 金牌 / 20 完美<br>20 questions · Pass / Gold / Perfect</p>'
  else if(l<15)body='<p class="pass">'+stories[l-7][2]+'</p>'+b('🔊 朗讀 Read','read()')
  else if([19,20,23].includes(l))body='<small>Feeling Fun · Guy Belleranti · 改寫 Adapted</small>'+scenes.map(([p,h],i)=>'<div class="pass">'+b('🔊','scene('+i+')')+' '+p+'<details><summary>中文提示 Hint</summary>'+h+'</details></div>').join('')
  else if(l<=18||l===21)body='<p>點單字聽例句 · Tap to listen</p><div class="schoolTiles">'+vocab.map(([w,z,def,s],i)=>b(w+' · '+z+'<small>'+s+'</small>','word('+i+')')).join('')+'</div>'
@@ -1964,7 +2170,7 @@ function lesson(l){
  readAlong()
 }
 function start(m,custom){
- mode=m;review=!!custom;step=points=0;ended=false;writing=''
+ recordings.clear();mode=m;review=!!custom;step=points=0;ended=false;writing=''
  const draw=a=>mix(a).slice(0,5)
  if(custom)queue=custom
  else if(boss(level)){
@@ -1992,7 +2198,7 @@ function ask(){
  const buttons=opts.map(v=>b(q.room&&v.startsWith('🧸')?'<span class="scTeddy">'+Family.toyArt(1,0)+'</span>teddy bear':v,(q.order?'part':'pick')+'('+q.options.indexOf(v)+',this)')).join('')
  const input=q.spell?'<form class="scSpell" onsubmit="School.spell();return false"><input id="scWord" aria-label="Spell 拼字" placeholder="在這裡拼字 · Type here" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="24"><button class="green" type="submit">確認 Check</button></form>':
  q.trace?'<canvas width="300" height="300" id="scPad" aria-label="田字格 Writing"></canvas><div>'+b('描寫 Trace','pad()')+b('默寫 Free','pad(true)')+b('寫好了 Done','trace()','green')+'</div>':
- q.speech?'<button id="mic" onclick="EN.record()">🎤 錄音 Record</button><audio id="listenBack" controls hidden></audio>'+b('已跟讀 Done','spoken()','green'):
+ q.speech?'<p>每題錄音至少 2 秒，或由家長確認。<br>Record 2s each or ask a parent.</p><button id="mic" onclick="EN.record()">🎤 錄音 Record</button><audio id="listenBack" controls hidden></audio>'+b('已跟讀 Done','spoken()','green'):
  q.write?'<p>My favorite toy is …<br>It feels …<br>I feel …</p><textarea id="scText" maxlength="600" rows="5" placeholder="寫三句英文 · Write three sentences"></textarea>'+b('存作品 Save','write()','green'):
  (q.order?'<p id="scParts">…</p>'+b('重排 Reset','reset()'):'')+'<div class="schoolTiles '+(q.room?'scRoom':'')+'">'+buttons+'</div>'
  ui(`<div class="schoolRow">${backBtn()}<strong>${step+1} / ${queue.length}</strong></div>${bar(step,queue.length)}
@@ -2064,14 +2270,14 @@ function next(){
  if(!locked||ended)return
  locked=false
  if(++step<queue.length)return ask()
- if(!review&&queue.some(q=>q.speech||q.trace||q.write)){
+ if(!review&&needsParent()){
  ui(backBtn()+'<h2>家長確認 · Parent check</h2>'+(writing?'<p class="pass">'+escapeHTML(writing)+'</p>':'')+'<p>確認孩子有實際練習後再領獎。 Confirm practice to earn rewards.</p><input type="password" inputmode="numeric" maxlength="4" id="scPin" aria-label="家長 PIN">'+b('確認 Verify','verify()','green')+b('只記錄練習 Practice only','finish(false)')+'<p id="scResult"></p>')
  }else finish(!review)
 }
 function finish(verified){
  if(ended||!queue.length||step!==queue.length)return
  const needs=queue.some(q=>q.trace||q.write||q.speech)
- if(needs&&verified&&get('scPin')?.value!==d.parentPin)return msg('PIN 不正確 · Try again')
+ if(needsParent()&&verified&&get('scPin')?.value!==d.parentPin)return msg('PIN 不正確 · Try again')
  ended=true
  const s=state(),isBoss=boss(level)&&!review,pass=!isBoss||points>=16
  if(writing){
@@ -2082,18 +2288,21 @@ function finish(verified){
  s.rounds++
  if(s.date!==day()){s.tasks=[];s.date=day()}
  const task=level<7?0:level<16?1:[16,17,21].includes(level)?2:3
- if(!review&&!s.tasks.includes(task))s.tasks.push(task)
- if(isBoss)s.best[level]=Math.max(s.best[level]||0,points)
+ const scored=queue.filter(q=>!q.speech&&!q.trace&&!q.write).length
+ const correct=points-(queue.length-scored)
+ const min=isBoss?80:0
+ const eligible=!scored||Rewards.eligible(correct,scored,min)
+ if(isBoss&&eligible)s.best[level]=Math.max(s.best[level]||0,points)
  const won=[]
- if(!review&&verified&&pass){
+ if(!review&&verified&&pass&&eligible){
  if(!isBoss&&mode!==5)queue.forEach(q=>{if(!s.seen.includes(q.id))s.seen.push(q.id)})
  if((isBoss||mode===5||group(level,mode).every(q=>s.seen.includes(q.id)))&&!progress(level))s.done.push(level)
  goals.forEach((ls,i)=>{if(ls.every(progress)&&!d.en.items.includes(92+i)){d.en.items.push(92+i);won.push(gifts[i])}})
  }
- const receipt=!review&&verified&&pass?earn('school:'+level+':'+mode,points===queue.length,level===23):'只記錄練習 · Practice only'
+ const receipt=(review||verified)?earn('school:'+level+':'+mode,correct,scored,{min,review,manual:!scored,speech:level===23,lang:level>=16?'en':'zh',task:review?-1:task,label:review?'學校錯題 Review':names(level)+(level<7?' · '+modes[mode]:'')}):'只記錄練習 · Practice only'
  const all=group(level,mode)
  const stat=!review&&!isBoss&&mode!==5?'本模式 · Practice '+all.filter(q=>s.seen.includes(q.id)).length+'/'+all.length:''
- ui(bar(1,1)+(level===14&&!review?avatar(d.skin,88)+'<div>🪷🪷🪷🪷🪷🪷</div>':'')+'<h2>'+(isBoss?(points===20?'💎 完美 Perfect':points>=18?'🥇 金牌 Gold':pass?'🏅 過關 Passed':'再挑戰 Try again'):needs?'完成練習 Done':'首次答對 First try')+' '+points+' / '+queue.length+'</h2>'+stat+'<p>'+receipt+'</p>'+(writing?'<p class="pass">'+escapeHTML(writing)+'</p>':'')+(won.length?'<h3>小屋新收藏 · New items</h3>'+won.join(' · ')+'<button onclick="Family.open(1)">我的小屋 Room</button>':'')+'<div>'+backBtn()+(!review?b('繼續練習 Continue','start('+mode+')','green'):'')+'</div>')
+ ui(bar(1,1)+(level===14&&!review?avatar(d.skin,88)+'<div>🪷🪷🪷🪷🪷🪷</div>':'')+'<h2>'+(isBoss?(!eligible?'再挑戰 Try again':points===20?'💎 完美 Perfect':points>=18?'🥇 金牌 Gold':pass?'🏅 過關 Passed':'再挑戰 Try again'):needs?'完成練習 Done':'首次答對 First try')+' '+points+' / '+queue.length+'</h2>'+stat+'<p>'+receipt+'</p>'+(writing?'<p class="pass">'+escapeHTML(writing)+'</p>':'')+(won.length?'<h3>小屋新收藏 · New items</h3>'+won.join(' · ')+'<button onclick="Family.open(1)">我的小屋 Room</button>':'')+'<div>'+backBtn()+(!review?b('繼續練習 Continue','start('+mode+')','green'):'')+'</div>')
 }
 function valid(s){
  if(s===undefined)return true
@@ -2105,7 +2314,7 @@ function report(){
  const s=state()
  return '<details><summary>學校同步 · School Review '+s.done.length+'/26</summary><p>練習 Rounds '+s.rounds+' · 錯題 Review '+s.miss.length+'</p>'+s.done.filter(i=>titles[i]).map(i=>escapeHTML(names(i))).join(' / ')+'<h3>作文 · Writing (本機最近 50 篇 · Local)</h3>'+journal().map(([date,t])=>'<p>'+escapeHTML(date)+'<br>'+escapeHTML(t)+'</p>').join('')+'</details>'
 }
-return {gate,open,report,lesson,valid,daily,start,retry,listen,pad,part,reset,write,next,verify:()=>finish(true),finish,
+return {gate,open,report,lesson,valid,completeTask,daily,start,retry,listen,pad,part,reset,write,next,verify:()=>finish(true),finish,
  word:i=>englishActive?EN.speak(vocab[i][0]+'. '+vocab[i][3]):say(zh[level][2][i][2]),
  thing:i=>EN.speak('The '+things[i][1]+' feels '+things[i][2]+'.'),scene:i=>EN.speak(scenes[i][0]),read:()=>say(stories[level-7][2]),
  pick:(i,el)=>answer(current().options[i],el),spell(){
@@ -2115,7 +2324,11 @@ return {gate,open,report,lesson,valid,daily,start,retry,listen,pad,part,reset,wr
   if(!locked){field.focus();field.select()}
  },
  trace:()=>distance>90?answer(current().a):msg('請先描寫 · Trace the character'),
- spoken:()=>get('mic').textContent.includes('Stop')?msg('請先停止錄音 · Stop recording'):answer('✓')}
+ spoken(){
+  if(get('mic').textContent.includes('Stop')||get('mic').disabled)return msg('請先停止錄音 · Stop recording')
+  if(get('listenBack').dataset.valid==='1')recordings.add(current().id)
+  answer('✓')
+ }}
 })()
 
 Family.grant();Fest.sync();if(location.hash==="#story"){Stage.open()}else home()
