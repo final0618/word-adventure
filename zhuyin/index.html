@@ -299,6 +299,9 @@ button:disabled:hover{transform:none;filter:none}
 .oh .mile106 button{min-width:0;background:white;overflow-wrap:anywhere}
 .oh .toyPlay{white-space:normal}
 @media(max-width:540px){.mile106 .ohGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.oh .ohGrid button:has(.decor106){font-size:15px;padding:9px 6px}}
+#jpStreet{border:none;display:block;width:100%;border-radius:22px;background:#fffaf2}
+.subjects.triple .jptab{background:#ffd0be}
+@media(max-width:600px){.subjects.triple{display:grid;grid-template-columns:1fr 1fr;gap:7px}.subjects.triple button{font-size:14px;line-height:1.3;padding:7px 0}header:has(+main #jpStreet){flex-wrap:wrap}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
@@ -358,7 +361,7 @@ button:disabled:hover{transform:none;filter:none}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">v1.06</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.00</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 // Update the release number once in .appVersion above.
@@ -452,13 +455,13 @@ const Bgm=(()=>{
 })()
 const coinIcon='<svg viewBox="0 0 24 24" class="miyaCoin" role="img" aria-label="金幣 Coins"><circle cx="12" cy="12" r="10" fill="#eaa72e" stroke="#ae6000" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="#ffdb75"/><path d="m12 6 1.4 3.2 3.5.3-2.7 2.3.8 3.5-3-1.8-3 1.8.8-3.5-2.7-2.3 3.5-.3z" fill="#ae6000"/></svg>'
 function save(){
- const counter=get('stars'),club=!!get('clubhouse')
+ const counter=get('stars'),club=!!get('clubhouse')||!!get('jpStreet')
  counter.innerHTML=club||englishActive?coinIcon:'★'
  if(club)counter.prepend(document.createTextNode('🍎 '+d.fruit+' '))
  counter.append(document.createTextNode(club||englishActive?' '+d.en.coins:' '+d.stars.length+' / 500'))
  counter.setAttribute('aria-label',club?'蘋果 '+d.fruit+'，金幣 '+d.en.coins:englishActive?'金幣 '+d.en.coins:'已收集 '+d.stars.length+' / 500 個詞')
  try{localStorage.setItem(key,JSON.stringify(d))}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
-function show(s){Stage.leave();EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save();Fest.after()}
+function show(s){if(get('jpStreet'))Bgm.resume();Stage.leave();EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save();Fest.after()}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cloudProgress(){const {profile,parentPin,dictationPracticeRounds,dictationPracticeLog,...progress}=d;return progress}
 function birthdayCountdown(value){
@@ -497,8 +500,29 @@ function art(l){return `<svg viewBox="0 0 320 135" preserveAspectRatio="xMidYMid
 '<path fill="#4c6498" d="M194 0H320V135H126Q220 60 194 0"/><circle fill="#ffb326" cx="100" cy="68" r="38"/><path fill="#fff6cb" d="M232 24a41 41 0 1 0 31 58q-53 11-31-58M181 74l5 12 11 4-11 4-5 12-4-12-11-4 11-4Z"/><path stroke="#ef8d21" stroke-width="6" stroke-linecap="round" d="M100 9v9M100 118v9M42 68h9M149 68h9M60 27l7 7M133 102l7 7M60 109l7-7M133 34l7-7"/>',
 '<path fill="#8ecb86" d="M0 68Q76 22 158 65Q248 0 320 54V135H0"/><path fill="#bade72" d="M0 91Q186 34 320 106V135H0"/><path fill="#ffedbc" d="M160 59Q234 77 164 94Q140 103 214 135H106Q78 105 155 87Q205 75 160 59"/>'+flowers(40,78,.72)+flowers(220,84,.69),
 use('balloon',231,76,.78)+use('hedge',143,78,.71)][l]}</svg>`}
-function subjectTabs(english,inClub=false){
- return `<div class="subjects dual triple"><button aria-pressed="${!inClub&&!english}" onclick="home()">國語森林<br>Mandarin</button><button aria-pressed="${!inClub&&english}" onclick="EN.map()">英文冒險島<br>English Island</button><button aria-pressed="${inClub}" onclick="pet()">MIYA 樂園<br>Clubhouse</button></div>`
+function japaneseStreet(){
+ englishActive=false
+ show(subjectTabs(false,false,true)+'<iframe id="jpStreet" title="日語一條街" src="jp-v200.html"></iframe>')
+ Bgm.pause();fitStreet()
+}
+function fitStreet(){
+ const el=get('jpStreet')
+ if(el)el.style.height=Math.max(420,window.innerHeight-el.getBoundingClientRect().top-window.scrollY-5)+'px'
+}
+window.addEventListener('resize',fitStreet)
+function jpProgress(){
+ const state=d.japanese??={}
+ return state
+}
+function jpResult(code,score,label){
+ const result=earn('ja-'+code,score,5,{min:60,label:'日語 · '+label,lang:'ja'})
+ save()
+ return result
+}
+function jpGift(milestone){if(milestone)Family.open(4);else School.open(false)}
+function jpGoal(){return Math.ceil(Math.max(60,Rewards.settings().accuracy)/20)}
+function subjectTabs(english,inClub=false,jp=false){
+ return `<div class="subjects dual triple"><button aria-pressed="${!jp&&!inClub&&!english}" onclick="home()">國語森林<br>Mandarin</button><button aria-pressed="${!inClub&&english}" onclick="EN.map()">英文冒險島<br>English Island</button><button class="jptab" aria-pressed="${jp}" onclick="japaneseStreet()">日語一條街<br>Japanese</button><button aria-pressed="${inClub}" onclick="pet()">MIYA 樂園<br>Clubhouse</button></div>`
 }
 function hero(english,action,label,description){
  const landscape=english?islandScene:forestScene
@@ -663,7 +687,7 @@ const Rewards=(()=>{
  function report(){
   const a=ledger(),c=settings(),sum=f=>a.log.reduce((n,r)=>n+f(r),0),n=sum(r=>r.n)
   const lines=a.log.slice().reverse().map(r=>`<div><time>${escapeHTML(r.time)}</time> ${escapeHTML(r.label)} ${r.n?'· '+r.ok+'/'+r.n:''}<b>🍎 ${+r.fruit}　${coinIcon} ${+r.coins}</b></div>`).join('')
-  return `<p>今日已領 · Paid ${today()}/${c.day}　作業 · Homework ${a.homework}/${c.homework}<br>國語 ZH ${sum(r=>+(r.lang==='zh'))}　英文 EN ${sum(r=>+(r.lang==='en'))}　首答 · Accuracy ${n?Math.round(100*sum(r=>r.ok)/n)+'%':'—'}<br>任務 · Tasks ${tasks().length}/4　🔥 ${d.en.ohana?.streak||0} 天 Days<br>今日收入 · Earned 🍎 ${sum(r=>r.fruit)}　${coinIcon} ${sum(r=>r.coins)}</p>${a.previous?'<small>升級前的 '+a.previous+' 回已計入上限，收入明細自新版起記錄。 · Earlier rounds count toward limits only.</small>':''}<div class="rLines">${lines}</div>`
+  return `<p>今日已領 · Paid ${today()}/${c.day}　作業 · Homework ${a.homework}/${c.homework}<br>國語 ZH ${sum(r=>+(r.lang==='zh'))}　英文 EN ${sum(r=>+(r.lang==='en'))}　日語 JA ${sum(r=>+(r.lang==='ja'))}　首答 · Accuracy ${n?Math.round(100*sum(r=>r.ok)/n)+'%':'—'}<br>任務 · Tasks ${tasks().length}/4　🔥 ${d.en.ohana?.streak||0} 天 Days<br>今日收入 · Earned 🍎 ${sum(r=>r.fruit)}　${coinIcon} ${sum(r=>r.coins)}</p>${a.previous?'<small>升級前的 '+a.previous+' 回已計入上限，收入明細自新版起記錄。 · Earlier rounds count toward limits only.</small>':''}<div class="rLines">${lines}</div>`
  }
  function panel(){
   const cfg=settings()
@@ -2487,5 +2511,5 @@ return {gate,open,report,lesson,valid,completeTask,daily,start,retry,listen,pad,
  }}
 })()
 
-Family.grant();Fest.sync();if(location.hash==="#story"){Stage.open()}else home()
+Family.grant();Fest.sync();if(location.hash==="#japanese"){japaneseStreet()}else if(location.hash==="#story"){Stage.open()}else home()
 </script></html>
