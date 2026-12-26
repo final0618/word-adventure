@@ -361,6 +361,8 @@ button:disabled:hover{transform:none;filter:none}
 <header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">v1.06</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
+// Update the release number once in .appVersion above.
+document.title = document.title.replace(' | ', ' ' + document.querySelector('.appVersion').textContent.trim() + ' | ')
 const lessons=['比一比','小路','擁抱'], chapter=['第五課','第六課','閱讀階梯']
 const raw=[`比一比|ㄅㄧˇ ㄧˋ ㄅㄧˇ|拿兩支筆來＿，哪支長？
 門裡|ㄇㄣˊ ㄌㄧˇ|走進屋子，就站在大＿。
