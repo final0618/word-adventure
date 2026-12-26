@@ -268,6 +268,19 @@ button:disabled:hover{transform:none;filter:none}
 .rChests small,.school .rChests small{margin:0;font-size:14px}
 .rPop,.rMeter,.rParent{border-radius:20px;padding:16px;background:#edf5ff;color:#253960;margin:12px auto}
 .rPop{background:#fff0b3;animation:rise105 .6s ease-out}
+.capPanel{padding:12px;border-radius:16px;background:white;margin:14px 0}
+.rParent label:has(:checked){color:#1b3563;text-decoration:none}
+.capPanel fieldset{min-width:0;padding:0;margin:14px 0;border:0}
+.capPanel legend{font-weight:bold;padding:0}
+.capPanel small{display:block;line-height:1.6;margin:7px 0;color:#485b79}
+.capRow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;border-bottom:1px solid #d3def3;padding:8px 0}
+.rParent .capRow label{border:0;padding:0;justify-content:start;font-size:16px}
+.capRow input:disabled{opacity:.5}
+.rParent .capPanel [role=switch]{appearance:none;width:52px;height:30px;border:0;border-radius:20px;background:#69768c;padding:4px;cursor:pointer}
+.capPanel [role=switch]:before{content:"";display:block;background:white;border-radius:50%;width:22px;height:22px}
+.rParent .capPanel [role=switch]:checked{background:#14785d}
+.capPanel [role=switch]:checked:before{transform:translateX(22px)}
+@media(max-width:620px){.capRow{grid-template-columns:auto 1fr}.capRow label:first-child{grid-column:1/-1}.capPanel{padding:9px}.capPanel b{flex:1;font-size:16px}}
 .rParent summary{cursor:pointer;font-weight:800}
 .rParent label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #d3def3;flex-wrap:wrap}
 .rParent input[type=number],.rCode{width:85px;height:48px;background:white;border-radius:12px;border:2px solid #b2bfdf;padding:6px;font:inherit;color:#22315b;text-align:center}
@@ -361,7 +374,7 @@ button:disabled:hover{transform:none;filter:none}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.01</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.02</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 // Update the release number once in .appVersion above.
@@ -598,7 +611,7 @@ function parents(){show(`<div class="box left"><div class="row">${back}<h2>家�
 function unlockParents(event){event.preventDefault();if(get('parentPinInput').value!==d.parentPin){get('parentPinMessage').textContent='PIN 不正確，請再試一次。';get('parentPinInput').select();return false}parentDashboard();return false}
 function parentDashboard(){
  const tasks=d.profile.tasks.map((task,i)=>`<div class="row" style="align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #eee;padding:8px 0"><input aria-label="作業日期" type="date" value="${escapeHTML(task.date)}" onchange="updateProfileTask(${i},'date',this.value)" style="width:160px;height:auto"><input aria-label="作業內容" value="${escapeHTML(task.text)}" onchange="updateProfileTask(${i},'text',this.value)" style="width:min(360px,100%);height:auto"><label style="padding:0"><input type="checkbox" ${task.done?'checked':''} onchange="updateProfileTask(${i},'done',this.checked)"> 完成</label><button type="button" onclick="deleteProfileTask(${i})">刪除</button></div>`).join('')
- show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div>${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.settings().homework}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
+ show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div>${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
 }
 function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;get('birthdayCountdown').textContent=birthdayCountdown(d.profile.birthday);save()}
 function addProfileTask(event){event.preventDefault();const date=get('newTaskDate').value,text=get('newTaskText').value.trim();if(!date||!text)return false;d.profile.tasks.push({id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),date,text,done:false,rewarded:false});parentDashboard();return false}
@@ -614,16 +627,22 @@ const goals=['第一次相遇','餵食 1 次','收集 3 個詞','完成配對 1 
 function day(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})}
 function today(){return d.date===day()?d.daily:0}
 const Rewards=(()=>{
+ const caps=['day','lesson','review','speech','homework']
  const fields=[
-  ['day','每日獎勵回合 · Daily rounds',10,1,50],
-  ['lesson','同課同模式 · Lesson & mode',2,1,10],
-  ['speech','每日英文跟讀 · Speaking',3,0,10],
-  ['homework','每日作業蘋果 · Homework',3,0,20],
+  ['limits','啟用每日獎勵上限<br>Daily limits',true],
+  ...caps.map(k=>[k+'Free','無上限',false]),
+  ['review','錯題複習 · Review',2,0,9999],
+  ['day','每日獎勵回合 · Daily rounds',10,0,9999],
+  ['lesson','同課同模式 · Lesson & mode',2,0,9999],
+  ['speech','每日英文跟讀 · Speaking',3,0,9999],
+  ['homework','每日作業蘋果 · Homework',3,0,9999],
   ['accuracy','最低正確率 % · Accuracy',60,1,100],
   ['boxes','每日任務寶箱 · Chests',true],
   ['streak','連續學習獎勵 · Streak rewards',true],
   ['weekend','週末練習金幣雙倍 · Weekend practice coins ×2',false]]
  const defaults=Object.fromEntries(fields.map(([k,,v])=>[k,v]))
+ function cap(k,c=settings()){return c.limits&&!c[k+'Free']?c[k]:Infinity}
+ function capText(k,c){const n=cap(k,c);return n===Infinity?'∞ 無上限':n}
  function settings(){
   return Object.fromEntries(fields.map(([k,,fallback,min,max])=>{
    const v=d.rewardSettings?.[k]
@@ -647,9 +666,9 @@ const Rewards=(()=>{
  function homework(task){
   const a=ledger()
   task.rewarded=true
-  const paid=a.homework<settings().homework
+  const paid=a.homework<cap('homework')
   if(paid){a.homework++;d.fruit++;log('家長作業 Homework',1,0)}
-  get('hwInfo').textContent=(paid?'🍎 +1':'今天作業獎勵已滿 · Limit')+' · '+a.homework+' / '+settings().homework
+  get('hwInfo').textContent=(paid?'🍎 +1':'今天作業獎勵已滿 · Limit')+' · '+a.homework+' / '+capText('homework')
   if(get('rewardLog'))get('rewardLog').innerHTML=report()
  }
  const tasks=()=>d.school?.date===day()?d.school.tasks:[]
@@ -687,26 +706,48 @@ const Rewards=(()=>{
  function report(){
   const a=ledger(),c=settings(),sum=f=>a.log.reduce((n,r)=>n+f(r),0),n=sum(r=>r.n)
   const lines=a.log.slice().reverse().map(r=>`<div><time>${escapeHTML(r.time)}</time> ${escapeHTML(r.label)} ${r.n?'· '+r.ok+'/'+r.n:''}<b>🍎 ${+r.fruit}　${coinIcon} ${+r.coins}</b></div>`).join('')
-  return `<p>今日已領 · Paid ${today()}/${c.day}　作業 · Homework ${a.homework}/${c.homework}<br>國語 ZH ${sum(r=>+(r.lang==='zh'))}　英文 EN ${sum(r=>+(r.lang==='en'))}　日語 JA ${sum(r=>+(r.lang==='ja'))}　首答 · Accuracy ${n?Math.round(100*sum(r=>r.ok)/n)+'%':'—'}<br>任務 · Tasks ${tasks().length}/4　🔥 ${d.en.ohana?.streak||0} 天 Days<br>今日收入 · Earned 🍎 ${sum(r=>r.fruit)}　${coinIcon} ${sum(r=>r.coins)}</p>${a.previous?'<small>升級前的 '+a.previous+' 回已計入上限，收入明細自新版起記錄。 · Earlier rounds count toward limits only.</small>':''}<div class="rLines">${lines}</div>`
+  return `<p>今日練習已領 · Paid ${today()}/${capText('day',c)}　作業 · Homework ${a.homework}/${capText('homework',c)}<br>國語 ZH ${sum(r=>+(r.lang==='zh'))}　英文 EN ${sum(r=>+(r.lang==='en'))}　日語 JA ${sum(r=>+(r.lang==='ja'))}　首答 · Accuracy ${n?Math.round(100*sum(r=>r.ok)/n)+'%':'—'}<br>任務 · Tasks ${tasks().length}/4　🔥 ${d.en.ohana?.streak||0} 天 Days<br>今日收入 · Earned 🍎 ${sum(r=>r.fruit)}　${coinIcon} ${sum(r=>r.coins)}</p>${a.previous?'<small>升級前的 '+a.previous+' 回已計入上限，收入明細自新版起記錄。 · Earlier rounds count toward limits only.</small>':''}<div class="rLines">${lines}</div>`
  }
  function panel(){
   const cfg=settings()
+  const controls=caps.map(k=>{
+   const [,label,,min,max]=fields.find(([name])=>name===k)
+   const free=cfg[k+'Free']
+   return `<div class="capRow"><label for="cap-${k}">${label}</label><input type="number" inputmode="numeric" required min="${min}" max="${max}" id="cap-${k}" name="${k}" value="${cfg[k]}" ${free?'disabled':''}><label><input type="checkbox" name="${k}Free" aria-label="${label} 無上限" ${free?'checked':''}>無上限</label></div>`
+  }).join('')
   return `<details class="rParent dual"><summary>🎁 獎勵設定與明細 · Rewards</summary><section id="rewardLog">${report()}</section><form onsubmit="return Rewards.apply(event)">
-  ${fields.map(([k,label,v,min,max])=>`<label>${label}<input name="${k}" ${min===undefined?'type="checkbox" '+(cfg[k]?'checked':''):'type="number" required min="'+min+'" max="'+max+'" value="'+cfg[k]+'"'}></label>`).join('')}
+  <section class="capPanel" onchange="Rewards.toggle(this.closest('form'))">
+  <label><b>啟用每日獎勵上限<br>Daily limits</b><input type="checkbox" role="switch" name="limits" ${cfg.limits?'checked':''}></label>
+  <small>關閉後，練習和作業都無上限。正確率、作業首次完成和寶箱領取規則照常。</small>
+  <fieldset ${cfg.limits?'':'hidden disabled'}><legend>自訂每日上限</legend>
+  <small>國語、英文、日語共用練習總回合，各項限制同時生效。作業另計。填 0 停發該項，最多可填 9999。</small>
+  ${controls}</fieldset>
+  <small>儲存後立即生效，今天已領的次數會保留。每天台灣時間午夜重新計算。</small></section>
+  ${fields.filter(([k])=>k!=='limits'&&!caps.includes(k)&&!k.endsWith('Free')).map(([k,label,v,min,max])=>`<label>${label}<input name="${k}" ${min===undefined?'type="checkbox" '+(cfg[k]?'checked':''):'type="number" required min="'+min+'" max="'+max+'" value="'+cfg[k]+'"'}></label>`).join('')}
   <small>週末加倍只適用練習金幣。關閉連續獎勵仍保留天數。<br>Practice coins only. Streak days are preserved.</small>
   <div class="wrap"><button type="button" onclick="Rewards.reset(this.form)">恢復預設 Defaults</button><button class="green">儲存設定 Save</button></div><p role="status" id="rSaved"></p></form></details>`
  }
+ function toggle(form){
+  const group=form.querySelector('.capPanel fieldset')
+  group.hidden=group.disabled=!form.elements.limits.checked
+  for(const k of caps)form.elements[k].disabled=form.elements[k+'Free'].checked
+  get('rSaved').textContent='請按儲存套用 · Save to apply'
+ }
  function reset(form){
   fields.forEach(([k,,,min])=>form.elements[k][min===undefined?'checked':'value']=defaults[k])
-  get('rSaved').textContent='請按儲存套用 · Save to apply'
+  toggle(form)
  }
  function apply(e){
   e.preventDefault()
   const form=e.target
   if(!form.reportValidity())return false
-  d.rewardSettings=Object.fromEntries(fields.map(([k,,,min])=>[k,min===undefined?form.elements[k].checked:form.elements[k].valueAsNumber]))
+  const previous=settings()
+  d.rewardSettings=Object.fromEntries(fields.map(([k,,,min])=>{
+   const el=form.elements[k]
+   return [k,min===undefined?el.checked:Number.isInteger(el.valueAsNumber)&&el.valueAsNumber>=min&&el.valueAsNumber<=Number(el.max)?el.valueAsNumber:previous[k]]
+  }))
   save();get('rSaved').textContent='✓ 已儲存 Saved';get('rewardLog').innerHTML=report()
-  get('hwInfo').textContent='🍎 '+ledger().homework+' / '+settings().homework
+  get('hwInfo').textContent='🍎 '+ledger().homework+' / '+capText('homework')
   return false
  }
  // Keep the lifetime feed count unchanged. Add a fixed credit for levels earned under v1.04.
@@ -734,7 +775,7 @@ const Rewards=(()=>{
  }
  function eligible(ok,n,min=0){return n>0&&ok>=0&&ok<=n&&ok*100>=Math.max(settings().accuracy,min)*n}
  function weekend(){return settings().weekend&&[0,6].includes(new Date(day()+'T00:00:00Z').getUTCDay())}
- return {settings,ledger,log,homework,panel,apply,reset,claim,chests,tasks,growth,cost,meter,eligible,weekend}
+ return {settings,cap,capText,toggle,ledger,log,homework,panel,apply,reset,claim,chests,tasks,growth,cost,meter,eligible,weekend}
 })()
 function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label='',lang='zh',task=-1}={}){
  const c=Rewards.settings(),a=Rewards.ledger(),date=day(),e=d.en
@@ -747,7 +788,7 @@ function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label=''
  const counts=d.rewardCounts??={}
  if(e.speechRewardDate!==date){e.speechRewardDate=date;e.speechRewardRounds=0}
  if(task>=0)School.completeTask(task)
- const limit=()=>d.daily>=c.day?'每日上限 · Daily limit':review&&a.review>=2?'錯題上限 · Review limit':(counts[bucket]||0)>=c.lesson?'同課同玩法上限 · Lesson limit':speech&&e.speechRewardRounds>=c.speech?'跟讀上限 · Speaking limit':''
+ const limit=()=>d.daily>=Rewards.cap('day',c)?'每日上限 · Daily limit':review&&a.review>=Rewards.cap('review',c)?'錯題上限 · Review limit':(counts[bucket]||0)>=Rewards.cap('lesson',c)?'同課同玩法上限 · Lesson limit':speech&&e.speechRewardRounds>=Rewards.cap('speech',c)?'跟讀上限 · Speaking limit':''
  let gifts106=''
  const paid=!limit()
  if(paid){
@@ -762,7 +803,7 @@ function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label=''
  const reason=limit()
  const result=paid?'<b>🍎 +1　'+coinIcon+' +'+Family.bonus+'</b>':'本回只記錄練習 · Practice only'
  const ready=c.boxes&&Rewards.tasks().length>a.claims.length
- return '<div class="dual payout" role="status">'+result+'<small>今日已領 '+today()+' / '+c.day+' · Rewards today</small>'+
+ return '<div class="dual payout" role="status">'+result+'<small>今日已領 '+today()+' / '+Rewards.capText("day",c)+' · Rewards today</small>'+
  (reason?'<p>'+reason+'</p><b>今天已經很棒了！明天再來挑戰吧！</b><span lang="en">Great work today! Come back tomorrow!</span><small>可以繼續練習 · Keep practicing</small>':'')+
  (gifts106?'<p>🎉 里程碑 · '+gifts106+'</p><button onclick="Family.open(4)">查看家具 · Milestones</button>':'')+
  (ready?'<button onclick="School.open('+englishActive+')">🎁 領取寶箱 · Open chests</button>':'')+'</div>'
@@ -1132,7 +1173,7 @@ const quickIcons=[
 function map(){englishActive=true;Bgm.resume();
  if(day()!==e.date){e.date=day();e.minutes=0}
  const t=Math.floor(e.minutes/60),nextUnit=[0,1,2,3,4,5,6,7,8,9].find(i=>visits(i)<7)??0
- const info=t>=20?dual('今天已練習 '+t+' 分鐘，休息一下吧！','Time for a break!'):dual('今天 '+t+' / 20 分鐘　·　今日領獎 '+today()+' / '+Rewards.settings().day,'Daily reward limit · '+Rewards.settings().day)
+ const info=t>=20?dual('今天已練習 '+t+' 分鐘，休息一下吧！','Time for a break!'):dual('今天 '+t+' / 20 分鐘　·　今日領獎 '+today()+' / '+Rewards.capText('day'),'Daily reward limit · '+Rewards.capText('day'))
  const choices=[['定期複習 '+due().length,'Due for review','review(1)'],['延伸練習','Extra Practice','extra()']]
  show(hero(true,'EN.hub('+nextUnit+')',dual('開始冒險　▶','Start playing'),info)+
  `<div class="games">${choices.map(([z,en,fn],i)=>btn('<svg viewBox="0 0 100 100" aria-hidden="true">'+quickIcons[i]+'</svg>'+dual(z,en),fn)).join('')}</div>
@@ -1810,7 +1851,7 @@ function open(i=0,msg=''){
  if(tab!==i)filter=-1
  tab=i;grant()
  const html=[friends,null,catalog,catalog,awards,()=>`<div class="ohIntro"><h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}</div>
- <div class="ohDaily"><p>今日已領 ${today()} / ${Rewards.settings().day} · Rewards today</p><p>同課同玩法 · Per mode ${Rewards.settings().lesson} 回</p><p>首答目標 · Accuracy ${Rewards.settings().accuracy}%</p><p>🍎 1 ＋ ${coinIcon} 5 / 8 / 10 · ${Rewards.weekend()?'× 2':''}</p><p>每日第三回 +15 · Third bonus ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p><button onclick="School.open(false)">🎁 今日任務 · Daily missions</button>
+ <div class="ohDaily"><p>今日已領 ${today()} / ${Rewards.capText('day')} · Rewards today</p><p>同課同玩法 · Per mode ${Rewards.capText('lesson')} 回</p><p>首答目標 · Accuracy ${Rewards.settings().accuracy}%</p><p>🍎 1 ＋ ${coinIcon} 5 / 8 / 10 · ${Rewards.weekend()?'× 2':''}</p><p>每日第三回 +15 · Third bonus ${today()>=3?'✓':''}</p><p>🔥 連續練習 · Streak ${data().streak} 天</p><button onclick="School.open(false)">🎁 今日任務 · Daily missions</button>
 </div>`][i]()
  show(`<div class="box oh"><div class="ohTop"><div class="ohBrand"><span class="ohBrandIcon">🌺</span><div><b>星際夥伴樂園</b><small>OHANA WORLD</small></div></div>
  <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button><button onclick="pet()">MIYA 樂園 · Clubhouse</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
