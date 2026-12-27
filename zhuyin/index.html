@@ -281,6 +281,18 @@ button:disabled:hover{transform:none;filter:none}
 .rParent .capPanel [role=switch]:checked{background:#14785d}
 .capPanel [role=switch]:checked:before{transform:translateX(22px)}
 @media(max-width:620px){.capRow{grid-template-columns:auto 1fr}.capRow label:first-child{grid-column:1/-1}.capPanel{padding:9px}.capPanel b{flex:1;font-size:16px}}
+.parentGift{padding:14px;background:#fff5df;border-radius:20px;margin:12px auto;overflow-wrap:anywhere}
+.parentGift summary{cursor:pointer;font-weight:800}
+.parentGift p{margin:10px 0;font-size:16px}
+.giftAmount{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px;background:white;border-radius:15px;margin:10px 0}
+.giftAmount label{padding:0;font-weight:bold;font-size:16px}
+.giftAmount div{display:flex;align-items:center;gap:6px;width:min(100%,230px)}
+.giftAmount button{width:44px;height:44px;padding:0;background:#edf3ff;flex:none}
+.giftAmount input{min-width:0;flex:1;width:70px;height:46px;text-align:center;font:inherit;font-weight:bold;font-size:19px;border:2px solid #bfcae7;border-radius:12px;color:#1b3563;appearance:textfield}
+.giftAmount input::-webkit-inner-spin-button{appearance:none}
+.parentGift small{display:block;margin:12px 0}
+.parentGift .green{width:100%}
+#giftStatus:not(:empty){padding-top:14px;font-weight:bold}
 .rParent summary{cursor:pointer;font-weight:800}
 .rParent label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #d3def3;flex-wrap:wrap}
 .rParent input[type=number],.rCode{width:85px;height:48px;background:white;border-radius:12px;border:2px solid #b2bfdf;padding:6px;font:inherit;color:#22315b;text-align:center}
@@ -374,7 +386,7 @@ button:disabled:hover{transform:none;filter:none}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.02</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.03</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 // Update the release number once in .appVersion above.
@@ -473,7 +485,7 @@ function save(){
  if(club)counter.prepend(document.createTextNode('🍎 '+d.fruit+' '))
  counter.append(document.createTextNode(club||englishActive?' '+d.en.coins:' '+d.stars.length+' / 500'))
  counter.setAttribute('aria-label',club?'蘋果 '+d.fruit+'，金幣 '+d.en.coins:englishActive?'金幣 '+d.en.coins:'已收集 '+d.stars.length+' / 500 個詞')
- try{localStorage.setItem(key,JSON.stringify(d))}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
+ try{localStorage.setItem(key,JSON.stringify(d));return true}catch{get('foot').innerText='無法儲存，進度只保留到本頁關閉。'}}
 function show(s){if(get('jpStreet'))Bgm.resume();Stage.leave();EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save();Fest.after()}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cloudProgress(){const {profile,parentPin,dictationPracticeRounds,dictationPracticeLog,...progress}=d;return progress}
@@ -611,7 +623,7 @@ function parents(){show(`<div class="box left"><div class="row">${back}<h2>家�
 function unlockParents(event){event.preventDefault();if(get('parentPinInput').value!==d.parentPin){get('parentPinMessage').textContent='PIN 不正確，請再試一次。';get('parentPinInput').select();return false}parentDashboard();return false}
 function parentDashboard(){
  const tasks=d.profile.tasks.map((task,i)=>`<div class="row" style="align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #eee;padding:8px 0"><input aria-label="作業日期" type="date" value="${escapeHTML(task.date)}" onchange="updateProfileTask(${i},'date',this.value)" style="width:160px;height:auto"><input aria-label="作業內容" value="${escapeHTML(task.text)}" onchange="updateProfileTask(${i},'text',this.value)" style="width:min(360px,100%);height:auto"><label style="padding:0"><input type="checkbox" ${task.done?'checked':''} onchange="updateProfileTask(${i},'done',this.checked)"> 完成</label><button type="button" onclick="deleteProfileTask(${i})">刪除</button></div>`).join('')
- show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div>${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
+ show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div>${Rewards.giftPanel()}${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
 }
 function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;get('birthdayCountdown').textContent=birthdayCountdown(d.profile.birthday);save()}
 function addProfileTask(event){event.preventDefault();const date=get('newTaskDate').value,text=get('newTaskText').value.trim();if(!date||!text)return false;d.profile.tasks.push({id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),date,text,done:false,rewarded:false});parentDashboard();return false}
@@ -669,6 +681,7 @@ const Rewards=(()=>{
   const paid=a.homework<cap('homework')
   if(paid){a.homework++;d.fruit++;log('家長作業 Homework',1,0)}
   get('hwInfo').textContent=(paid?'🍎 +1':'今天作業獎勵已滿 · Limit')+' · '+a.homework+' / '+capText('homework')
+  if(get('giftBalance'))get('giftBalance').innerHTML=balance()
   if(get('rewardLog'))get('rewardLog').innerHTML=report()
  }
  const tasks=()=>d.school?.date===day()?d.school.tasks:[]
@@ -702,6 +715,58 @@ const Rewards=(()=>{
   log(z+'寶箱 '+en,fruit,coins);save()
   const el=get('chestSlot')
   if(el)el.innerHTML=chests()+'<div class="rPop" role="status">🎉 '+z+'寶箱 · '+en+' +'+coins+' '+coinIcon+(fruit?' +2 🍎':'')+'</div>'
+ }
+ function balance(){
+  return '目前持有　🍎 '+d.fruit+' 顆　'+coinIcon+' '+d.en.coins+' 枚'
+ }
+ function giftPanel(){
+  const amount=(id,title,step)=>`<div class="giftAmount">
+   <label for="${id}">${title}</label><div>
+   <button type="button" aria-label="減少${title}" onclick="Rewards.adjust('${id}',-1)">−</button>
+   <input type="number" id="${id}" inputmode="numeric" min="0" step="${step}" value="0" required onfocus="this.select()">
+   <button type="button" aria-label="增加${title}" onclick="Rewards.adjust('${id}',1)">＋</button>
+   </div></div>`
+  return `<details class="parentGift dual"><summary>🎁 家長直接獎勵 · Give a reward</summary>
+   <p id="giftBalance">${balance()}</p>
+   <form onsubmit="return Rewards.give(event)" oninput="get('giftStatus').textContent=''">
+   ${amount('giftApple','🍎 蘋果（每次 1 顆）',1)}
+   ${amount('giftCoin','🪙 金幣（每次 10 枚）',10)}
+   <small>可單獨或一起發放。填 0 表示不發該項。家長獎勵不受每日上限限制，也不占用練習或作業額度。</small>
+   <button class="green" type="submit">發放獎勵</button>
+   <div id="giftStatus" role="status"></div></form></details>`
+ }
+ function adjust(id,delta){
+  const el=get(id)
+  if(delta>0)el.stepUp()
+  else el.stepDown()
+  get('giftStatus').textContent=''
+ }
+ function give(event){
+  event.preventDefault()
+  const form=event.target,status=get('giftStatus')
+  const fruit=get('giftApple').valueAsNumber,coins=get('giftCoin').valueAsNumber
+  if(!form.reportValidity())return false
+  if(!fruit&&!coins){status.textContent='請先選擇獎勵數量。';return false}
+  if(!Number.isSafeInteger(d.fruit+fruit)||!Number.isSafeInteger(d.en.coins+coins)){
+   status.textContent='數量太大，請減少後再試。';return false
+  }
+  const gift=[fruit&&'蘋果 '+fruit+' 顆',coins&&'金幣 '+coins+' 枚'].filter(Boolean).join('、')
+  if(!confirm('確定發放'+gift+'？'))return false
+  d.fruit+=fruit
+  d.en.coins+=coins
+  log('家長直接獎勵 Parent gift',fruit,coins)
+  if(!save()){
+   d.fruit-=fruit
+   d.en.coins-=coins
+   d.rewardDay.log.pop()
+   status.textContent='無法儲存，本次未發放。請檢查瀏覽器儲存空間。'
+   return false
+  }
+  form.reset()
+  get('giftBalance').innerHTML=balance()
+  get('rewardLog').innerHTML=report()
+  status.textContent='✓ 已發放'+gift
+  return false
  }
  function report(){
   const a=ledger(),c=settings(),sum=f=>a.log.reduce((n,r)=>n+f(r),0),n=sum(r=>r.n)
@@ -775,7 +840,7 @@ const Rewards=(()=>{
  }
  function eligible(ok,n,min=0){return n>0&&ok>=0&&ok<=n&&ok*100>=Math.max(settings().accuracy,min)*n}
  function weekend(){return settings().weekend&&[0,6].includes(new Date(day()+'T00:00:00Z').getUTCDay())}
- return {settings,cap,capText,toggle,ledger,log,homework,panel,apply,reset,claim,chests,tasks,growth,cost,meter,eligible,weekend}
+ return {giftPanel,adjust,give,settings,cap,capText,toggle,ledger,log,homework,panel,apply,reset,claim,chests,tasks,growth,cost,meter,eligible,weekend}
 })()
 function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label='',lang='zh',task=-1}={}){
  const c=Rewards.settings(),a=Rewards.ledger(),date=day(),e=d.en
