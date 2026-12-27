@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIYA 的電影院 · V2.10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff7e8;color:#302345;font:600 16px/1.5 system-ui,"Noto Sans TC",sans-serif}main{max-width:1000px;margin:auto;padding:0 22px 40px}button,select,input{font:inherit;color:inherit;border:1px solid #dfd3c3;background:white;padding:10px 15px;border-radius:14px;min-height:44px;max-width:100%}button,select{cursor:pointer}button:hover:enabled{filter:brightness(.97);transform:translateY(-1px)}button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.53;cursor:default}button:focus-visible{outline:3px solid #3089eb}header,.row,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:16px 0}nav{flex-wrap:wrap}header button{background:transparent;border:0;padding:6px}header b{color:#a93339;font-size:19px}small{font-size:13px;color:#74637c}header small{margin-left:8px}h1,h2,p{margin:0}h2{font-size:22px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:.04em;text-shadow:0 4px #a73446,0 6px #64264c;line-height:1.2}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 45% 113%,#a15291,#392961 52%,#171831 94%);height:275px;color:#fff6d7;box-shadow:0 6px #642542}
+.hero svg,.stars{width:100%;height:100%;position:absolute;inset:0}
+.stars{background:radial-gradient(circle,#fff6b5 1px,transparent 2px) 0 0/77px 59px,radial-gradient(circle,#fff9 1px,transparent 1.5px) 15px 18px/47px 71px}
+.hero img{position:absolute;height:118%;right:10%;top:7%;filter:drop-shadow(0 3px 2px #280f37)}
+.title{position:absolute;left:12%;top:23%;text-align:center}
+.title b{letter-spacing:4px;font:800 14px system-ui;color:#ffdb78;display:block;margin-bottom:10px;letter-spacing:3px}
+.title p{margin:15px auto 0;color:#ffe5c3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin:-24px auto 24px;background:white;border-radius:20px;box-shadow:0 4px #e9dac1;width:91%;text-align:center;padding:13px 0;border:1px solid #eedcbc}
+.stats>div+div{border-left:1px solid #ede3dd}.stats b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stats span{font-size:14px;color:#79637b}.stats b:first-letter{color:inherit}
+.coin{display:inline-block;border-radius:50%;background:#ffdc59;border:2px solid #c47c17;box-shadow:inset 0 0 0 2px #fff39d,0 2px #a25610;font:900 13px/17px Arial;color:#b7650e;width:21px;height:21px;vertical-align:2px;text-align:center}
+.playbar{background:#31254a;border-radius:22px;padding:18px;color:white;display:flex;align-items:center;gap:14px}.playbar select{flex:1;min-width:0;background:#493962;color:white;border-color:#74628a}.primary{background:#cb394b;color:white;border:0;box-shadow:0 4px #892336;font-weight:800;padding:12px 22px}.playbar button{background:#ffcf56;color:#382338;box-shadow:0 4px #bf7229}
+#note{text-align:center;margin-top:14px;color:#755364;font-size:14px}
+dialog{color:inherit;border:0;box-shadow:0 14px 40px #100e2844;border-radius:24px;padding:22px;width:min(94%,490px);max-height:90dvh;background:#fffaf1}
+dialog::backdrop{background:#170f2ccc}dialog p,dialog form,.line{margin:14px 0}dialog .row button{flex:1}dialog input{min-width:0;width:100%}dialog label{display:block;margin:10px 0}dialog select{width:100%}.line{border-bottom:1px solid #e7d9d0;padding-bottom:9px;overflow-wrap:anywhere}.line button{flex:none}
+#watch{width:min(96%,820px);background:#211a39;color:white}#screen{min-height:200px;aspect-ratio:16/9;width:100%;background:#0a1230;overflow:hidden;margin:14px auto;border-radius:12px}iframe,canvas{width:100%;height:100%;display:block;border:0}#watch small{color:#ffdb80}#watch button{color:#342449}#clock{font-size:26px;font-variant-numeric:tabular-nums;color:#ffd775}#watch h2{font-size:18px;overflow-wrap:anywhere}#watch .row{flex-wrap:wrap}#watch .row button{flex:auto}
+@media(max-width:720px){main{padding:0 12px 22px}header{padding:8px 0}header b{font-size:15px}header small{display:block;margin:0;font-size:11px}nav{gap:0}header button{font-size:14px}.hero{height:208px;border-radius:19px}.title{left:7%;top:28%}.title b{font-size:10px;letter-spacing:1px}.title p{font-size:12px;margin-top:7px}h1{font-size:6.6vw}.hero img{height:auto;width:42%;right:1%;top:14%}.stats{width:96%;margin-bottom:18px;padding:10px 0}.stats span{font-size:12px}.stats b{font-size:19px}.playbar{flex-wrap:wrap;padding:14px;gap:10px}.playbar button{width:100%}.playbar select{font-size:15px;padding:8px}.row h2{font-size:18px}.row small{font-size:12px}dialog{padding:16px}}
+@media(min-width:480px) and (max-width:720px){.hero img{height:119%;width:auto;right:7%;top:6%}}
+
+#shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:12px 0 18px}
+#shelf button{border:2px solid #eddcca;padding:6px;background:white;text-align:left;overflow-wrap:anywhere}
+#shelf button[aria-pressed=true]{border-color:#cb394b;box-shadow:0 3px #cb394b}
+#shelf img{width:100%;aspect-ratio:16/9;border-radius:10px;display:block;background:#37264a}
+#shelf span{padding:6px;display:block}
+#shelf .preview{display:flex;align-items:center;justify-content:center;font-size:42px;letter-spacing:6px;background:linear-gradient(130deg,#17183b,#6a468a);color:#ffc764;border-radius:10px;min-height:82px}
+textarea{width:100%;border:1px solid #ddcfbc;border-radius:10px;padding:10px;font:inherit;resize:vertical}
+#list input{flex:1}#list img{width:20%;border-radius:8px}#list .line{gap:5px}#list button{padding:6px}
+@media(max-width:600px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#shelf button:only-child{grid-column:1/-1}#shelf span{font-size:14px}}
+#list .line{display:grid;grid-template-columns:18% minmax(0,1fr) 80px auto;align-items:center}
+#list img{width:100%}#list input{padding:6px}#list label{font-size:14px;min-width:0}
+#upload{display:block;margin-top:6px;padding:12px;border:2px dashed #d2b693;border-radius:12px}
+#feedback{overflow-wrap:anywhere;color:#893450}
+@media(max-width:480px){#list .line{grid-template-columns:minmax(0,1fr) 72px auto}#list img{display:none}}
+</style>
+<main>
+<header><button onclick="leaveCinema()">‹ 返回</button><nav><button onclick="historyView()">兌換紀錄</button><button onclick="gate()">家長設定</button></nav></header>
+<div class="hero"><div class="stars"></div>
+<svg viewBox="0 0 960 275" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="a"><stop stop-color="#7e1531"/><stop offset=".4" stop-color="#f34b4e"/><stop offset="1" stop-color="#911a33"/></linearGradient>
+<pattern id="bulbs" width="26" height="16" patternUnits="userSpaceOnUse"><circle cx="13" cy="8" r="6" fill="#ffbb42"/><circle cx="13" cy="8" r="4" fill="#fffad9"/></pattern>
+<g id="curtain" stroke="#761c39" stroke-width="3" fill="url(#a)">
+<path d="M0 0H194Q147 126 46 165L112 275H0Z"/><path d="M0 0H143Q112 118 35 162L71 275H0Z"/><path d="M0 0H84Q80 104 23 162L33 275H0Z"/>
+<path fill="#ffc454" d="M0 147L54 159L47 175L0 166Z"/><path fill="#ffd97b" d="M14 166Q57 195 66 161L76 201L54 202L64 167Q57 203 12 174Z"/></g>
+<g id="star" fill="#ffda75"><path d="M0 -19Q3 -3 14 0Q3 3 0 19Q-3 3 -14 0Q-3 -3 0 -19"/></g>
+<g id="pop" stroke="#672334" stroke-width="3"><path d="M0 0Q-12 -21 3 -26Q0 -42 18 -37Q29 -53 43 -36Q60 -47 63 -27Q82 -23 69 2" fill="#fff2b9"/><path fill="#ffeddb" d="M-6 -9H76L64 73H6Z"/><path fill="#fa4e45" stroke="none" d="M0 -7H13L22 71H12ZM28 -7H42V71H31ZM57 -7H70L59 71H49Z"/></g>
+</defs>
+<path fill="#feae52" opacity=".11" d="M482 275L110 0H367ZM482 275L820 0H730Z"/>
+<rect width="960" height="27" fill="#982335"/><rect width="960" height="16" y="4" fill="url(#bulbs)"/><use href="#curtain"/><use href="#curtain" transform="translate(960 0) scale(-1 1)"/>
+<use href="#star" x="196" y="63"/><use href="#star" x="586" y="132"/><use href="#star" x="457" y="212"/>
+<path d="M0 275V208Q70 181 143 224Q212 195 281 228Q351 206 421 226Q515 203 576 226Q660 188 749 222Q884 177 960 218V275" fill="#cd3147" stroke="#fe7361" stroke-width="5"/>
+<use href="#pop" transform="translate(54 239) rotate(-10)"/><use href="#pop" transform="translate(868 224) rotate(13)"/></svg>
+<img src="miya-wave.webp" alt="MIYA 和史迪奇"><div class="title"><b>★　MIYA CINEMA　★</b><h1>MIYA 的電影院</h1><p>選一部電影，用金幣換票吧！</p></div></div>
+<section class="stats"><div><span>我的金幣</span><b id="money"></b></div><div><span>所選票價</span><b id="wallet"></b></div><div><span>今日還能看</span><b id="left"></b></div></section>
+<div class="row"><h2>我的放映廳</h2><small id="count"></small></div><button hidden id="firstUpload" onclick="gate()">＋ 請家長上傳第一部影片</button><div id="shelf"></div>
+<section class="playbar"><label for="movie">已選影片</label><select id="movie"></select><button id="start" class="primary" onclick="choose()">▶　開啟影片</button></section>
+<div id="note" role="status"></div>
+</main><dialog id="popbox"></dialog><dialog id="watch"><div class="row"><h2 id="nameplate"></h2><b id="clock"></b></div><div id="screen"></div><div id="message" role="status"></div><div class="row"><button id="pause"></button><button onclick="finish('已結束觀看')">回電影院</button></div></dialog>
+<script src="cinema.js?v=210"></script></html>
