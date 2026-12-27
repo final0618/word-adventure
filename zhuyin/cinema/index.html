@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>MIYA 的電影院 · V2.10</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7e8;color:#302345;font:600 16px/1.5 system-ui,"Noto Sans TC",sans-serif}main{max-width:1000px;margin:auto;padding:0 22px 40px}button,select,input{font:inherit;color:inherit;border:1px solid #dfd3c3;background:white;padding:10px 15px;border-radius:14px;min-height:44px;max-width:100%}button,select{cursor:pointer}button:hover:enabled{filter:brightness(.97);transform:translateY(-1px)}button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.53;cursor:default}button:focus-visible{outline:3px solid #3089eb}header,.row,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:16px 0}nav{flex-wrap:wrap}header button{background:transparent;border:0;padding:6px}header b{color:#a93339;font-size:19px}small{font-size:13px;color:#74637c}header small{margin-left:8px}h1,h2,p{margin:0}h2{font-size:22px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:.04em;text-shadow:0 4px #a73446,0 6px #64264c;line-height:1.2}
@@ -29,11 +29,11 @@ dialog::backdrop{background:#170f2ccc}dialog p,dialog form,.line{margin:14px 0}d
 textarea{width:100%;border:1px solid #ddcfbc;border-radius:10px;padding:10px;font:inherit;resize:vertical}
 #list input{flex:1}#list img{width:20%;border-radius:8px}#list .line{gap:5px}#list button{padding:6px}
 @media(max-width:600px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#shelf button:only-child{grid-column:1/-1}#shelf span{font-size:14px}}
-#list .line{display:grid;grid-template-columns:18% minmax(0,1fr) 80px auto;align-items:center}
+#list .line{display:grid;grid-template-columns:18% minmax(100px,1fr) minmax(100px,1fr) 80px auto;align-items:center}
 #list img{width:100%}#list input{padding:6px}#list label{font-size:14px;min-width:0}
 #upload{display:block;margin-top:6px;padding:12px;border:2px dashed #d2b693;border-radius:12px}
 #feedback{overflow-wrap:anywhere;color:#893450}
-@media(max-width:480px){#list .line{grid-template-columns:minmax(0,1fr) 72px auto}#list img{display:none}}
+@media(max-width:480px){#list .line{grid-template-columns:minmax(0,1fr) minmax(90px,1fr) 72px auto}#list img{display:none}}
 </style>
 <main>
 <header><button onclick="leaveCinema()">‹ 返回</button><nav><button onclick="historyView()">兌換紀錄</button><button onclick="gate()">家長設定</button></nav></header>
@@ -54,8 +54,8 @@ textarea{width:100%;border:1px solid #ddcfbc;border-radius:10px;padding:10px;fon
 <use href="#pop" transform="translate(54 239) rotate(-10)"/><use href="#pop" transform="translate(868 224) rotate(13)"/></svg>
 <img src="miya-wave.webp" alt="MIYA 和史迪奇"><div class="title"><b>★　MIYA CINEMA　★</b><h1>MIYA 的電影院</h1><p>選一部電影，用金幣換票吧！</p></div></div>
 <section class="stats"><div><span>我的金幣</span><b id="money"></b></div><div><span>所選票價</span><b id="wallet"></b></div><div><span>今日還能看</span><b id="left"></b></div></section>
-<div class="row"><h2>我的放映廳</h2><small id="count"></small></div><button hidden id="firstUpload" onclick="gate()">＋ 請家長上傳第一部影片</button><div id="shelf"></div>
+<div class="row"><h2>我的放映廳</h2><small id="count"></small></div><button hidden id="firstUpload" onclick="gate()">＋ 請家長新增 YouTube 影片</button><div id="shelf"></div>
 <section class="playbar"><label for="movie">已選影片</label><select id="movie"></select><button id="start" class="primary" onclick="choose()">▶　開啟影片</button></section>
 <div id="note" role="status"></div>
 </main><dialog id="popbox"></dialog><dialog id="watch"><div class="row"><h2 id="nameplate"></h2><b id="clock"></b></div><div id="screen"></div><div id="message" role="status"></div><div class="row"><button id="pause"></button><button onclick="finish('已結束觀看')">回電影院</button></div></dialog>
-<script src="cinema.js?v=210"></script></html>
+<script src="cinema.js?v=212"></script></html>

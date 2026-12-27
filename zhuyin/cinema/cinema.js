@@ -1,10 +1,19 @@
 'use strict'
-const $=id=>document.getElementById(id),box=$('popbox'),watch=$('watch'),key='miya-cinema-v210'
-const cover=film=>film.poster
+const $=id=>document.getElementById(id),box=$('popbox'),watch=$('watch'),key='miya-cinema-youtube-test'
+const cover=film=>film.poster||(film.youtubeId?'https://i.ytimg.com/vi/'+encodeURIComponent(film.youtubeId)+'/hqdefault.jpg':'')
 let host,d
 function startCinema(api){
  host=api
- d={passes:{},used:0,day:'',weekday:30,weekend:60,enabled:true,films:[],newPrice:100,log:[],...api.state,coins:api.coins}
+ d={passes:{},used:0,day:'',weekday:30,weekend:60,enabled:true,films:[],newPrice:100,log:[],initialized:false,...api.state,coins:api.coins}
+ if(!d.initialized){
+  d.initialized=true
+  d.films=[
+   {id:'youtube-AFqRybFCPLg',youtubeId:'AFqRybFCPLg',title:'YouTube 測試影片 1',poster:'https://i.ytimg.com/vi/AFqRybFCPLg/hqdefault.jpg',price:d.newPrice||100},
+   {id:'youtube-kXB-Ibr55LI',youtubeId:'kXB-Ibr55LI',title:'YouTube 測試影片 2',poster:'https://i.ytimg.com/vi/kXB-Ibr55LI/hqdefault.jpg',price:d.newPrice||100},
+   {id:'youtube-Kw3935PH01E',youtubeId:'Kw3935PH01E',title:'YouTube 測試影片 3',poster:'https://i.ytimg.com/vi/Kw3935PH01E/hqdefault.jpg',price:d.newPrice||100}
+  ]
+ }
+ d.films=d.films.filter(v=>v&&youtubeId(v.youtubeId||v.id))
  draw()
  if(api.manage)settings()
 }
@@ -80,54 +89,20 @@ function gate(){
  $('gate').onsubmit=e=>{e.preventDefault();if(host.check($('pin').value))settings();else $('pin').select(),alert('PIN 不正確')}
 }
 
-// Keep large media in IndexedDB and only the catalog and small covers in localStorage.
-function media(mode,operation){
- return new Promise((resolve,reject)=>{
-  const open=indexedDB.open(key+'-media',1)
-  open.onupgradeneeded=()=>open.result.createObjectStore('films')
-  open.onerror=()=>reject(open.error)
-  open.onsuccess=()=>{
-   const db=open.result
-   try{
-    const tx=db.transaction('films',mode)
-    tx.onabort=()=>reject(tx.error)
-    const request=operation(tx.objectStore('films'))
-    tx.oncomplete=()=>resolve(request?.result)
-   }catch(error){reject(error)}
-   finally{db.close()}
-  }
- })
-}
-function inspect(file){
- return new Promise((resolve,reject)=>{
-  const video=document.createElement('video')
-  const url=URL.createObjectURL(file)
-  const timer=setTimeout(()=>done(),15000)
-  function done(poster){
-   clearTimeout(timer)
-   video.onerror=video.onloadeddata=null
-   video.removeAttribute('src')
-   video.load()
-   URL.revokeObjectURL(url)
-   if(poster)resolve(poster)
-   else reject(new Error('無法讀取影片'))
-  }
-  video.muted=true
-  video.playsInline=true
-  video.preload='auto'
-  video.onerror=()=>done()
-  video.onloadeddata=()=>{
-   if(!video.videoWidth||!Number.isFinite(video.duration)||video.duration<=0)return done()
-   const canvas=document.createElement('canvas')
-   canvas.width=320;canvas.height=180
-   const scale=Math.min(320/video.videoWidth,180/video.videoHeight)
-   const w=video.videoWidth*scale,h=video.videoHeight*scale
-   canvas.getContext('2d').drawImage(video,(320-w)/2,(180-h)/2,w,h)
-   done(canvas.toDataURL('image/jpeg',.72))
-  }
-  video.src=url
-  video.play().catch(()=>{})
- })
+function youtubeId(input){
+ const value=(input||'').trim()
+ const direct=/^[A-Za-z0-9_-]{11}$/.exec(value)
+ if(direct)return direct[0]
+ try{
+  const url=new URL(value)
+  const host=url.hostname.toLowerCase().replace(/^www\./,'')
+  if(!['youtube.com','m.youtube.com','youtube-nocookie.com','youtu.be'].includes(host))return ''
+  let id=''
+  if(host==='youtu.be')id=url.pathname.split('/').filter(Boolean)[0]||''
+  else if(url.pathname==='/'||url.pathname.startsWith('/watch'))id=url.searchParams.get('v')||''
+  else id=url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/)?.[1]||''
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?id:''
+ }catch{return ''}
 }
 function settings(){
  let films=d.films.map(v=>({...v}))
@@ -136,22 +111,24 @@ function settings(){
  ${[['weekday','平日上限（分鐘）',0,1440],['weekend','週末上限（分鐘）',0,1440]].map(([id,t,min,max])=>`<label>${t}<input type="number" required min="${min}" max="${max}" value="${d[id]}" id="${id}"></label>`).join('')}
  <small>台灣時間午夜重算。設為 0 當天不開放觀看。今日已看 ${clock(d.used)}。</small>
  <h3>影片與票價</h3>
- <label>新影片預設金幣數<input type="number" inputmode="numeric" required min="1" id="newPrice" value="${d.newPrice||defaultPrice}"></label>
+ <label>新影片預設金幣數<input type="number" inputmode="numeric" required min="1" id="newPrice" value="${d.newPrice||100}"></label>
  <button type="button" id="apply">套用到所有影片</button>
- <label>＋ 上傳影片<input type="file" id="upload" accept="video/*" multiple></label>
- <small>建議使用 MP4（H.264）。影片只儲存在這台裝置的瀏覽器，清除網站資料會移除影片，請保留原檔。</small>
+ <h3>＋ 新增 YouTube 影片</h3>
+ <label>YouTube 網址或影片 ID<input type="text" id="youtubeUrl" placeholder="https://youtu.be/11位影片ID"></label>
+ <label>片名（可留白，自動使用測試名稱）<input type="text" maxlength="100" id="youtubeTitle" placeholder="例如：兒童故事一"></label>
+ <button type="button" id="addYoutube">加入片單</button>
+ <small>支援 youtube.com、youtu.be 與 youtube-nocookie.com；僅接受 YouTube 影片 ID。</small>
  <p id="feedback" role="status"></p><div id="list"></div>
  <small>票價以金幣為單位，至少 1 枚。已兌換的影片仍可免費續播。</small>
  <div class="row">${back}<button class="primary" id="commit">儲存設定</button></div></form>`)
- const pending=new Map(),form=$('settings'),status=$('feedback'),upload=$('upload'),commit=$('commit')
+ const form=$('settings'),status=$('feedback'),commit=$('commit')
  function list(){
-  $('list').innerHTML=films.map((v,i)=>`<div class="line"><img alt="" src="${esc(cover(v))}"><label>片名<input required maxlength="100" aria-label="影片 ${i+1} 名稱" value="${esc(v.title)}"></label><label>金幣<input type="number" inputmode="numeric" required min="1" aria-label="影片 ${i+1} 金幣" value="${v.price??''}"></label><button type="button">移除</button></div>`).join('')
+  $('list').innerHTML=films.map((v,i)=>`<div class="line"><img alt="" src="${esc(cover(v))}"><label>片名<input required maxlength="100" aria-label="影片 ${i+1} 名稱" value="${esc(v.title)}"></label><label>YouTube ID<input readonly aria-label="影片 ${i+1} YouTube ID" value="${esc(v.youtubeId||'')}"></label><label>金幣<input type="number" inputmode="numeric" required min="1" aria-label="影片 ${i+1} 金幣" value="${v.price??''}"></label><button type="button">移除</button></div>`).join('')
   Array.from($('list').children).forEach((row,i)=>{
-   const [title,price]=row.querySelectorAll('input')
+   const inputs=row.querySelectorAll('input'),title=inputs[0],price=inputs[2]
    title.oninput=()=>films[i].title=title.value
    price.oninput=()=>films[i].price=price.valueAsNumber
    row.querySelector('button').onclick=()=>{
-    pending.delete(films[i].id)
     films.splice(i,1);list();status.textContent='已從片單移除，儲存後生效。'
    }
   })
@@ -162,23 +139,16 @@ function settings(){
   for(const film of films)film.price=$('newPrice').valueAsNumber
   list()
  }
- upload.onchange=async()=>{
-  const files=Array.from(upload.files),failed=[]
-  upload.disabled=commit.disabled=true
-  for(const file of files){
-   status.textContent='檢查影片中… '+file.name
-   try{
-    const poster=await inspect(file)
-    if(!form.isConnected||!box.open)return
-    const id='upload-'+crypto.randomUUID()
-    pending.set(id,file)
-    films.unshift({id,poster,title:file.name.replace(/\.[^.]+$/,'').slice(0,100),price:$('newPrice').valueAsNumber})
-    list()
-   }catch{failed.push(file.name)}
-  }
-  status.textContent='已加入 '+(files.length-failed.length)+' 部，請儲存設定。'+(failed.length?'無法播放，請改用 H.264 MP4。'+failed.join('、'):'')
-  upload.value=''
-  upload.disabled=commit.disabled=false
+ $('addYoutube').onclick=()=>{
+  if(!$('newPrice').reportValidity())return
+  const id=youtubeId($('youtubeUrl').value)
+  if(!id){status.textContent='請貼入有效的 YouTube 網址或 11 碼影片 ID。';$('youtubeUrl').select();return}
+  if(films.some(f=>f.youtubeId===id)){status.textContent='這部 YouTube 影片已在片單中。';return}
+  const title=$('youtubeTitle').value.trim()||'YouTube 測試影片 '+(films.length+1)
+  films.unshift({id:'youtube-'+id,youtubeId:id,title,poster:cover({youtubeId:id}),price:$('newPrice').valueAsNumber})
+  $('youtubeUrl').value=$('youtubeTitle').value=''
+  list()
+  status.textContent='已加入片單，請確認後儲存設定。'
  }
  form.onsubmit=async e=>{
   e.preventDefault()
@@ -192,18 +162,12 @@ function settings(){
   controls.forEach(c=>c.disabled=true)
   box.oncancel=e=>e.preventDefault()
   status.textContent='正在儲存影片…'
-  let stored=false
   try{
-   if(pending.size)await media('readwrite',store=>{for(const [id,file] of pending)store.put(file,id)})
-   if(!host.store(next))throw Error()
-   stored=true
+    next.initialized=true
+    if(!host.store(next))throw Error()
    d=next
    box.close();draw('✓ 已儲存家長設定')
-   const ids=removed.map(f=>f.id)
-   if(ids.length)await media('readwrite',store=>ids.forEach(id=>store.delete(id)))
   }catch{
-   if(stored)return draw('片單已更新，部分影片檔案未能清除。')
-   if(pending.size)await media('readwrite',store=>{for(const id of pending.keys())store.delete(id)}).catch(()=>{})
    status.textContent='無法儲存，請檢查瀏覽器儲存空間。'
    status.scrollIntoView({block:'center'})
   }finally{
@@ -212,7 +176,19 @@ function settings(){
   }
  }
 }
-let session=null
+let session=null,ytReady=null
+function youtubeReady(){
+ if(window.YT&&window.YT.Player)return Promise.resolve(window.YT)
+ if(!ytReady){
+  ytReady=new Promise(resolve=>{
+   window.onYouTubeIframeAPIReady=()=>resolve(window.YT)
+   const script=document.createElement('script')
+   script.src='https://www.youtube.com/iframe_api'
+   document.head.append(script)
+  })
+ }
+ return ytReady
+}
 function tick(){
  const s=session
  if(!s||!s.running)return
@@ -220,7 +196,9 @@ function tick(){
  if(elapsed<1)return
  s.since+=elapsed*1000
  const n=Math.min(elapsed,available())
- d.used+=n;d.passes[s.id]=s.video.currentTime;s.spent+=n
+ d.used+=n
+ if(s.video?.getCurrentTime)d.passes[s.id]=Math.max(0,Math.floor(s.video.getCurrentTime()))
+ s.spent+=n
  if(!available()){finish('今天的觀看時間到了，明天見！');return}
  save();update()
 }
@@ -246,15 +224,9 @@ function finish(msg){
  if(!s)return
  if(s.running&&available()){tick();if(!session)return}
  if(s.ended)delete d.passes[s.id]
- else if(!cost(s.id)&&s.video.readyState)d.passes[s.id]=s.video.currentTime
- session=null;clearInterval(s.timer);
- if(s.video){
-  s.abort.abort()
-  s.video.pause()
-  s.video.removeAttribute('src')
-  s.video.load()
-  if(s.url)URL.revokeObjectURL(s.url)
- }
+ else if(!cost(s.id)&&s.video?.getCurrentTime)d.passes[s.id]=Math.max(0,Math.floor(s.video.getCurrentTime()))
+ session=null;clearInterval(s.timer)
+ if(s.video?.destroy)s.video.destroy()
  $('screen').replaceChildren();watch.close()
  if(s.spent||s.ended)save(s.title+' · 已用 '+clock(s.spent))
  else if(!cost(s.id))save()
@@ -264,54 +236,58 @@ watch.oncancel=e=>{e.preventDefault();finish('已結束觀看')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)finish('離開畫面，已停止播放')})
 window.addEventListener('pagehide',()=>finish('已結束觀看'))
 async function play(film){
- if(session||!available()||!d.enabled)return
- const {id,price}=film
- const s=session={id,spent:0,partial:0,title:film.title,running:false}
+ if(session||!available()||!d.enabled||!film.youtubeId)return
+ const {id,price,youtubeId}=film
+ const s=session={id,spent:0,partial:0,title:film.title,running:false,ended:false}
  $('nameplate').textContent=s.title
  watch.showModal();update();s.timer=setInterval(tick,200)
-  const v=s.video=document.createElement('video')
-  s.abort=new AbortController()
-  v.playsInline=true
-  v.disablePictureInPicture=true
-  v.disableRemotePlayback=true
-  v.poster=cover(film)
-  v.style.cssText='width:100%;height:100%;object-fit:contain;display:block;background:black'
-  $('screen').append(v)
-  $('pause').disabled=true
-  $('message').textContent=cost(id)?'正在載入影片，開始播放才扣款…':'正在載入影片，續播不扣款…'
-  const fail=()=>{if(session===s)finish('影片載入失敗，請重新嘗試。')}
-  const resume=()=>v.play().catch(e=>{
-   if(session!==s||e.name==='AbortError')return
-   if(e.name!=='NotAllowedError')return fail()
-   $('message').textContent='請點下方按鈕開始播放'
-   $('pause').textContent='▶ 開始播放'
-  })
-  v.onplaying=()=>{
-   if(session!==s)return
-   if(cost(id)){
-    if(!remaining()||d.coins<price)return finish('無法兌換')
-    d.coins-=price
-    d.passes[id]=0
-    if(!save(film.title+' · 扣款 '+price+' 枚金幣'))return finish('儲存失敗')
-    draw()
+ $('pause').disabled=true
+ $('message').textContent=cost(id)?'正在載入 YouTube，開始播放才扣款…':'正在載入 YouTube，續播不扣款…'
+ try{
+  const YT=await youtubeReady()
+  if(session!==s)return
+  const host=document.createElement('div')
+  $('screen').append(host)
+  s.video=new YT.Player(host,{
+   host:'https://www.youtube-nocookie.com',
+   width:'100%',height:'100%',videoId:youtubeId,
+   playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin,widget_referrer:location.href,iv_load_policy:3},
+   events:{
+    onReady(event){
+     if(session!==s)return
+     if(d.passes[id])event.target.seekTo(d.passes[id],true)
+     $('pause').disabled=false
+     $('message').textContent='請點「繼續播放」開始 YouTube 影片'
+     $('pause').textContent='▶　繼續播放'
+    },
+    onStateChange(event){
+     if(session!==s)return
+     if(event.data===YT.PlayerState.PLAYING){
+      if(cost(id)){
+       if(!remaining()||d.coins<price)return finish('無法兌換')
+       d.coins-=price
+       d.passes[id]=0
+       if(!save(film.title+' · 扣款 '+price+' 枚金幣'))return finish('儲存失敗')
+       draw()
+      }
+      run(true)
+     }else if(event.data===YT.PlayerState.PAUSED){
+      run(false)
+     }else if(event.data===YT.PlayerState.ENDED){
+      s.ended=true
+      finish('影片播放完畢')
+     }
+    },
+    onError(){if(session===s)finish('YouTube 影片無法嵌入或播放。')}
    }
-   run(true)
+  })
+  $('pause').onclick=()=>{
+   if(!s.video)return
+   if(s.video.getPlayerState()===YT.PlayerState.PLAYING)s.video.pauseVideo()
+   else s.video.playVideo()
   }
-  v.onpause=v.onwaiting=()=>{if(session===s)run(false)}
-  v.onended=()=>{if(session===s){s.ended=true;finish('影片播放完畢')}}
-  v.onerror=fail
-  $('pause').onclick=()=>v.paused?resume():v.pause()
-  v.onclick=$('pause').onclick
-  try{
-   const blob=await media('readonly',store=>store.get(id))
-   if(!blob)throw Error()
-   if(session!==s)return
-   s.url=URL.createObjectURL(blob)
-   v.src=s.url
-   if(d.passes[id])v.currentTime=d.passes[id]
-   $('pause').disabled=false
-   resume()
-  }catch{fail()}
-  return
+ }catch{
+  if(session===s)finish('YouTube 播放器載入失敗，請檢查網路或連結。')
+ }
 }
 setInterval(()=>{if(d&&!session&&!box.open&&d.day!==new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}))draw()},30000)
