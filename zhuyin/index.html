@@ -375,7 +375,7 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.11</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.12</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 // Update the release number once in .appVersion above.
@@ -1616,7 +1616,7 @@ function data(){
 const have=i=>d.en.items.includes(i)
 function goals(){
  const a=data(),words=Object.values(d.en.stats).filter(s=>Object.values(s).some(q=>q[1]>0)).length
- return [['連續練習 Streak',Rewards.settings().streak?a.streak:0,7],['國語詞語 Words',d.stars.length,100],['國語詞語 Words',d.stars.length,500],['英文答對 Words correct',words,30],['擊敗鋼圖隊長 Boss wins',a.stories+(d.school?.examPasses||0),1],['擊敗鋼圖隊長 Boss wins',a.stories+(d.school?.examPasses||0),10],['星際夥伴 Friends',limit(),6]]
+ return [['連續練習 Streak',Rewards.settings().streak?a.streak:0,7],['國語詞語 Words',d.stars.length,100],['國語詞語 Words',d.stars.length,500],['英文答對 Words correct',words,30],['擊敗鋼圖艦長 Boss wins',a.stories+(d.school?.examPasses||0),1],['擊敗鋼圖艦長 Boss wins',a.stories+(d.school?.examPasses||0),10],['星際夥伴 Friends',limit(),6]]
 }
 function grant(){
  const streak=data().streak
@@ -2304,16 +2304,16 @@ const ui=s=>{readingObserver.disconnect();show('<section class="box school dual"
 const backBtn=()=>b('‹ 學校同步 School Review','open('+englishActive+')')
 let level,mode,queue=[],step,points,locked,ended,attempt,parts,distance,review,writing
 
-const examTitle='挑戰大魔王鋼圖隊長'
-const captain='<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjcgNjQ3Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icyI+PHN0b3Agc3RvcC1jb2xvcj0iI2E4NGY2MiIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjNTI1NzcyIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iIzc2N2U5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U1ZmFmZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iYiI+PHN0b3Agc3RvcC1jb2xvcj0iIzgyMjUzMyIvPjxzdG9wIG9mZnNldD0iLjE4IiBzdG9wLWNvbG9yPSIjMjYxODFlIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzExMGYxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIzNDA1ZiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGcgc3Ryb2tlPSIjMTQxODI3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBmaWxsPSJ1cmwoI3MpIiBkPSJNNzcgNTE1TDQwIDYwNWwyMCAyOXE3OCAxMyAxMTctMTZsOC05OE0zMDQgNTMzdjc0bDkyIDEyIDQ1LTI5LTM2LTc2TTM0MCAxNzZsNTUgMTA1IDYyIDEwMy00NCAyOS0yNy01MS04OS02MSIvPgo8cGF0aCBmaWxsPSIjMTAxNDFiIiBkPSJNNTggNjM3cTMwLTc0IDUzIDB6bTYzLTNxMTQtNDYgNDItOHptMjExLTI1cTM4LTUzIDcyIDNsLTE4IDEwaC0zOHoiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTMyMSAyODZsNzItMjggMzQgNzItNTAgMzUtNzEtMzV6TTE2NyAzNzBxLTgyIDkyLTEwNyAxNjYgMjcgNDcgMTE2IDI5bDQtMzhxMjQtNTggNzgtNzJsNDQgNDggMSA2MXEzMiAyNiAxMTQtMTEtOC04Ny0xMTEtMTg4ek0xNjYgMzYybC04MiA2NC0xMS0yN3ExMi01MyA0Ny02M2wtMjkgNTMgNzctNDMiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTE2MSAzNjJsOC00NC00NC00OS0yMy0xMDBxMjMtMzQgOTItMjFsMTA1IDJxODIgNyA1OCA4N2wtNDUgNzggMyA1MHEtODYgMjUtMTU0LTMiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDcyODJkIiBkPSJNMTc0IDI2OWwxNSAxMXE3NS0yMSAxMzktNE0yNjAgMjgycTYgNDMtMTQgNzhtLTExLTI1IDUxLTE1TTIwMyAxNjhsNjEgMzYgNDgtMzAiLz4KPHBhdGggZmlsbD0iIzEyMzg1MSIgZD0iTTE2MyAzNTJxNjEgMjIgMTQ5IDFsNSAyMHEtNzkgMjMtMTYwIDB6Ii8+CjxwYXRoIGZpbGw9IiMzMjY1ODQiIHN0cm9rZT0iIzY1OWZiZSIgZD0iTTIyMCAzNTVoMTVsMTkgMjQgMjMtMjVoMTBsLTI0IDM3aC0xM3oiLz4KPHBhdGggZmlsbD0iI2ZmZTI4YiIgc3Ryb2tlPSJub25lIiBkPSJNMzA5IDIwOWwyNCAxMy0yMi01eiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3MpIiBkPSJNMTc0IDE1MVExOTAgODkgMjM2IDc0bC02LTE3cTE5IDE1IDM2IDE1IDMzIDEwIDM2IDUwbDEyIDIyLTIxIDM1cS01OSAyMC0xMTktMjh6Ii8+CjxwYXRoIGZpbGw9IiMzNTQ0NjYiIHN0cm9rZT0ibm9uZSIgZD0iTTIwMSAxMTJsODgtNyA2IDE2cS00NyAyMC04NSAyeiIvPgo8cGF0aCBmaWxsPSIjZWZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yMDQgMTAycTEyIDAgMTkgMTktMTgtMi0xOS0xOXptOTItMi0yIDE4cS0xMS00IDItMTh6TTE5MCAxNDlxNy0yMyA0My0xNWw2Ny01IDUgMTNxLTcxLTUtMTE1IDd6Ii8+CjxwYXRoIGZpbGw9IiM2ZTgyOTciIHN0cm9rZT0iI2I2ZTFlYSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMTkwIDE1MHE1NC05IDExNi03bC0xNSAzNHEtNTQgMTUtMTAxLTI3eiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3MpIiBkPSJNMTg0IDE2NGwtMjgtMzYgNSAzNiAxMyA1ek0zMDUgMTMwbDI3IDIyIDctMjgtMTggOS0xNS0xN3oiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTQ2IDE3OWw3Ni0zcTM1IDYyIDUgMTIzLTUwIDE2LTExMS0xNkw2IDI0NnoiLz4KPHBhdGggZmlsbD0iI2I4OTUzNyIgc3Ryb2tlPSIjZmZlNTgyIiBkPSJNNDkgMTE2UTM1IDY1IDczIDIybDI5IDJxMjggMzUgMTYgOTR6Ii8+CjxwYXRoIGZpbGw9IiNhNjI5MjEiIGQ9Ik02OCAyOGw2LTIyIDI2IDMgMiAyMXoiLz4KPHBhdGggZmlsbD0iIzY4NjAyYyIgc3Ryb2tlPSJub25lIiBkPSJNNTMgMTE2cTktNzIgMzktNzQgMjcgMCAyNCA3NHoiLz4KPHBhdGggZmlsbD0idXJsKCNzKSIgZD0iTTQ4IDE5OHEtMTMtOTUgNDEtODNsMzUgMTQtMTUgMzAgOSAyNC0xOSAzMS0zMy00eiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmOGQ2NzgiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTgyIDk3djU0Ii8+CjxwYXRoIGZpbGw9IiMyYjM0NGYiIHN0cm9rZT0iI2FhYzVkOSIgZD0iTTU0IDE1NHEyOC0zNyA1OCAyN2wtMTMgMTItMjQtMjEgMTAgMzctMjMtNnpNNDAzIDM0NmwxNiAzMC0yMSAxMiAxMyAxOSA0MS0yMy0xNi0yNyAxIDE3LTEyIDZ6Ii8+CjwvZz48L3N2Zz4K" alt="鋼圖隊長">'
-const examGate=()=>b(captain+'<span>挑戰大魔王<br>鋼圖隊長<strong>'+(examRewardsLeft()?'最高 🍎 × 5':'練習模式')+'</strong></span>','examInfo()','examGate')
+const examTitle='挑戰大魔王鋼圖艦長'
+const captain='<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjcgNjQ3Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icyI+PHN0b3Agc3RvcC1jb2xvcj0iI2E4NGY2MiIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjNTI1NzcyIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iIzc2N2U5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U1ZmFmZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iYiI+PHN0b3Agc3RvcC1jb2xvcj0iIzgyMjUzMyIvPjxzdG9wIG9mZnNldD0iLjE4IiBzdG9wLWNvbG9yPSIjMjYxODFlIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzExMGYxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIzNDA1ZiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGcgc3Ryb2tlPSIjMTQxODI3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBmaWxsPSJ1cmwoI3MpIiBkPSJNNzcgNTE1TDQwIDYwNWwyMCAyOXE3OCAxMyAxMTctMTZsOC05OE0zMDQgNTMzdjc0bDkyIDEyIDQ1LTI5LTM2LTc2TTM0MCAxNzZsNTUgMTA1IDYyIDEwMy00NCAyOS0yNy01MS04OS02MSIvPgo8cGF0aCBmaWxsPSIjMTAxNDFiIiBkPSJNNTggNjM3cTMwLTc0IDUzIDB6bTYzLTNxMTQtNDYgNDItOHptMjExLTI1cTM4LTUzIDcyIDNsLTE4IDEwaC0zOHoiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTMyMSAyODZsNzItMjggMzQgNzItNTAgMzUtNzEtMzV6TTE2NyAzNzBxLTgyIDkyLTEwNyAxNjYgMjcgNDcgMTE2IDI5bDQtMzhxMjQtNTggNzgtNzJsNDQgNDggMSA2MXEzMiAyNiAxMTQtMTEtOC04Ny0xMTEtMTg4ek0xNjYgMzYybC04MiA2NC0xMS0yN3ExMi01MyA0Ny02M2wtMjkgNTMgNzctNDMiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTE2MSAzNjJsOC00NC00NC00OS0yMy0xMDBxMjMtMzQgOTItMjFsMTA1IDJxODIgNyA1OCA4N2wtNDUgNzggMyA1MHEtODYgMjUtMTU0LTMiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDcyODJkIiBkPSJNMTc0IDI2OWwxNSAxMXE3NS0yMSAxMzktNE0yNjAgMjgycTYgNDMtMTQgNzhtLTExLTI1IDUxLTE1TTIwMyAxNjhsNjEgMzYgNDgtMzAiLz4KPHBhdGggZmlsbD0iIzEyMzg1MSIgZD0iTTE2MyAzNTJxNjEgMjIgMTQ5IDFsNSAyMHEtNzkgMjMtMTYwIDB6Ii8+CjxwYXRoIGZpbGw9IiMzMjY1ODQiIHN0cm9rZT0iIzY1OWZiZSIgZD0iTTIyMCAzNTVoMTVsMTkgMjQgMjMtMjVoMTBsLTI0IDM3aC0xM3oiLz4KPHBhdGggZmlsbD0iI2ZmZTI4YiIgc3Ryb2tlPSJub25lIiBkPSJNMzA5IDIwOWwyNCAxMy0yMi01eiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3MpIiBkPSJNMTc0IDE1MVExOTAgODkgMjM2IDc0bC02LTE3cTE5IDE1IDM2IDE1IDMzIDEwIDM2IDUwbDEyIDIyLTIxIDM1cS01OSAyMC0xMTktMjh6Ii8+CjxwYXRoIGZpbGw9IiMzNTQ0NjYiIHN0cm9rZT0ibm9uZSIgZD0iTTIwMSAxMTJsODgtNyA2IDE2cS00NyAyMC04NSAyeiIvPgo8cGF0aCBmaWxsPSIjZWZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yMDQgMTAycTEyIDAgMTkgMTktMTgtMi0xOS0xOXptOTItMi0yIDE4cS0xMS00IDItMTh6TTE5MCAxNDlxNy0yMyA0My0xNWw2Ny01IDUgMTNxLTcxLTUtMTE1IDd6Ii8+CjxwYXRoIGZpbGw9IiM2ZTgyOTciIHN0cm9rZT0iI2I2ZTFlYSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMTkwIDE1MHE1NC05IDExNi03bC0xNSAzNHEtNTQgMTUtMTAxLTI3eiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3MpIiBkPSJNMTg0IDE2NGwtMjgtMzYgNSAzNiAxMyA1ek0zMDUgMTMwbDI3IDIyIDctMjgtMTggOS0xNS0xN3oiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTQ2IDE3OWw3Ni0zcTM1IDYyIDUgMTIzLTUwIDE2LTExMS0xNkw2IDI0NnoiLz4KPHBhdGggZmlsbD0iI2I4OTUzNyIgc3Ryb2tlPSIjZmZlNTgyIiBkPSJNNDkgMTE2UTM1IDY1IDczIDIybDI5IDJxMjggMzUgMTYgOTR6Ii8+CjxwYXRoIGZpbGw9IiNhNjI5MjEiIGQ9Ik02OCAyOGw2LTIyIDI2IDMgMiAyMXoiLz4KPHBhdGggZmlsbD0iIzY4NjAyYyIgc3Ryb2tlPSJub25lIiBkPSJNNTMgMTE2cTktNzIgMzktNzQgMjcgMCAyNCA3NHoiLz4KPHBhdGggZmlsbD0idXJsKCNzKSIgZD0iTTQ4IDE5OHEtMTMtOTUgNDEtODNsMzUgMTQtMTUgMzAgOSAyNC0xOSAzMS0zMy00eiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmOGQ2NzgiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTgyIDk3djU0Ii8+CjxwYXRoIGZpbGw9IiMyYjM0NGYiIHN0cm9rZT0iI2FhYzVkOSIgZD0iTTU0IDE1NHEyOC0zNyA1OCAyN2wtMTMgMTItMjQtMjEgMTAgMzctMjMtNnpNNDAzIDM0NmwxNiAzMC0yMSAxMiAxMyAxOSA0MS0yMy0xNi0yNyAxIDE3LTEyIDZ6Ii8+CjwvZz48L3N2Zz4K" alt="鋼圖艦長">'
+const examGate=()=>b(captain+'<span>挑戰大魔王<br>鋼圖艦長<br><small lang="en">（Captain Gantu）</small><strong>'+(examRewardsLeft()?'最高 🍎 × 5':'練習模式')+'</strong></span>','examInfo()','examGate')
 const prize=score=>score>=90?5:score>=80?3:score>=60?1:0
 let examAnswers=null,combo=0,bestCombo=0
 function examInfo(){
  englishActive=false
  const last=state().examLast,left=examRewardsLeft()
- ui(backBtn()+'<div class="battle">'+captain+'<div>挑戰大魔王<br>鋼圖隊長<strong>🍎 × 5</strong></div></div>'+
- '<p>國語第 1～6 課 · 20 題<br>每題 5 分，只選一次<br>答對 12 題擊敗隊長！</p>'+
+ ui(backBtn()+'<div class="battle">'+captain+'<div>挑戰大魔王<br>鋼圖艦長<br><small lang="en">（Captain Gantu）</small><strong>🍎 × 5</strong></div></div>'+
+ '<p>國語第 1～6 課 · 20 題<br>每題 5 分，只選一次<br>答對 12 題擊敗艦長！</p>'+
  [[90,100],[80,89],[60,79],[0,59]].map(([lo,hi])=>'<div class="tier '+(lo===90?'top':'')+'"><span>'+lo+'～'+hi+' 分</span><span>'+('🍎'.repeat(prize(lo))||'0 顆')+'</span></div>').join('')+
  '<p>'+(!left?'已達獎勵上限，本次只記錄成績。':left===Infinity?'獎勵無上限':'今天還能領 '+left+' 次獎勵。')+'</p>'+
  b('開始挑戰','examStart()','green')+(last?'<p>上次 '+last.score+' 分 · 最高 '+state().examBest+' 分</p>':''))
@@ -2332,7 +2332,7 @@ function examHud(){
  const earned=prize(points*5),left=queue.length-examAnswers.length
  const target=!examRewardsLeft()?'練習模式':'🍎 × '+earned+(!goal?' 達成！':goal-points<=left?'<br>再對 '+(goal-points)+' 題 → × '+prize(goal*5):'')
  return '<div id="examHud"><b>'+(step<6?'1 · 注音':step<12?'2 · 填空':'3 · 課文記憶')+'　'+points*5+' 分　🔥 '+combo+'</b>'+
- '<div class="battle '+(hp?'':'won')+'">'+captain+'<div>'+(hp?'隊長 HP '+hp+' / 12':'擊敗隊長！')+
+ '<div class="battle '+(hp?'':'won')+'">'+captain+'<div>'+(hp?'艦長 HP '+hp+' / 12':'擊敗艦長！')+
  '<meter min="0" max="12" value="'+hp+'"></meter><strong>'+target+'</strong></div></div></div>'
 }
 function examRewardsLeft(){
@@ -2361,7 +2361,7 @@ function submitExam(){
  Rewards.log(examTitle+' · '+score+' 分',paid,0,'zh',points,20)
  const notice=paid?'🍎 +'+paid+' 顆':reward?'已達獎勵上限，本次只記錄成績。':'未滿 60 分，再試一次！'
  const corrections=errors.map(q=>'<div class="pass">第 '+q.l+' 課 · '+q.p.replace('＿','（　）')+'<br>你的答案：'+answers[queue.indexOf(q)]+'<br>正確答案：'+q.a+'</div>').join('')
- ui(backBtn()+'<div class="battle">'+captain+'<div>'+(reward?'擊敗隊長！':'再接再厲！')+'<strong>'+score+' 分</strong></div></div><div class="battlePay" role="status">'+(paid?'<b>'+'🍎'.repeat(paid)+'</b>獲得 '+paid+' 顆蘋果！':notice)+'</div><p>答對 '+points+' / 20 題 · 最高連擊 '+bestCombo+'</p>'+
+ ui(backBtn()+'<div class="battle">'+captain+'<div>'+(reward?'擊敗艦長！':'再接再厲！')+'<strong>'+score+' 分</strong></div></div><div class="battlePay" role="status">'+(paid?'<b>'+'🍎'.repeat(paid)+'</b>獲得 '+paid+' 顆蘋果！':notice)+'</div><p>答對 '+points+' / 20 題 · 最高連擊 '+bestCombo+'</p>'+
  b('再挑戰','examInfo()','green')+(errors.length?'<h3>錯題 '+errors.length+' 題</h3>'+corrections:'<p>全部答對！</p>'))
  readAlong()
 }
@@ -2393,7 +2393,7 @@ function open(en){
  <details open><summary>今日任務 · Daily ${s.tasks.length}/4</summary><div class="schoolTiles">${['生字 Characters','閱讀 Stories','單字 Words','英文練習 Practice'].map((t,i)=>b((s.tasks.includes(i)?'✓ ':'')+t,'daily('+i+')',s.tasks.includes(i)?'mint':'')).join('')}</div><small>首答目標 ${Rewards.settings().accuracy}% · First try</small><div id="chestSlot">${Rewards.chests()}</div></details>
  ${en?'':examGate()}
  ${en?section('感官冒險島 · Feeling Fun',16,24):section('課文與生字 · Lessons',0,6)+section('閱讀故事屋 · Stories',7,11)+section('兒歌遊樂園 · Rhymes',12,14)}
- ${section('甘圖艦長 · Captain Gantu',en?25:15,en?25:15)}
+ ${section('鋼圖艦長 · Captain Gantu',en?25:15,en?25:15)}
  <details><summary>小屋收藏 · Rewards ${gifts.filter((_,i)=>d.en.items.includes(i+92)).length}/10</summary>${gifts.map((g,i)=>'<p>'+(d.en.items.includes(i+92)?'✓ ':'🔒 ')+g+' · '+(i===0?'生字 0–6':i===1?'擁抱 ①–④':i===5?'Vocabulary → Touch & Feel':names(goals[i][0]))+'</p>').join('')}</details>`)
  if(!en){
   app.querySelector('.school').classList.add('scRead')
@@ -2580,7 +2580,7 @@ function valid(s){
 function journal(){try{return JSON.parse(localStorage.getItem(key+'.schoolWriting'))||[]}catch{return []}}
 function report(){
  const s=state()
- return '<details><summary>學校同步 · School Review '+s.done.length+'/26</summary>'+(s.examLast?'<p>挑戰大魔王鋼圖隊長 · '+escapeHTML(s.examLast.date)+' · '+Number(s.examLast.score)+' 分 · 🍎 +'+Number(s.examLast.paid)+' · 最高 '+Number(s.examBest)+' 分</p>':'')+'<p>練習 Rounds '+s.rounds+' · 錯題 Review '+s.miss.length+'</p>'+s.done.filter(i=>titles[i]).map(i=>escapeHTML(names(i))).join(' / ')+'<h3>作文 · Writing (本機最近 50 篇 · Local)</h3>'+journal().map(([date,t])=>'<p>'+escapeHTML(date)+'<br>'+escapeHTML(t)+'</p>').join('')+'</details>'
+ return '<details><summary>學校同步 · School Review '+s.done.length+'/26</summary>'+(s.examLast?'<p>挑戰大魔王鋼圖艦長 · '+escapeHTML(s.examLast.date)+' · '+Number(s.examLast.score)+' 分 · 🍎 +'+Number(s.examLast.paid)+' · 最高 '+Number(s.examBest)+' 分</p>':'')+'<p>練習 Rounds '+s.rounds+' · 錯題 Review '+s.miss.length+'</p>'+s.done.filter(i=>titles[i]).map(i=>escapeHTML(names(i))).join(' / ')+'<h3>作文 · Writing (本機最近 50 篇 · Local)</h3>'+journal().map(([date,t])=>'<p>'+escapeHTML(date)+'<br>'+escapeHTML(t)+'</p>').join('')+'</details>'
 }
 return {examGate,examInfo,examStart,gate,open,report,lesson,valid,completeTask,daily,start,retry,listen,pad,part,reset,write,next,verify:()=>finish(true),finish,
  word:i=>englishActive?EN.speak(vocab[i][0]+'. '+vocab[i][3]):say(zh[level][2][i][2]),
