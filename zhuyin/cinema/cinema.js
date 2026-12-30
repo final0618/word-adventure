@@ -84,9 +84,9 @@ function choose(){
 function modal(html){box.innerHTML=html;if(!box.open)box.showModal()}
 const back='<button type="button" onclick="box.close()">返回</button>'
 function historyView(){modal('<div class="row"><h2>兌換與觀看紀錄</h2>'+back+'</div>'+(d.log.map(([t,s])=>'<p class="line"><span><small>'+t+'</small><br>'+esc(s)+'</span></p>').join('')||'<p>還沒有紀錄</p>'))}
-function gate(){
- modal('<h2>家長設定</h2><form id="gate"><label>輸入家長 PIN<input inputmode="numeric" type="password" required maxlength="4" id="pin"></label><div class="row">'+back+'<button class="primary">進入</button></div></form>')
- $('gate').onsubmit=e=>{e.preventDefault();if(host.check($('pin').value))settings();else $('pin').select(),alert('PIN 不正確')}
+function gate(destination='settings'){
+ modal('<h2>'+(destination==='search'?'家長找影片':'家長設定')+'</h2><form id="gate"><label>輸入家長 PIN<input inputmode="numeric" type="password" required maxlength="4" id="pin"></label><div class="row">'+back+'<button class="primary">進入</button></div></form>')
+ $('gate').onsubmit=e=>{e.preventDefault();if(host.check($('pin').value))destination==='search'?parentSearch():settings();else $('pin').select(),alert('PIN 不正確')}
 }
 
 function youtubeId(input){
@@ -103,6 +103,34 @@ function youtubeId(input){
   else id=url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/)?.[1]||''
   return /^[A-Za-z0-9_-]{11}$/.test(id)?id:''
  }catch{return ''}
+}
+function parentSearch(){
+ modal('<div class="row"><h2>家長找影片</h2>'+back+'</div><iframe id="parentSearchFrame" title="家長找影片" src="search-preview.html?v=214"></iframe>')
+ const frame=$('parentSearchFrame')
+ frame.onload=()=>{
+  if(box.open&&frame.isConnected)frame.contentWindow.startParentSearch({youtubeId,add:addParentFilm})
+ }
+}
+function addParentFilm(input,title){
+ const id=youtubeId(input)
+ if(!id)return '請貼入有效的 YouTube 網址或 11 碼影片 ID。'
+ if(d.films.some(f=>f.youtubeId===id))return '這部影片已在電影院片單中。'
+ if(!validPrice(d.newPrice))return '預設票價無效，請先到家長設定確認。'
+ const name=title.trim()
+ if(name.length>100)return '片名不能超過 100 個字。'
+ const film={id:'youtube-'+id,youtubeId:id,title:name||'YouTube 影片 '+id,poster:cover({youtubeId:id}),price:d.newPrice}
+ const next={...d,films:[film,...d.films]}
+ try{
+  if(!host.store(next))throw Error('store failed')
+ }catch{
+  return '無法儲存影片，請檢查瀏覽器儲存空間。'
+ }
+ d=next
+ box.close()
+ draw('✓ 已加入電影院片單，請選擇影片兌換觀看。')
+ $('movie').value=film.id
+ highlight()
+ return ''
 }
 function settings(){
  let films=d.films.map(v=>({...v}))

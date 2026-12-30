@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家長找影片 · MIYA CINEMA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff7e8;color:#302345;font:600 16px/1.5 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:23px;color:#a93339}
+h2{font-size:19px}
+input,button{font:inherit;border:1px solid #d7c8b4;border-radius:12px;min-height:46px;padding:9px 12px}
+input{width:100%;background:#fff}
+button{cursor:pointer;background:#fff;font-weight:800;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #3089eb}
+button.primary{background:#cb394b;color:#fff;border:0;box-shadow:0 4px #892336}
+.notice{padding:12px;border-radius:14px;background:#fff0c8;border:1px solid #e8c873}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.category{min-height:70px;font-size:17px}
+.search{display:flex;gap:8px;margin:12px 0 20px}
+.search input{flex:1;min-width:0}
+.card{background:white;border:1px solid #e5d7c4;border-radius:18px;padding:16px}
+label{display:block;margin:12px 0 4px}
+#poster{display:block;width:min(100%,360px);aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:12px 0;background:#171831}
+#status{min-height:24px;margin-top:12px;color:#893450;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:520px){.categories{grid-template-columns:repeat(2,1fr)}.search{flex-wrap:wrap}.search input{flex-basis:100%}}
+</style>
+<main>
+<p id="locked" class="notice">請從電影院的「家長找影片」輸入 PIN 後進入。</p>
+<div id="content" hidden>
+ <p class="notice">請家長找好影片並貼上網址。加入片單不扣金幣，孩子在電影院播放時才兌換。</p>
+ <h2>1. 到 YouTube 找影片</h2>
+ <div class="categories" aria-label="搜尋類型">
+  <button type="button" class="category" data-search="兒童故事">📖<br>故事</button>
+  <button type="button" class="category" data-search="兒童兒歌">🎵<br>兒歌</button>
+  <button type="button" class="category" data-search="兒童動畫">🎨<br>動畫</button>
+  <button type="button" class="category" data-search="兒童科學">🔬<br>科學</button>
+ </div>
+ <form id="search" class="search">
+  <input id="query" type="search" aria-label="搜尋影片" placeholder="例如：小紅帽、恐龍、英文兒歌">
+  <button type="submit">🔍 到 YouTube 搜尋</button>
+ </form>
+ <form id="add" class="card">
+  <h2>2. 貼上影片並加入片單</h2>
+  <label for="url">YouTube 網址或影片 ID</label>
+  <input id="url" type="text" required placeholder="貼上影片網址" autocomplete="off">
+  <img id="poster" alt="影片縮圖" hidden>
+  <label for="title">片名（選填）</label>
+  <input id="title" type="text" maxlength="100" placeholder="例如：小紅帽的故事">
+  <p>票價使用家長設定的預設金幣數。</p>
+  <button class="primary" type="submit">＋ 加入電影院</button>
+  <p id="status" role="status"></p>
+ </form>
+</div>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+let api
+function startParentSearch(parentApi){
+ api=parentApi
+ $('locked').hidden=true
+ $('content').hidden=false
+}
+function openSearch(query){
+ const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query)
+ window.open(url,'_blank','noopener')
+ $('status').textContent='請在 YouTube 複製影片網址，回到此處貼上。'
+}
+document.querySelectorAll('.category').forEach(button=>{
+ button.onclick=()=>openSearch(button.dataset.search)
+})
+$('search').onsubmit=e=>{
+ e.preventDefault()
+ openSearch($('query').value.trim())
+}
+$('url').oninput=()=>{
+ const id=api.youtubeId($('url').value)
+ $('poster').hidden=!id
+ if(id)$('poster').src='https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg'
+ else $('poster').removeAttribute('src')
+ $('status').textContent=''
+}
+$('add').onsubmit=e=>{
+ e.preventDefault()
+ $('status').textContent=api.add($('url').value,$('title').value)
+}
+</script>
+</html>

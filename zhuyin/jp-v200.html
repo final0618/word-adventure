@@ -87,7 +87,13 @@ body:has(dialog[open]) #tram,body:has(dialog[open]) .flake,.still #tram,.still .
  #speech .actions{gap:4px}
  #speech button{padding:7px 9px}
 }
-#speech [hidden]{display:none}</style>
+#speech [hidden]{display:none}
+@media(pointer:coarse){
+ button:not(.spot){min-height:44px;touch-action:manipulation}
+ #motion{width:44px;height:44px}
+}
+@media(pointer:coarse) and (min-width:600px){canvas{width:min(340px,100%,42dvh)}}
+</style>
 <main><div class="hero">
 <svg viewBox="0 0 1080 290" xmlns="http://www.w3.org/2000/svg" aria-label="櫻花盛開的富士山小鎮，紅色電車駛過和菓子店">
 <defs>
