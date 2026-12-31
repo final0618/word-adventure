@@ -408,7 +408,29 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.30</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<style>
+#daily{background:#fffdf9;color:#263555;width:min(420px,94vw);border:0;border-radius:28px;padding:23px;box-shadow:0 20px 80px #14204e40;text-align:center;font:600 17px system-ui}
+#daily::backdrop{background:#19234575;backdrop-filter:blur(3px)}
+#daily h2{margin:6px 0 16px;font-size:25px}#daily section{padding:16px;margin:14px 0;border-radius:18px;background:#fff3d7;text-align:left}
+#daily section+section{background:#ffeded}#daily b{float:right}#daily small{color:#665365;font-size:15px}
+#daily progress{width:100%;height:14px;border:none;border-radius:12px;overflow:hidden;display:block;margin:12px 0;appearance:none}
+#daily progress::-webkit-progress-bar{background:#fff}#daily progress::-webkit-progress-value{background:#f3ab23;border-radius:12px}#daily section+section progress::-webkit-progress-value{background:#f27579}
+#daily form button{background:#435fc1;color:white;width:100%;margin-top:16px}#daily #closeD{float:right;padding:4px 10px;min-height:40px}
+#daily p{font-size:16px;margin:8px 0}#daily details{text-align:left;font-size:15px}#daily summary{cursor:pointer}
+#daily{margin:auto;max-height:90vh;overflow:auto}
+#daily summary{cursor:pointer}
+#daily #closeD{width:44px;height:44px}
+header #scoreFace{cursor:pointer;min-width:44px;min-height:44px;flex:none;padding:0;box-shadow:none}
+@media(max-width:600px){
+ header{flex-wrap:wrap;justify-content:center;gap:6px}
+ header>.row{width:100%;justify-content:space-evenly;flex-wrap:nowrap;gap:5px}
+ header .brand{font-size:16px}
+ header .row:last-child button{padding:4px 9px;min-width:44px;white-space:nowrap}
+ header .row:last-child button span[lang=en]{display:none}
+}
+</style>
+<dialog id="daily" aria-labelledby="scoreTitle"></dialog>
+<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.31</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script src="boutique.js?v=3.10"></script>
 <script>
@@ -605,7 +627,7 @@ function subjectTabs(english,inClub=false,jp=false){
 }
 function hero(english,action,label,description){
  const landscape=english?islandScene:forestScene
- return subjectTabs(english)+Fest.banner()+Rewards.progress()+`<div class="hero ${english?'island':'forest'}">${landscape}<span class="miya${english?' bunnyOfficer':''}" role="img" aria-label="${english?'兔耳小警察 MIYA · Officer MIYA':'MIYA'}"></span><div class="copy"><h1>和 <em>MIYA</em> 一起<br>${english?'探索英文島！':'收集詞語星星！'}<span lang="en">${english?'Explore English Island with MIYA!':'Collect word stars with MIYA!'}</span></h1><p>${description}</p><button class="green" onclick="${action}">${label}</button>${shortcut()}</div></div>`+School.gate(english)
+ return subjectTabs(english)+Fest.banner()+`<div class="hero ${english?'island':'forest'}">${landscape}<span class="miya${english?' bunnyOfficer':''}" role="img" aria-label="${english?'兔耳小警察 MIYA · Officer MIYA':'MIYA'}"></span><div class="copy"><h1>和 <em>MIYA</em> 一起<br>${english?'探索英文島！':'收集詞語星星！'}<span lang="en">${english?'Explore English Island with MIYA!':'Collect word stars with MIYA!'}</span></h1><p>${description}</p><button class="green" onclick="${action}">${label}</button>${shortcut()}</div></div>`+School.gate(english)
 }
 function missionCard(action,artwork,chapter,title,progress,total){
  return `<button class="card" onclick="${action}">${artwork}<div class="info"><small>${chapter}</small><div class="row"><span style="font-size:25px">${title}</span><strong>★ ${progress} / ${total}</strong></div>${bar(progress,total)}</div></button>`
@@ -957,23 +979,33 @@ const Rewards=(()=>{
  }
  function progress(){
   const a=ledger(),t=totals(),cfg=settings(),m=factor()
-  const describe=(k,s)=>s+' '+t[k]+' / '+capText(k,cfg)
-  const row=(k,s)=>'<p>'+describe(k,s)+(Number.isFinite(cap(k))?' · 還可領 '+Math.max(0,cap(k)-t[k])+bar(Math.min(t[k],cap(k)),cap(k)||1):'')+'</p>'
-  const days=d.studyCycle?.days||0
-  return '<details class="box left" id="rewardProgress" data-date="'+day()+'"><summary>🎁 今日獎勵 '+(m===2?'×2 ':'')+describe('coins','🪙')+'　'+describe('fruit','🍎')+'</summary>'+
-   row('coins','🪙')+row('fruit','🍎')+'學習回合 '+today()+' / '+capText('day',cfg)+
-   (t.coins>=cap('coins')&&t.fruit>=cap('fruit')?'<p>🎉 MIYA 今天超棒！今日獎勵已領滿。</p>':'')+
+  const rounds=a.log.filter(r=>r.lang||r.n>0)
+  const graded=rounds.filter(r=>r.n>0)
+  const correct=graded.reduce((sum,r)=>sum+Number(r.ok),0)
+  const count=graded.reduce((sum,r)=>sum+Number(r.n),0)
+  const row=(k,name,unit)=>{
+   const max=cap(k),limited=Number.isFinite(max)
+   const status=!limited?'今日無上限':t[k]>=max?'✓ 今天已領滿':'還可領 '+(max-t[k])+unit
+   return '<section><b>'+t[k]+' / '+capText(k,cfg)+'</b>'+name+
+    (limited?'<progress aria-label="'+name+'" max="'+Math.max(1,max)+'" value="'+Math.min(t[k],max)+'"></progress>':'<br>')+
+    '<small>'+status+'</small></section>'
+  }
+  const days=d.studyCycle?.days||0,dlg=get('daily')
+  dlg.dataset.date=day()
+  dlg.innerHTML='<button id="closeD" aria-label="關閉" onclick="get(&quot;daily&quot;).close()">✕</button><h2 id="scoreTitle">今日成績</h2>'+
+   '<p>完成 '+rounds.length+' 回練習'+(count?' · 答對 '+correct+' / '+count+' 題':'')+'</p>'+
+   (count?'<strong>正確率 '+Math.round(correct*100/count)+'%</strong>':'<small>今天還沒有計分題目</small>')+
+   (rounds.length>graded.length?'<br><small>正確率只計算有評分的題目</small>':'')+
+   (m===2?'<p>✨ 雙倍獎勵進行中</p>':'')+row('coins','🪙 金幣',' 枚金幣')+row('fruit','🍎 蘋果',' 顆蘋果')+
+   '<details><summary>學習回合與挑戰</summary><p>已領獎回合 '+today()+' / '+capText('day',cfg)+'</p>'+
    (cfg.streak?'<p>🔥 每天練習 3 回 · 今天 '+Math.min(a.training||0,3)+'/3 · 累計連續 '+(days&&Date.parse(a.date)-Date.parse(d.studyCycle.date)<=86400000?days:0)+' 天</p>':'')+
    (cfg.challenges?missions.map(([name,f,c],i)=>'<div>'+(a.missions?.includes(i)?'✅':'○')+' '+name+'　🍎 '+f*m+' 🪙 '+c*m+'</div>').join(''):'')+
-   '<small>練習、作業、寶箱與挑戰共用每日額度。家長直接獎勵與生日禮物另計。</small></details>'
+   '<small>練習、作業、寶箱與挑戰共用每日額度。家長直接獎勵與生日禮物另計。</small></details><form method="dialog"><button>繼續學習</button></form>'
+  if(!dlg.open)dlg.showModal()
  }
  function rollover(){
-  const el=get('rewardProgress')
-  if(el&&el.dataset.date!==day()){
-   const open=el.open
-   el.outerHTML=progress()
-   get('rewardProgress').open=open
-  }
+  const dlg=get('daily')
+  if(dlg.open&&dlg.dataset.date!==day())progress()
  }
  setInterval(rollover,15000)
  document.addEventListener('visibilitychange',rollover)
