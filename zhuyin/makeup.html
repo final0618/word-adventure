@@ -66,16 +66,17 @@ figure{position:relative}
 #tabs{grid-template-columns:repeat(4,1fr)}
 #goods{max-height:min(40dvh,360px);overflow:auto;overscroll-behavior:contain;background:#f9e6e7;border-radius:16px;padding:8px}
 #shelf button{justify-content:center;flex-wrap:wrap;padding:4px;font-size:16px}
-#goods button{flex-direction:column;min-height:76px;font-size:15px}
+#goods button{flex-flow:column nowrap;min-width:0;min-height:76px;font-size:15px;gap:4px}
+#goods strong{white-space:nowrap;flex:none;font-size:17px;line-height:1.25}
 #offer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
 #offer button{background:#a82b60;color:white;min-width:80px}
 #goods article{grid-column:1/-1;padding:8px;background:white;border-radius:13px;font-size:15px}
 #special input{width:90px;vertical-align:middle;height:40px}
-rt{font:11px system-ui} #goods rt{font-size:10px} #goods span{line-height:1.25} #offer{font-size:15px}
+rt{font:11px system-ui} #goods span{max-width:100%;overflow-wrap:anywhere;line-height:1.25} #offer{font-size:15px}
 @media(min-width:740px) and (orientation:portrait){
  section:has(#shelf:not([hidden])){display:block;height:395px}
  #tabs{grid-template-columns:repeat(7,1fr)}
- #goods{grid-template-columns:repeat(5,1fr);max-height:201px}
+ #goods{grid-template-columns:repeat(5,minmax(0,1fr));max-height:201px}
  #goods article{grid-column:span 2}
  #special{padding:0}
 }
@@ -161,7 +162,7 @@ function shelf(){
   if(selected&&!catalog[selected]){
    const item=outfit()[slot(selected)]
    special.hidden=finished||item?.fx!==selected
-   special.innerHTML=ruby(beautyGoods[selected].name)+' <button id="off">'+ruby('取下')+'</button>'
+   special.innerHTML=beautyGoods[selected].name+' <button id="off">'+ruby('取下')+'</button>'
    $('#off').onclick=()=>{commit({t:10,slot:slot(selected)});selected=null;ui()}
    if(item?.fx===selected&&slot(selected)==='彩繪'){
     for(const [field,label,min,max] of [['scale','大小',0.4,2],['angle','旋轉',-180,180]]){
@@ -193,7 +194,7 @@ function shelf(){
  }else for(const [k,{name,icon,group,price}] of Object.entries(beautyGoods)){
   if(tab==='收藏'?!owned(k):tab!==(group==='耳環'||group==='項鍊'?'飾品':group))continue
   const b=document.createElement('button')
-  b.innerHTML='<span>'+icon+' '+ruby(name)+'</span><strong>'+(owned(k)?'✓':'🪙'+price)+'</strong>'
+  b.innerHTML='<span>'+icon+' '+name+'</span><strong>'+(owned(k)?'✓':'🪙'+price)+'</strong>'
   b.dataset.key=k
   b.onclick=()=>{
    preview=outfit()[slot(k)]?.fx===k?outfit()[slot(k)]:{fx:k,x:405,y:814,scale:1,angle:0}
@@ -201,12 +202,12 @@ function shelf(){
    if(catalog[k])paint({fx:k,t:catalog[k][1],points:[[410,k==='aurora'?591:793]],a:.85,both:true,s:103,c:'#f24a81'},true)
    grid.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))
    const diff=wallet.coins-price
-   $('#offer').innerHTML='<span>'+ruby('試戴')+' '+ruby(name)+(owned(k)?'':diff<0?' · '+ruby('還差')+' 🪙'+(-diff):' · 🪙'+price)+'</span><button>'+ruby(owned(k)?'使用':'購買')+'</button>'
+   $('#offer').innerHTML='<span>'+ruby('試戴')+' '+name+(owned(k)?'':diff<0?' · '+ruby('還差')+' 🪙'+(-diff):' · 🪙'+price)+'</span><button>'+ruby(owned(k)?'使用':'購買')+'</button>'
    const action=$('#offer button')
    action.disabled=!owned(k)&&diff<0
    action.onclick=()=>{
     if(owned(k))return equip(k)
-    $('#sale h3').innerHTML=icon+ruby(name)
+    $('#sale h3').innerHTML=icon+name
     $('#receipt').textContent='🪙 '+wallet.coins+' − '+price+' ＝ '+diff
     $('#cancel').innerHTML=ruby('取消');$('#buy').innerHTML=ruby('確認')+ruby('購買')
     $('#buy').onclick=()=>{pending=k;$('#sale').close();send('buy',k)}
