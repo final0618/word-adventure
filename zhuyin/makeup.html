@@ -80,9 +80,19 @@ rt{font:11px system-ui} #goods span{max-width:100%;overflow-wrap:anywhere;line-h
  #goods article{grid-column:span 2}
  #special{padding:0}
 }
+section>header{gap:6px;flex-wrap:wrap}
+section>header button{white-space:nowrap}
+#back,#shop.returning{min-height:54px;font-size:18px;padding:6px 14px;background:#92335f;color:white;border:2px solid #752149;box-shadow:0 4px #621736}
+#shop.returning{background:#334e95;border-color:#243770;box-shadow:0 4px #1f315f}
+#back:active,#shop.returning:active{transform:translateY(3px);box-shadow:none}
+@media (orientation:landscape),(max-width:739px){
+ section>header .brand{display:none}
+ section>header{justify-content:center}
+ #shop,#shop.returning,#back{padding-inline:7px}
+}
 </style>
 <main><figure><canvas width="1254" height="1254" aria-label="MIYA 的臉"></canvas><canvas id="twinkle" width="1254" height="1254" aria-hidden="true"></canvas><canvas id="wear" width="1254" height="1254"></canvas></figure>
-<section><header>🎀 MIYA<button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">✕</button></header>
+<section><header><span class="brand">🎀 MIYA</span><button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">← 回小屋</button></header>
 <div id="shelf" hidden></div><div id="special" hidden></div>
 <dialog id="sale"><h3></h3><p id="receipt"></p><button id="cancel">取消</button><button id="buy">確認購買</button></dialog>
 <nav></nav><div id="tray"></div>
@@ -147,12 +157,15 @@ function equip(k){
  }
  ui()
 }
-const phonetics={彩妝:'ㄘㄞˇ ㄓㄨㄤ',頭飾:'ㄊㄡˊ ㄕˋ',飾品:'ㄕˋ ㄆㄧㄣˇ',彩繪:'ㄘㄞˇ ㄏㄨㄟˋ',特效:'ㄊㄜˋ ㄒㄧㄠˋ',收藏:'ㄕㄡ ㄘㄤˊ',套裝:'ㄊㄠˋ ㄓㄨㄤ',試戴:'ㄕˋ ㄉㄞˋ',使用:'ㄕˇ ㄩㄥˋ',購買:'ㄍㄡˋ ㄇㄞˇ',取下:'ㄑㄩˇ ㄒㄧㄚˋ',返回:'ㄈㄢˇ ㄏㄨㄟˊ',取消:'ㄑㄩˇ ㄒㄧㄠ',確認:'ㄑㄩㄝˋ ㄖㄣˋ',商店:'ㄕㄤ ㄉㄧㄢˋ',旋轉:'ㄒㄩㄢˊ ㄓㄨㄢˇ',大小:'ㄉㄚˋ ㄒㄧㄠˇ'}
+const phonetics={回小屋:'ㄏㄨㄟˊ ㄒㄧㄠˇ ㄨ',回化妝台:'ㄏㄨㄟˊ ㄏㄨㄚˋ ㄓㄨㄤ ㄊㄞˊ',彩妝:'ㄘㄞˇ ㄓㄨㄤ',頭飾:'ㄊㄡˊ ㄕˋ',飾品:'ㄕˋ ㄆㄧㄣˇ',彩繪:'ㄘㄞˇ ㄏㄨㄟˋ',特效:'ㄊㄜˋ ㄒㄧㄠˋ',收藏:'ㄕㄡ ㄘㄤˊ',套裝:'ㄊㄠˋ ㄓㄨㄤ',試戴:'ㄕˋ ㄉㄞˋ',使用:'ㄕˇ ㄩㄥˋ',購買:'ㄍㄡˋ ㄇㄞˇ',取下:'ㄑㄩˇ ㄒㄧㄚˋ',返回:'ㄈㄢˇ ㄏㄨㄟˊ',取消:'ㄑㄩˇ ㄒㄧㄠ',確認:'ㄑㄩㄝˋ ㄖㄣˋ',商店:'ㄕㄤ ㄉㄧㄢˋ',旋轉:'ㄒㄩㄢˊ ㄓㄨㄢˇ',大小:'ㄉㄚˋ ㄒㄧㄠˇ'}
 const readings=Object.fromEntries(`愛ㄞˋ 心ㄒㄧㄣ 腮ㄙㄞ 紅ㄏㄨㄥˊ 花ㄏㄨㄚ 仙ㄒㄧㄢ 子˙ㄗ 彩ㄘㄞˇ 繪ㄏㄨㄟˋ 極ㄐㄧˊ 光ㄍㄨㄤ 眼ㄧㄢˇ 影ㄧㄥˇ 珍ㄓㄣ 珠ㄓㄨ 唇ㄔㄨㄣˊ 蜜ㄇㄧˋ 星ㄒㄧㄥ 閃ㄕㄢˇ 粉ㄈㄣˇ 水ㄕㄨㄟˇ 桃ㄊㄠˊ 草ㄘㄠˇ 莓ㄇㄟˊ 果ㄍㄨㄛˇ 凍ㄉㄨㄥˋ 櫻ㄧㄥ 糖ㄊㄤˊ 蝴ㄏㄨˊ 蝶ㄉㄧㄝˊ 線ㄒㄧㄢˋ 人ㄖㄣˊ 魚ㄩˊ 鑽ㄗㄨㄢˋ 石ㄕˊ 空ㄎㄨㄥ 結ㄐㄧㄝˊ 小ㄒㄧㄠˇ 髮ㄈㄚˇ 夾ㄐㄧㄚˊ 貓ㄇㄠ 咪ㄇㄧ 耳ㄦˇ 朵ㄉㄨㄛˇ 兔ㄊㄨˋ 環ㄏㄨㄢˊ 獨ㄉㄨˊ 角ㄐㄧㄠˇ 獸ㄕㄡˋ 頭ㄊㄡˊ 飾ㄕˋ 公ㄍㄨㄥ 主ㄓㄨˇ 皇ㄏㄨㄤˊ 冠ㄍㄨㄢ 項ㄒㄧㄤˋ 鍊ㄌㄧㄢˋ 月ㄩㄝˋ 亮ㄌㄧㄤˋ 寶ㄅㄠˇ 家ㄐㄧㄚ 鬍ㄏㄨˊ 鬚ㄒㄩ 貼ㄊㄧㄝ 紙ㄓˇ 組ㄗㄨˇ 虹ㄏㄨㄥˊ 臉ㄌㄧㄢˇ 雪ㄒㄩㄝˇ 片ㄆㄧㄢˋ 晶ㄐㄧㄥ 動ㄉㄨㄥˋ 態ㄊㄞˋ 流ㄌㄧㄡˊ 夢ㄇㄥˋ 幻ㄏㄨㄢˋ 泡ㄆㄠˋ 繞ㄖㄠˋ 飄ㄆㄧㄠ 落ㄌㄨㄛˋ 冰ㄅㄧㄥ 世ㄕˋ 界ㄐㄧㄝˋ 園ㄩㄢˊ 銀ㄧㄣˊ 河ㄏㄜˊ 天ㄊㄧㄢ 使ㄕˇ 翅ㄔˋ 膀ㄅㄤˇ 還ㄏㄞˊ 差ㄔㄚ 拖ㄊㄨㄛ 相ㄒㄧㄤˋ 簿ㄅㄨˋ`.split(' ').map(v=>[v[0],v.slice(1)]))
 function ruby(s){return [...s].map((c,i)=>'<ruby>'+c+'<rt>'+(phonetics[s]?.split(' ')[i]||readings[c]||'')+'</rt></ruby>').join('')}
 function shelf(){
  refresh()
- $('#shop').innerHTML=(shopping?'‹ '+ruby('返回'):'🛍️ '+ruby('商店'))+' 🪙'+(wallet?.coins??'…')
+ $('#back').innerHTML='← '+ruby('回小屋')
+ $('#albumBtn').hidden=shopping
+ $('#shop').classList.toggle('returning',shopping)
+ $('#shop').innerHTML=(shopping?'← '+ruby('回化妝台'):'🛍️ '+ruby('商店'))+' 🪙'+(wallet?.coins??'…')
  $('#albumBtn').innerHTML='📕 '+ruby('相簿');$('#albumBtn').disabled=shopping
  $('#shelf').hidden=!shopping
  const special=$('#special')
