@@ -151,9 +151,13 @@ function outfit(){
  return result
 }
 function commit(e){undo.push(e);redo=[];refresh()}
+function shopSample(k){return {fx:k,t:catalog[k][1],points:[[410,k==='aurora'?591:793]],a:.85,both:true,s:103,c:'#f24a81'}}
 function equip(k){
  preview=null;shopping=finished=false
- if(catalog[k]){selected=k;tool=catalog[k][1]}
+ if(catalog[k]){
+  selected=k;tool=catalog[k][1]
+  commit(shopSample(k))
+ }
  else{
   selected=k;tool=5
   if(outfit()[slot(k)]?.fx!==k)commit({t:9,fx:k,x:405,y:814,scale:1,angle:0})
@@ -215,7 +219,7 @@ function shelf(){
   b.onclick=()=>{
    preview=outfit()[slot(k)]?.fx===k?outfit()[slot(k)]:{fx:k,x:405,y:814,scale:1,angle:0}
    refresh()
-   if(catalog[k])paint({fx:k,t:catalog[k][1],points:[[410,k==='aurora'?591:793]],a:.85,both:true,s:103,c:'#f24a81'},true)
+   if(catalog[k])paint(shopSample(k),true)
    grid.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))
    const diff=wallet.coins-price
    $('#offer').innerHTML='<span>'+ruby('試戴')+' '+name+(owned(k)?'':diff<0?' · '+ruby('還差')+' 🪙'+(-diff):' · 🪙'+price)+'</span><button>'+ruby(owned(k)?'使用':'購買')+'</button>'
