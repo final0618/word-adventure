@@ -430,7 +430,56 @@ header #scoreFace{cursor:pointer;min-width:44px;min-height:44px;flex:none;paddin
 }
 </style>
 <dialog id="daily" aria-labelledby="scoreTitle"></dialog>
-<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.31</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<style>
+body:has(.suite){max-width:none!important;margin:auto!important;padding:0!important;background:linear-gradient(130deg,#fff8ed,#fff3f6 46%,#edeafa);min-height:100dvh}
+body:has(.suite)>header,body:has(.suite)>footer,.suite.wide aside,.suite.wide .dock,.suite.wide #tools340{display:none!important}
+body:has(.suite) #app{width:100%;max-width:none;margin:auto;padding:0}
+#clubhouse.suite{width:96%;max-width:min(1400px,154vh);padding:14px 0;color:#513d59;font:bold 18px system-ui}
+.suite .top,.suite .dock{display:flex;align-items:center;gap:12px;margin:0 auto 16px}
+.suite .top button,.suite aside button,.suite .dock button,.suite #life button{position:static!important;transform:none!important;background:#fff!important;color:#5b435d!important;font:bold clamp(15px,1.6vw,21px) system-ui!important;padding:9px 12px!important;min-height:48px;box-shadow:0 4px #72446214!important;border:1px solid #ecdde4!important;border-radius:18px;white-space:nowrap}
+.suite .top b{margin-right:auto;font-size:clamp(20px,2.4vw,34px)}
+.suite .top small{display:inline-block;color:#956781;font-size:13px}
+.suite .top span{padding:10px 16px;background:#fff7db;border-radius:30px;color:#895224}
+.suite .inside{display:grid;grid-template-columns:3fr 1fr;gap:18px}
+.suite .inside>.oh{display:grid;align-items:center;width:100%;min-width:0;padding:0}
+#clubhouse.suite #ohRoom{border:5px solid white;border-radius:32px;box-shadow:0 8px 22px #99497420}
+#clubhouse.suite .ohCast:not(:has(button)) .miya{height:115%;width:41%;max-width:41%}
+.suite aside{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.suite aside section{background:#ffdfeb;border:3px solid white;border-radius:27px;padding:12px;display:flex;flex-direction:column;box-shadow:0 6px 15px #602c5012}
+.suite aside section+section{background:#e6e0fb}
+.suite aside h3{margin:0 0 10px;text-align:left;font-size:19px}
+.suite aside section>div{display:grid;grid-template-columns:repeat(2,1fr);flex:1;gap:10px}
+.suite aside button,.suite #life button{padding:6px 2px!important;white-space:normal}
+.suite #life:has(#wash340[style*="display: none"]) #mirrorBtn{grid-column:span 2}
+.suite .dock{margin:18px auto 0;max-width:880px}
+.suite .dock button{flex:1}
+.suite #tools340{background:white;padding:12px;margin-top:12px;border-radius:20px}
+#clubhouse.suite.wide{max-width:calc(150dvh - 150px)}
+.suite.wide .inside{display:block}
+.suite.wide .top span{display:none}
+#themes340{max-width:92vw;border:none;border-radius:24px}
+#themes340 select{max-width:75vw}
+@media(max-width:950px),(orientation:portrait){
+.suite .inside{display:block}.suite aside{grid-template-rows:auto;margin-top:12px;gap:10px}
+.suite aside section>div{grid-template-columns:repeat(4,1fr);gap:6px}
+.suite aside section{padding:9px;border-radius:20px}.suite aside h3{font-size:16px;margin-bottom:6px}
+.suite .top,.suite .dock{gap:5px;flex-wrap:wrap}
+.suite .top button,.suite .dock button{padding:5px!important;font-size:14px!important}
+#clubhouse.suite #ohRoom{border-radius:20px;border-width:3px}
+.suite .top small{display:block;font-size:11px}
+.suite .top span{padding:5px;font-size:14px}
+}
+@media(max-width:540px){.suite .top b{font-size:16px}.suite .top span{width:58px;font-size:12px}.suite .dock button{font-size:13px!important}.suite aside button,.suite #life button{font-size:14px!important}}
+
+.suite #tools340[hidden]{display:none}
+.suite #tools340{max-width:820px;margin:12px auto}
+#clubhouse .outside340{display:flex;justify-content:center;gap:8px;margin:14px auto;flex-wrap:wrap}
+#clubhouse .outside340 button{position:static!important;transform:none!important}
+.suite aside button:active,.suite .dock button:active{opacity:.7}
+#clubhouse.suite #life button[disabled]{font-size:clamp(12px,1.4vw,18px)!important}
+@media(max-width:370px){.suite .top button,.suite .dock button{font-size:12px!important}.suite .top b{font-size:14px}.suite .top span{width:49px}.suite #life button,.suite aside button{font-size:13px!important}}
+</style>
+<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.40</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script src="boutique.js?v=3.10"></script>
 <script>
@@ -2014,7 +2063,8 @@ function bindBedtime(room){
    e.source.postMessage({type:'balance',coins:d.en.coins,owned,prices,error},location.origin)
   }
   window.addEventListener('message',closeMirror)
-  modal.onclose=()=>{window.removeEventListener('message',closeMirror);modal.remove();refreshBedtime()}
+  modal.onclose=()=>{window.removeEventListener('message',closeMirror);modal.remove();refreshBedtime()
+   if(get('roomCoins'))get('roomCoins').textContent=d.en.coins}
   modal.oncancel=e=>{e.preventDefault();modal.firstChild.contentDocument?.getElementById("back")?.click()}
   modal.showModal()
  }
@@ -2022,7 +2072,16 @@ function bindBedtime(room){
  clear.textContent='🫧 卸妝'
  clear.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:3%;z-index:12;font-size:clamp(13px,3cqw,18px);padding:6px 10px;background:white;color:#853457'
  clear.onclick=()=>{localStorage.removeItem('miya.roomLook330');sessionStorage.removeItem('miya.paint2');dressFace()}
- room.append(wake,art,foam,bath,mirror,clear)
+ room.append(wake,art,foam)
+ clear.id='wash340'
+ clear.removeAttribute('style')
+ let controls=get('life')
+ if(!controls){
+  controls=document.createElement('div')
+  controls.className='outside340'
+  room.after(controls)
+ }
+ controls.prepend(mirror,clear,bath)
  standing.style.position='relative'
  const mask=document.createElement('span')
  mask.style.cssText='position:absolute;inset:0;pointer-events:none'
@@ -2207,6 +2266,27 @@ function clubhouse(i,msg=''){
  tab=i
  const a=data(),e=d.en
  const care=i===6,dress=i===7
+if(i===1){
+ show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.40</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
+ bind()
+ const suite=get('clubhouse'),tools=suite.querySelector('.toyBar')
+ if(tools)get('tools340').prepend(tools)
+ if(birthdayEvent()&&Fest.owned(28))suite.querySelector('.dock').insertAdjacentHTML('beforeend','<button onclick="Fest.party(0)">🎂 派對</button>')
+ get('edit').onclick=()=>{const box=get('tools340');box.hidden=!box.hidden;get('edit').textContent=box.hidden?'🪑 布置':'✓ 完成';if(!box.hidden)box.scrollIntoView({block:'nearest'})}
+ get('wide').onclick=()=>{get('wide').textContent=suite.classList.toggle('wide')?'↙ 收起':'⛶ 全景';window.scrollTo(0,0)}
+ get('photos340').onclick=()=>{
+  get('mirrorBtn').click()
+  const frame=get('mirrorGame').querySelector('iframe')
+  frame.onload=async()=>{
+   const target=frame.contentWindow
+   if(!target?.openAlbum)return
+   await target.openAlbum()
+   if(frame.isConnected)target.listPhotos()
+  }
+ }
+ if(a.room===1)Fest.flash(14)
+ return
+}
  const labels=[['史迪奇養成','Care for Stitch'],['MIYA 換裝','Dress Up'],['我的小屋','My Home']]
  const tabs=labels.map(([zh,en],j)=>`<button aria-pressed="${[6,7,1][j]===i}" onclick="Family.open(${[6,7,1][j]})">${zh}<small>${en}</small></button>`).join('')
  const looks=()=>outfits.map((s,j)=>`<button class="skin ${j===d.skin?'pick':''}" onclick="wear(${j});pet()" aria-pressed="${j===d.skin}">${avatar(j)}<br>${s}<small>${['Sunglasses','Bath time','Doll'][j]}</small></button>`).join('')+Fest.looks()
@@ -2215,10 +2295,7 @@ function clubhouse(i,msg=''){
  <p role="status">${msg||'再餵 '+Rewards.growth().remaining+' 顆蘋果就升級！'}<small>${Rewards.growth().remaining} more to level up!</small></p>
  <p>${next()}</p><button onclick="Family.open(0)">🌺 邀請夥伴 · Friends</button>
  <details><summary>史迪奇造型 · Stitch looks</summary><div class="wrap">${looks()}</div></details>`:
- dress?`<b>選一套衣服 · Choose an outfit</b><div class="suits">${[['🌸','櫻花','Sakura'],['🌊','海洋','Ocean'],['🌻','陽光','Sunny'],['🧚','星光','Fairy']].map(([icon,zh,en],j)=>`<button aria-pressed="${e.wear===j}" onclick="EN.buy(0,${j})"><i>${icon}</i>${zh}<small>${en}</small><small>${e.wear===j?'穿著中 · On':e.owned.includes(j)?'穿上 · Wear':'買 · 10 '+coinIcon}</small></button>`).join('')}</div><p id="note" role="status"></p>`:
- `<div class="oh">${room('selector')}<p>點家具玩，拖曳移動 · Tap to play, drag to move</p><div class="wrap"><button class="green" onclick="Family.open(2)">家具商店 · Shop</button><button onclick="Family.premium()">✨ 高階互動 · Premium</button><button onclick="Family.open(4)">🏅 里程碑 · Milestones</button><button onclick="Family.open(3)">我的倉庫 · Items</button></div>
- <div class="ohGrid">${e.items.map(j=>`<button onclick="Family.use(${j})" aria-pressed="${placed(j)}"><span class="ohIcon">${goods[j].icon}</span>${goods[j].title}<small>${placed(j)?'收起 Store':'擺放 Place'}</small></button>`).join('')}</div>
- ${birthdayEvent()&&Fest.owned(28)?'<button onclick="Fest.party(0)">🎂 生日派對 · Party</button>':''}</div>`
+ `<b>選一套衣服 · Choose an outfit</b><div class="suits">${[['🌸','櫻花','Sakura'],['🌊','海洋','Ocean'],['🌻','陽光','Sunny'],['🧚','星光','Fairy']].map(([icon,zh,en],j)=>`<button aria-pressed="${e.wear===j}" onclick="EN.buy(0,${j})"><i>${icon}</i>${zh}<small>${en}</small><small>${e.wear===j?'穿著中 · On':e.owned.includes(j)?'穿上 · Wear':'買 · 10 '+coinIcon}</small></button>`).join('')}</div><p id="note" role="status"></p>`
  show(subjectTabs(englishActive,true)+`<section id="clubhouse" class="dual"><div class="oh">${room('scene')} </div><div class="ctabs">${tabs}</div><div class="cpanel"><div id="ohMsg" role="status"></div>${panel}</div>
  <div class="wrap cextra"><button onclick="Family.open(4)">🏆 成就 · Awards</button><button onclick="Family.open(5)">🎁 每日任務 · Daily</button></div></section>`)
  bind()
@@ -2230,7 +2307,7 @@ function open(i=0,msg=''){
  if(tab!==i)filter=-1
  tab=i;grant()
  const html=[friends,null,catalog,catalog,awards,()=>`<div class="ohIntro"><h2>🎁 每日三回 · Daily rounds ${Math.min(today(),3)}/3</h2>${bar(Math.min(today(),3),3)}</div>
- <div class="ohDaily"><p>今日已領 ${today()} / ${Rewards.capText('day')} · Rewards today</p><p>同課同玩法 · Per mode ${Rewards.capText('lesson')} 回</p><p>首答目標 · Accuracy ${Rewards.settings().accuracy}%</p>${Rewards.progress()}<p>🔥 連續練習 · Streak ${data().streak} 天</p><button onclick="School.open(false)">🎁 今日任務 · Daily missions</button>
+ <div class="ohDaily"><p>今日已領 ${today()} / ${Rewards.capText('day')} · Rewards today</p><p>同課同玩法 · Per mode ${Rewards.capText('lesson')} 回</p><p>首答目標 · Accuracy ${Rewards.settings().accuracy}%</p><button onclick="Rewards.progress()">今日成績</button><p>🔥 連續練習 · Streak ${data().streak} 天</p><button onclick="School.open(false)">🎁 今日任務 · Daily missions</button>
 </div>`][i]()
  show(`<div class="box oh"><div class="ohTop"><div class="ohBrand"><span class="ohBrandIcon">🌺</span><div><b>星際夥伴樂園</b><small>OHANA WORLD</small></div></div>
  <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button><button onclick="pet()">MIYA 樂園 · Clubhouse</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
