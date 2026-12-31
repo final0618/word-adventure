@@ -381,7 +381,8 @@ tools.forEach((name,i)=>{
  b.innerHTML='<span>'+name.slice(0,-2)+'</span>'+name.slice(-2)
  b.onclick=()=>{selected=null;tool=i;ui()};$('nav').append(b)
 })
-function paint({t,c,s,a,both,points,fx},sample=false){
+const mirrorInk=ctx
+function paint({t,c,s,a,both,points,fx},sample=false,ctx=mirrorInk,face=0){
  if(t>=9)return
  if(!sample&&fx&&!wallet?.owned.includes(fx))return
  if(t===8)glow.clearRect(0,0,1254,1254)
@@ -400,7 +401,14 @@ function paint({t,c,s,a,both,points,fx},sample=false){
   }else if(fx==='fairy'){
    pen.font=s+'px system-ui';pen.textAlign='center';pen.textBaseline='middle'
    pen.fillText('🦋',x,y);pen.font=s*.46+'px system-ui';pen.fillText('🌸',x-s*.55,y+s*.25);pen.fillText('✨',x+s*.53,y-s*.26)
+  }else if(t===1&&face&&face!==2){
+   // Follow the outer lip without filling the open mouth.
+   pen.lineWidth=12
+   pen.stroke(new Path2D(face===1?'M534 821 Q553 956 627 958 Q701 956 720 821':'M605 885 Q627 912 649 885'))
+   pen.strokeStyle='white';pen.lineWidth=fx==='pearl'?7:4
+   pen.stroke(new Path2D(face===1?'M604 954 q23 6 46 0':'M620 896 h14'))
   }else if(t===1){
+   if(face===2){pen.translate(628,868);pen.rotate(-.14);pen.scale(1.14,1);pen.translate(-628,-868)}
    pen.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
    if(fx==='pearl'){
     let gloss=pen.createLinearGradient(570,0,690,0)
@@ -412,6 +420,9 @@ function paint({t,c,s,a,both,points,fx},sample=false){
    pen.strokeStyle='white';pen.stroke(new Path2D('M604 875 q20 5 38 0'))
   }else if(t===2||t===3){
    if(x>627){pen.translate(1254,0);pen.scale(-1,1)}
+   const rightEye=flip!==(x>627)
+   if(face===1||(face===2&&rightEye))pen.translate(0,68)
+   if(face===3)pen.translate(0,-20)
    if(t===2){
     let g=pen.createLinearGradient(0,620,0,620-s*.65)
     g.addColorStop(0,c);g.addColorStop(1,c+'00');pen.fillStyle=g
@@ -449,9 +460,9 @@ function paint({t,c,s,a,both,points,fx},sample=false){
   pen.restore()
  }
  if(fx==='shine'||t===7){
-  glow.save();glow.globalAlpha=t===7?1:a
+  if(!face){glow.save();glow.globalAlpha=t===7?1:a
   if(t===7)glow.globalCompositeOperation='destination-out'
-  glow.drawImage(layer,0,0);glow.restore()
+  glow.drawImage(layer,0,0);glow.restore()}
   if(fx==='shine')return
  }
  ctx.save();ctx.globalAlpha=t===7?1:a
@@ -519,6 +530,10 @@ ui();refresh()
 #album button,#album select{font:bold 16px system-ui;color:#713752;background:white;border:1px solid #edbccb;padding:7px;border-radius:14px;min-height:44px}
 #album .primary{background:#ad3465;color:white}
 #photo,#large{display:block;margin:auto;width:min(100%,46dvh,390px);border-radius:14px;box-shadow:0 4px 12px #56143826;touch-action:auto;background:none}
+#resizePal:not([hidden]){display:block;margin:8px auto;text-align:center}
+#palWidth{vertical-align:middle;accent-color:#ad3465}
+#photo.movable{touch-action:none;cursor:grab}
+@media(min-width:760px) and (orientation:landscape){#album{width:min(94vw,870px)}#compose:not([hidden]){display:grid;grid-template-columns:54% 1fr;align-items:center;gap:6px}#photo{grid-column:1;grid-row:1/6;width:min(100%,58dvh)}#compose>*:not(canvas){grid-column:2}}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;padding:4px}
 #cards img{width:100%;display:block;border-radius:9px;margin-bottom:5px}
 #album small{font-size:14px}
@@ -530,10 +545,12 @@ ui();refresh()
 <header>🎀 專屬造型相簿<button id="closeAlbum">✕</button></header>
 <div class="row"><button id="studio">📷 拍照</button><button id="library">📕 我的相簿</button></div>
 <div id="compose">
+<div class="row" id="faces"><button class="primary">微笑</button><button disabled>大笑</button><button disabled>眨眼</button><button disabled>驚喜</button></div>
 <canvas id="photo" width="900" height="900"></canvas>
 <div class="row"><select id="bg" aria-label="背景"><option>🌸 櫻花</option><option>🌌 星空</option><option>🌊 海洋</option></select>
 <select id="border" aria-label="相框"><option>🎀 緞帶</option><option>⭐ 星星</option><option>🤍 白框</option></select>
 <label><input type="checkbox" id="friend">史迪奇</label></div>
+<label id="resizePal" hidden>拖動史迪奇 · 大小 <input type="range" min="140" max="520" value="315" id="palWidth"></label>
 <button id="snap" class="primary">📸 拍下存入相簿</button>
 </div>
 <div id="cards" hidden></div>
@@ -569,8 +586,34 @@ function page(id){
  $('#library').classList.toggle('primary',id!=='compose')
  notice('');album.scrollTop=0
 }
+const portraits=new Image(),ink=document.createElement('canvas')
+ink.width=ink.height=1254
+let expression=0,px=730,py=712,dragPal=null
+const faceButtons=[...document.querySelectorAll('#faces button')]
+portraits.onload=()=>faceButtons.forEach(b=>b.disabled=false)
+portraits.onerror=()=>$('#faces').title='表情載入失敗，請重新整理'
+portraits.src='expressions.webp'
+faceButtons.forEach((button,i)=>button.onclick=()=>{
+ expression=i
+ faceButtons.forEach(b=>b.classList.toggle('primary',b===button))
+ compose()
+})
+function movePal(e){
+ if(!e.isPrimary||!$('#friend').checked)return
+ const rect=photo.getBoundingClientRect(),x=(e.clientX-rect.left)*900/rect.width,y=(e.clientY-rect.top)*900/rect.height
+ if(e.type==='pointerdown'){
+  photo.setPointerCapture(e.pointerId)
+  const w=+$('#palWidth').value
+  dragPal=Math.abs(x-px)<w/2&&Math.abs(y-py)<w*.47?[px-x,py-y]:[0,0]
+ }
+ if(!dragPal)return
+ px=x+dragPal[0];py=y+dragPal[1];compose()
+}
+photo.onpointerdown=photo.onpointermove=movePal
+photo.onlostpointercapture=()=>dragPal=null
+$('#palWidth').oninput=()=>compose()
 function compose(){
- page('compose')
+ if($('#compose').hidden)page('compose')
  const bg=+$('#bg').value,frame=+$('#border').value
  const g=brush.createLinearGradient(0,0,900,900)
  const palette=[['#fff1c8','#ff9ec3'],['#322560','#947ddd'],['#8de5fa','#158bb2'],['#73e8de','#065398'],['#ffda88','#b13b78']][bg]
@@ -583,7 +626,15 @@ function compose(){
  }
  brush.save()
  brush.beginPath();brush.arc(450,437,348,0,7);brush.clip()
- for(const img of [skin,canvas,$('#twinkle'),wearCanvas])brush.drawImage(img,102,89,696,696)
+ if(expression){
+  brush.drawImage(portraits,(expression-1)*724+10,10,704,704,102,89,696,696)
+  const target=ink.getContext('2d')
+  target.clearRect(0,0,1254,1254)
+  for(const entry of undo.slice(undo.map(e=>e.t).lastIndexOf(8)+1)){
+   if(entry.fx!=='shine')paint(entry,false,target,expression)
+  }
+ }else brush.drawImage(skin,102,89,696,696)
+ for(const img of [expression?ink:canvas,$('#twinkle'),wearCanvas])brush.drawImage(img,102,89,696,696)
  brush.restore()
  brush.strokeStyle=['#fff4ec','#ffe082','#fff','#ff9eba','#9adfff','#975fe6'][frame];brush.lineWidth=17;brush.stroke()
  brush.strokeRect(13,13,874,874)
@@ -591,9 +642,18 @@ function compose(){
   brush.font='82px system-ui'
   for(const x of [73,827])brush.fillText(['🎀','⭐','','🌸','🌈','🌠'][frame],x,74)
  }
- if($('#friend').checked)brush.drawImage(buddy,573,564,315,296)
+
  brush.fillStyle='#fff';brush.beginPath();brush.roundRect(272,799,356,66,32);brush.fill()
  brush.fillStyle='#8f3560';brush.font='bold 36px system-ui';brush.fillText('✦  M I Y A  ✦',450,835)
+ const enabled=$('#friend').checked&&buddy.naturalWidth>0
+ $('#resizePal').hidden=!enabled
+ photo.classList.toggle('movable',enabled)
+ if(enabled){
+  const w=+$('#palWidth').value,h=w*.94
+  px=Math.max(w/2,Math.min(900-w/2,px))
+  py=Math.max(h/2,Math.min(900-h/2,py))
+  brush.drawImage(buddy,px-w/2,py-h/2,w,h)
+ }
 }
 async function openAlbum(){
  if(shopping||preview||pending)return
@@ -611,7 +671,9 @@ $('#closeAlbum').onclick=()=>album.close()
 $('#studio').onclick=compose
 $('#bg').onchange=$('#border').onchange=compose
 $('#friend').onchange=async()=>{
- try{if($('#friend').checked)await buddy.decode();compose()}catch{$('#friend').checked=false;notice('史迪奇載入失敗')}
+ $('#snap').disabled=true
+ try{if($('#friend').checked)await buddy.decode();compose()}catch{$('#friend').checked=false;compose();notice('史迪奇載入失敗')}
+ finally{$('#snap').disabled=false}
 }
 $('#snap').onclick=async()=>{
  $('#snap').disabled=true
