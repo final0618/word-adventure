@@ -326,6 +326,10 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 #ohRoom.lightsOut::after{opacity:1}
 .lightsOut #garland use{filter:drop-shadow(0 0 7px #ffd453)}
 #clubhouse #wakeMiya{position:absolute;bottom:8%;left:5%;width:48%;max-width:none;z-index:3;padding:0;border:none;background:transparent;box-shadow:none;filter:drop-shadow(0 4px 2px #54332638)}
+#mirrorGame{width:min(100vw,980px);height:min(100dvh,820px);max-width:100%;max-height:100%;border:0;padding:0;border-radius:22px;margin:auto}
+#mirrorGame iframe{display:block;width:100%;height:100%;border:0}
+#mirrorGame::backdrop{background:#332335aa}
+#clubhouse #mirrorBtn{position:absolute;left:2%;top:3%;z-index:12;background:#fff0f5;color:#90325c;border:2px solid #ed93b1;padding:6px 12px;min-height:44px;font:bold 16px system-ui}
 #clubhouse #bathBtn{position:absolute;right:2%;top:3%;z-index:12;background:#efffff;color:#185664;border:2px solid #71cfc9;padding:6px 12px;min-height:44px;font:bold 16px system-ui;font-variant-numeric:tabular-nums;opacity:1}
 #ohRoom #bathArt{position:absolute;left:3%;bottom:5%;width:52%;z-index:5;pointer-events:none}
 #ohRoom .bathFoam{position:absolute;left:3%;bottom:28%;width:52%;height:58%;pointer-events:none;z-index:6}
@@ -401,7 +405,7 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V2.15</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.00</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 // Update the release number once in .appVersion above.
@@ -1836,7 +1840,44 @@ function bindBedtime(room){
   dot.style.cssText=`left:${x}%;--size:${size}%;--duration:${duration}s;--delay:-${delay}s;--drift:${x<40?-55:55}%`
   foam.append(dot)
  }
- room.append(wake,art,foam,bath)
+ const mirror=document.createElement('button')
+ mirror.id='mirrorBtn'
+ mirror.textContent='💄 化妝'
+ mirror.onclick=()=>{
+  const modal=document.createElement('dialog')
+  modal.id='mirrorGame'
+  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.00"></iframe>'
+  document.body.append(modal)
+  function closeMirror(e){
+   if(e.source!==modal.firstChild.contentWindow||e.origin!==location.origin)return
+   if(e.data==='closeMirror')return modal.close()
+   const prices={heart:30,fairy:50,aurora:80,pearl:100,shine:200}
+   if(!['wallet','buy'].includes(e.data?.type))return
+   const owned=d.makeupItems??=[]
+   let error=''
+   const item=e.data.item,price=prices[item]
+   if(e.data.type==='buy'&&Number.isInteger(price)&&!owned.includes(item)){
+    const stored=JSON.parse(localStorage.getItem(key)||'{}')
+    if(stored.en?.coins!==undefined&&stored.en.coins!==d.en.coins)error='金幣已變動，請重新整理'
+    else if(!Number.isSafeInteger(d.en.coins)||d.en.coins<price)error='金幣不足'
+    else{
+     d.en.coins-=price
+     owned.push(item)
+     if(!save()){
+      d.en.coins+=price
+      owned.pop()
+      save()
+      error='無法儲存，未扣金幣'
+     }
+    }
+   }
+   e.source.postMessage({type:'balance',coins:d.en.coins,owned,prices,error},location.origin)
+  }
+  window.addEventListener('message',closeMirror)
+  modal.onclose=()=>{window.removeEventListener('message',closeMirror);modal.remove();refreshBedtime()}
+  modal.showModal()
+ }
+ room.append(wake,art,foam,bath,mirror)
  function sync(){
   if(!room.isConnected)return
   clearTimeout(sleepTimer)

@@ -1,0 +1,401 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MIYA 的化妝鏡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#fff9 1px,transparent 2px) 0 0/18px 18px,#ffe3ed;color:#713752;font:bold 18px system-ui;text-align:center}
+main,header,nav,footer,#tray{display:flex;align-items:center;justify-content:center;gap:8px}main{min-height:100dvh;padding:10px;flex-wrap:wrap;align-content:center;gap:20px}
+header{justify-content:space-between;margin-bottom:10px;font-size:22px}
+section{width:min(96%,390px);background:#fffbf6;border:3px solid white;border-radius:26px;box-shadow:0 5px 0 #e7a3b6;padding:14px}
+button{cursor:pointer;touch-action:manipulation;background:white;border:1px solid #edd3db;color:inherit;min-height:44px;min-width:44px;border-radius:16px;font:inherit;padding:6px;box-shadow:0 3px #efd0d8}
+button:disabled{opacity:.45}button[aria-pressed=true],#done{background:#ae3767;color:white;box-shadow:0 3px #88284f}
+figure{margin:0;width:min(46vw,460px,88dvh);border-radius:48% 48% 38% 38%;overflow:hidden;border:6px solid ivory;box-shadow:0 0 0 3px #e6af64,0 9px 18px #98244d44}
+canvas{display:block;width:100%;background:url(mirror.webp) center/cover;touch-action:none;cursor:crosshair}
+nav,#tray{display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{font-size:16px;padding:4px}nav span{display:block;font-size:23px}
+#tray{grid-template-columns:repeat(6,1fr);margin:14px 0;background:#f5dfda;border-radius:22px;padding:8px;gap:6px}
+#tray button,#tray label{position:relative;border:2px solid white;border-radius:50%;min-width:0;width:100%;aspect-ratio:1;min-height:0;padding:0;background:var(--c,#fff);font-size:23px;box-shadow:inset 0 3px 5px #71375226,0 2px #b58c85;overflow:hidden}
+#tray [aria-pressed=true]{outline:3px solid #96305c;outline-offset:1px}
+#tray label{background:conic-gradient(#ff869e,#ffda78,#88e3bd,#9dbaff,#ec93fa,#ff869e);display:grid;place-items:center;color:white}
+input[type=color]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+input{accent-color:#ae3767;min-width:0}aside{display:flex;gap:6px;align-items:center;font-size:15px}
+aside label{display:grid;flex:1;min-width:0}aside input{width:100%;height:28px}
+footer button{flex:1;font-size:16px;padding:3px}
+p{min-height:30px;margin:10px auto}rt{font-size:10px}
+[hidden]{display:none!important}
+@media(max-width:830px) and (orientation:portrait){main{gap:12px}figure{width:min(85vw,43dvh,425px)}section{padding:9px}header{font-size:18px;margin-bottom:6px}nav{gap:5px}nav span{display:inline;font-size:16px}#tray{margin:8px 0}p{margin:5px 0}}
+@media(max-width:830px) and (orientation:landscape){section{width:51vw;padding:8px}main{gap:10px}figure{width:41vw}}
+@media(max-width:360px){nav span{display:none}}
+
+#shop{font-size:15px;background:#fff0bd;border:1px solid #d99c52;padding:5px 10px}
+header{font-size:17px}
+#shelf{display:grid;gap:7px;margin:10px 0}
+#shelf button{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;font-size:16px}
+#shelf strong{color:#975017}
+#shelf button[aria-pressed=true] strong{color:white}
+#sale{border:3px solid #ffbad1;border-radius:22px;color:#713752;background:#fff9f5;max-width:94%}
+#sale::backdrop{background:#41183288}
+#buy{background:#a82b60;color:white;margin-left:10px}
+#special{font-size:16px;padding:8px;background:#fff1c9;border-radius:14px;margin:10px 0}
+figure{position:relative}
+#twinkle{position:absolute;inset:0;pointer-events:none;background:none;animation:shine 1.35s ease-in-out infinite alternate}
+@keyframes shine{from{opacity:.2}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#twinkle{animation:none}}
+@media(max-width:380px){header{font-size:14px}#shop{font-size:13px}}
+</style>
+<main><figure><canvas width="1254" height="1254" aria-label="MIYA 的臉"></canvas><canvas id="twinkle" width="1254" height="1254" aria-hidden="true"></canvas></figure>
+<section><header>🎀 MIYA<button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">✕</button></header>
+<div id="shelf" hidden></div><div id="special" hidden></div>
+<dialog id="sale"><h3></h3><p id="receipt"></p><button id="cancel">取消</button><button id="buy">確認購買</button></dialog>
+<nav></nav><div id="tray"></div>
+<aside><label>濃淡<input id="power" type="range" min="10" max="100" value="75"></label><label>大小<input id="size" type="range" min="20" max="150" value="90"></label><button id="pair" aria-pressed="false">左右同步</button></aside>
+<p role="status"></p>
+<footer><button id="undo">↶ 復原</button><button id="redo">重做</button><button id="clearAll">卸妝</button><button id="done">完成</button></footer></section></main>
+<script>
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d')
+const tools=['🌸腮紅','💄唇彩','🎨眼影','🖌️眼線','✨亮粉','🦋貼紙','🖍️畫筆','🧽擦拭']
+const tips=['刷ㄕㄨㄚ 臉ㄌㄧㄢˇ 頰ㄐㄧㄚˊ','點ㄉㄧㄢˇ 嘴ㄗㄨㄟˇ 唇ㄔㄨㄣˊ','刷ㄕㄨㄚ 眼ㄧㄢˇ 皮ㄆㄧˊ','點ㄉㄧㄢˇ 眼ㄧㄢˇ 睛ㄐㄧㄥ','撒ㄙㄚˇ 亮ㄌㄧㄤˋ 粉ㄈㄣˇ','貼ㄊㄧㄝ 在ㄗㄞˋ 臉ㄌㄧㄢˇ 上ㄕㄤˋ','畫ㄏㄨㄚˋ 一ㄧˋ 畫ㄏㄨㄚˋ','擦ㄘㄚ 一ㄧˋ 擦ㄘㄚ']
+const colors=['#ff80a4','#ff9162','#ef425b','#b62967','#cd83ff','#7849ac','#47b2ef','#39c5a4','#ffca36','#ffffff','#492532']
+const stickers=['🌸','⭐','🦋','💕','🌈','🍓','🌙','🐾','🎀','💎','🍒','🌼']
+let tool=0,pair=false,finished=false,stroke,id,undo=[],redo=[]
+const paintKey=location.search.includes('trial=1')?'miya.paintTrial':'miya.paint2'
+const picks=[colors[0],colors[2],colors[4],colors[10],colors[8],stickers[0],colors[6],null]
+const layer=document.createElement('canvas')
+layer.width=layer.height=1254
+const pen=layer.getContext('2d')
+try{undo=JSON.parse(sessionStorage.getItem(paintKey))||[]}catch{}
+const catalog={
+ heart:['💗 愛心腮紅',0],fairy:['🧚 花仙子彩繪',5],aurora:['🌈 極光眼影',2],pearl:['🫧 珍珠唇蜜',1],shine:['🌟 星光閃粉',4]
+}
+const glow=$('#twinkle').getContext('2d')
+let wallet,shopping=false,selected=null,pending
+const send=(type,item)=>parent.postMessage({type,item},location.origin)
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='balance')return
+ wallet=e.data;refresh()
+ $('#shop').disabled=false
+ if(pending&&wallet.owned.includes(pending))equip(pending)
+ pending=null
+ ui()
+ if(wallet.error)$('p[role=status]').textContent=wallet.error
+})
+function equip(k){
+ selected=k;tool=catalog[k][1];shopping=finished=false
+ ui()
+}
+function shelf(){
+ $('#shop').textContent=(shopping?'‹ 返回':'🛍️ 商店')+' 🪙'+(wallet?.coins??'…')
+ $('#shelf').hidden=!shopping
+ $('#special').hidden=!selected||shopping||finished
+ $('#special').textContent=selected?catalog[selected][0]+' · 點下方工具換回基本款':''
+ if(!shopping)return
+ for(let el of document.querySelectorAll('nav,aside,#tray,footer'))el.hidden=true
+ $('p[role=status]').textContent='買一次就能一直用'
+ $('#shelf').replaceChildren()
+ for(let [k,[name]] of Object.entries(catalog)){
+  const b=document.createElement('button'),owned=wallet.owned.includes(k),cost=wallet.prices[k]
+  b.innerHTML=name+'<strong>'+(owned?'✓ 使用':'🪙 '+cost)+'</strong>'
+  b.setAttribute('aria-pressed',selected===k)
+  b.onclick=()=>{
+   if(owned)return equip(k)
+   $('#sale h3').textContent=name
+   const diff=wallet.coins-cost
+   $('#receipt').textContent=diff<0?'還差 '+(-diff)+' 枚金幣':'花 '+cost+' 枚金幣，剩下 '+diff+' 枚'
+   $('#buy').disabled=diff<0
+   $('#buy').onclick=()=>{pending=k;$('#sale').close();send('buy',k)}
+   $('#sale').showModal()
+  }
+  $('#shelf').append(b)
+ }
+}
+$('#cancel').onclick=()=>$('#sale').close()
+$('#shop').onclick=()=>{shopping=!shopping;ui()}
+send('wallet')
+function ui(){
+ $('footer').hidden=false
+ for(let el of document.querySelectorAll('nav,aside,#tray'))el.hidden=finished
+ $('#tray').hidden=finished||tool===7
+ $('#pair').disabled=tool===1
+ $('#pair').setAttribute('aria-pressed',pair&&tool!==1)
+ $('#size').disabled=tool===1
+ $('#power').disabled=tool===7
+ $('#done').textContent=finished?'繼續':'完成'
+ $('p[role=status]').innerHTML=(finished?'完ㄨㄢˊ 成ㄔㄥˊ 了˙ㄌㄜ':tips[tool]).split(' ').map(w=>'<ruby>'+w[0]+'<rt>'+w.slice(1)+'</rt></ruby>').join('')
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',tool===i))
+ const tray=$('#tray')
+ tray.replaceChildren()
+ for(const v of tool===5?stickers:colors){
+  let b=document.createElement('button')
+  if(tool===5)b.textContent=v
+  else b.style.setProperty('--c',v)
+  b.setAttribute('aria-label',v);b.setAttribute('aria-pressed',picks[tool]===v)
+  b.onclick=()=>{picks[tool]=v;ui()};tray.append(b)
+ }
+ if(tool!==5){
+  let label=document.createElement('label')
+  label.innerHTML='＋<input type=color aria-label="自選色">'
+  const picker=label.querySelector('input')
+  picker.value=picks[tool]
+  if(!colors.includes(picks[tool])){label.style.background=picks[tool];label.setAttribute('aria-pressed',true)}
+  picker.onchange=()=>{picks[tool]=picker.value;ui()}
+  tray.append(label)
+ }
+ if(selected==='fairy'||selected==='aurora')tray.hidden=true
+ shelf()
+}
+tools.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>'+name.slice(0,-2)+'</span>'+name.slice(-2)
+ b.onclick=()=>{selected=null;tool=i;ui()};$('nav').append(b)
+})
+function paint({t,c,s,a,both,points,fx}){
+ if(fx&&!wallet?.owned.includes(fx))return
+ if(t===8)glow.clearRect(0,0,1254,1254)
+ if(t===8){ctx.clearRect(0,0,1254,1254);return}
+ pen.clearRect(0,0,1254,1254)
+ pen.fillStyle=pen.strokeStyle=c||'black'
+ pen.lineCap=pen.lineJoin='round'
+ for(let flip of both?[false,true]:[false]){
+  pen.save()
+  if(flip){pen.translate(1254,0);pen.scale(-1,1)}
+  let [x,y]=points[0]
+  if(fx==='heart'){
+   pen.translate(x,y);pen.scale(s/100,s/100)
+   pen.fill(new Path2D('M0 47 C-135 -44 -33 -89 0 -40 C33 -89 135 -44 0 47'))
+   pen.fillStyle='white';pen.beginPath();pen.arc(-35,-31,8,0,7);pen.fill()
+  }else if(fx==='fairy'){
+   pen.font=s+'px system-ui';pen.textAlign='center';pen.textBaseline='middle'
+   pen.fillText('🦋',x,y);pen.font=s*.46+'px system-ui';pen.fillText('🌸',x-s*.55,y+s*.25);pen.fillText('✨',x+s*.53,y-s*.26)
+  }else if(t===1){
+   pen.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
+   if(fx==='pearl'){
+    let gloss=pen.createLinearGradient(570,0,690,0)
+    for(let i=0;i<5;i++)gloss.addColorStop(i/4,[c,'#ffbbe4',c,'#fff6d6',c][i])
+    pen.fillStyle=gloss;pen.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
+    for(let j=0;j<7;j++){pen.fillStyle='white';pen.beginPath();pen.arc(587+j*13,872+(j%2)*5,2.8,0,7);pen.fill()}
+   }
+   pen.strokeStyle='#812832';pen.lineWidth=5;pen.stroke(new Path2D('M551 849 Q625 890 704 849'))
+   pen.strokeStyle='white';pen.stroke(new Path2D('M604 875 q20 5 38 0'))
+  }else if(t===2||t===3){
+   if(x>627){pen.translate(1254,0);pen.scale(-1,1)}
+   if(t===2){
+    let g=pen.createLinearGradient(0,620,0,620-s*.65)
+    g.addColorStop(0,c);g.addColorStop(1,c+'00');pen.fillStyle=g
+    if(fx==='aurora'){
+     g=pen.createLinearGradient(360,0,540,0)
+     ;['#25e1ca','#776cff','#ff7edc','#ffe685'].forEach((v,i)=>g.addColorStop(i/3,v))
+     pen.fillStyle=g
+    }
+    pen.fill(new Path2D('M346 654 Q464 474 548 683 Q498 552 346 654'))
+   }else{
+    pen.lineWidth=s*.14
+    pen.stroke(new Path2D('M340 630 Q357 652 391 626 Q498 560 541 677'))
+   }
+  }else if(t===5){
+   pen.font=s+'px system-ui';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(c,x,y)
+  }else if(t===6||t===7){
+   pen.lineWidth=t===6?s*.19:s
+   pen.beginPath();pen.moveTo(x+.1,y);for(let p of points)pen.lineTo(...p);pen.stroke()
+  }else for(let [u,v] of points){
+   pen.save();pen.translate(u,v)
+   if(t===0){
+    pen.scale(1.32,.85)
+    let g=pen.createRadialGradient(0,0,0,0,0,s)
+    g.addColorStop(0,c);g.addColorStop(1,c+'00');pen.fillStyle=g;pen.fillRect(-s,-s,2*s,2*s)
+   }else{
+    pen.scale(s/100,s/100)
+    for(let [dx,dy,r] of [[0,0,26],[-37,19,12],[28,-30,14],[36,22,7]]){
+     pen.save();pen.translate(dx,dy);pen.scale(r,r)
+     pen.fill(new Path2D('M0 -1 Q.1 -.1 1 0 Q.1 .1 0 1 Q-.1 .1 -1 0 Q-.1 -.1 0 -1'))
+     pen.restore()
+    }
+   }
+   pen.restore()
+  }
+  pen.restore()
+ }
+ if(fx==='shine'||t===7){
+  glow.save();glow.globalAlpha=t===7?1:a
+  if(t===7)glow.globalCompositeOperation='destination-out'
+  glow.drawImage(layer,0,0);glow.restore()
+  if(fx==='shine')return
+ }
+ ctx.save();ctx.globalAlpha=t===7?1:a
+ if(t===7)ctx.globalCompositeOperation='destination-out'
+ ctx.drawImage(layer,0,0);ctx.restore()
+}
+function refresh(){
+ glow.clearRect(0,0,1254,1254)
+ ctx.clearRect(0,0,1254,1254)
+ for(let entry of undo)paint(entry)
+ $('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length
+ try{sessionStorage.setItem(paintKey,JSON.stringify(undo))}catch{}
+}
+function point(e){
+ let r=canvas.getBoundingClientRect()
+ return [Math.round((e.clientX-r.left)*1254/r.width),Math.round((e.clientY-r.top)*1254/r.height)]
+}
+canvas.onpointerdown=e=>{
+ if(shopping||finished||stroke||pending)return
+ let [x,y]=point(e)
+ if(tool===1&&(Math.abs(x-627)>180||Math.abs(y-865)>110))return
+ if((tool===2||tool===3)&&(y<430||y>770))return
+ id=e.pointerId;canvas.setPointerCapture(id)
+ stroke={fx:selected,t:tool,c:picks[tool],s:+$('#size').value,a:$('#power').value/100,both:pair&&tool!==1,points:[[x,y]]}
+ ctx.save();base.getContext('2d').clearRect(0,0,1254,1254);base.getContext('2d').drawImage(canvas,0,0);ctx.restore()
+ paint(stroke)
+}
+const base=layer.cloneNode()
+canvas.onpointermove=e=>{
+ if(!stroke||e.pointerId!==id||[1,2,3].includes(stroke.t))return
+ let p=point(e),[x,y]=stroke.points.at(-1)
+ if(Math.hypot(p[0]-x,p[1]-y)<([0,4].includes(stroke.t)?stroke.s*.45:3))return
+ if(stroke.t===5||stroke.fx==="heart")stroke.points=[p];else stroke.points.push(p)
+ ctx.clearRect(0,0,1254,1254);ctx.drawImage(base,0,0);paint(stroke)
+}
+canvas.onlostpointercapture=e=>{
+ if(!stroke||e.pointerId!==id)return
+ undo.push(stroke);stroke=null;redo=[];refresh()
+}
+$('#pair').onclick=()=>{pair=!pair;ui()}
+$('#undo').onclick=()=>{redo.push(undo.pop());refresh()}
+$('#redo').onclick=()=>{undo.push(redo.pop());refresh()}
+$('#clearAll').onclick=()=>{undo.push({t:8});redo=[];refresh()}
+$('#done').onclick=()=>{finished=!finished;ui();if(finished)openAlbum()}
+$('#back').onclick=()=>parent.postMessage('closeMirror',location.origin)
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector("dialog[open]"))$('#back').click()})
+ui();refresh()
+</script>
+<style>
+#albumBtn{font-size:15px}
+#album{background:#fff9f1;color:#733955;width:min(94vw,690px);max-height:95dvh;border:3px solid white;border-radius:24px;padding:12px;box-shadow:0 10px 40px #73234440}
+#album::backdrop{background:#43193099}
+#album header{font-size:19px}
+#album .row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#album button,#album select{font:bold 16px system-ui;color:#713752;background:white;border:1px solid #edbccb;padding:7px;border-radius:14px;min-height:44px}
+#album .primary{background:#ad3465;color:white}
+#photo,#large{display:block;margin:auto;width:min(100%,46dvh,390px);border-radius:14px;box-shadow:0 4px 12px #56143826;touch-action:auto;background:none}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;padding:4px}
+#cards img{width:100%;display:block;border-radius:9px;margin-bottom:5px}
+#album small{font-size:14px}
+#album input{width:23px;height:23px;vertical-align:middle}
+#album a{color:inherit}
+#notice{font-size:15px;margin:5px}
+</style>
+<dialog id="album" aria-label="專屬造型相簿">
+<header>🎀 專屬造型相簿<button id="closeAlbum">✕</button></header>
+<div class="row"><button id="studio">📷 拍照</button><button id="library">📕 我的相簿</button></div>
+<div id="compose">
+<canvas id="photo" width="900" height="900"></canvas>
+<div class="row"><select id="bg" aria-label="背景"><option>🌸 櫻花</option><option>🌌 星空</option><option>🌊 海洋</option></select>
+<select id="border" aria-label="相框"><option>🎀 緞帶</option><option>⭐ 星星</option><option>🤍 白框</option></select>
+<label><input type="checkbox" id="friend">史迪奇</label></div>
+<button id="snap" class="primary">📸 拍下存入相簿</button>
+</div>
+<div id="cards" hidden></div>
+<div id="detail" hidden><img id="large" alt="造型照片"><div class="row">
+<button id="apply" class="primary">套用妝容</button><a id="download" download="MIYA.png">下載照片</a><button id="remove">刪除</button></div></div>
+<div id="notice" role="status"></div>
+<small>照片只保存在這個裝置的瀏覽器</small>
+</dialog>
+<script>
+const album=$('#album'),photo=$('#photo'),brush=photo.getContext('2d')
+const skin=new Image(),buddy=new Image()
+skin.src='mirror.webp'
+const defs=parent.document.querySelector('#look0')?.closest('defs')
+if(defs)buddy.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="376" viewBox="-101 -106 200 188">'+defs.outerHTML+'<use href="#look0"/></svg>')
+const trial=new URLSearchParams(location.search).has('trial')
+function archive(action,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(trial?'miyaMirrorTrial':'miyaMirror',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('photos',{keyPath:'id',autoIncrement:true})
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('photos',action==='getAll'?'readonly':'readwrite')
+   const store=tx.objectStore('photos'),result=store[action](value)
+   tx.oncomplete=()=>{db.close();resolve(result.result)}
+   tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+function notice(msg){$('#notice').textContent=msg}
+function page(id){
+ for(const panel of ['compose','cards','detail'])$('#'+panel).hidden=panel!==id
+ $('#studio').classList.toggle('primary',id==='compose')
+ $('#library').classList.toggle('primary',id!=='compose')
+ notice('');album.scrollTop=0
+}
+function compose(){
+ page('compose')
+ const bg=$('#bg').selectedIndex,frame=$('#border').selectedIndex
+ const g=brush.createLinearGradient(0,0,900,900)
+ const palette=[['#fff1c8','#ff9ec3'],['#322560','#947ddd'],['#8de5fa','#158bb2']][bg]
+ g.addColorStop(0,palette[0]);g.addColorStop(1,palette[1])
+ brush.fillStyle=g;brush.fillRect(0,0,900,900)
+ brush.textAlign='center';brush.textBaseline='middle'
+ for(let i=0;i<42;i++){
+  brush.font=(22+i%4*9)+'px system-ui'
+  brush.fillText(['🌸','✨','🫧'][bg],(i*163+32)%900,(i*257+36)%900)
+ }
+ brush.save()
+ brush.beginPath();brush.arc(450,437,348,0,7);brush.clip()
+ for(const img of [skin,canvas,$('#twinkle')])brush.drawImage(img,102,89,696,696)
+ brush.restore()
+ brush.strokeStyle=['#fff4ec','#ffe082','#fff'][frame];brush.lineWidth=17;brush.stroke()
+ brush.strokeRect(13,13,874,874)
+ if(frame!==2){
+  brush.font='82px system-ui'
+  for(const x of [73,827])brush.fillText(['🎀','⭐'][frame],x,74)
+ }
+ if($('#friend').checked)brush.drawImage(buddy,573,564,315,296)
+ brush.fillStyle='#fff';brush.beginPath();brush.roundRect(272,799,356,66,32);brush.fill()
+ brush.fillStyle='#8f3560';brush.font='bold 36px system-ui';brush.fillText('✦  M I Y A  ✦',450,835)
+}
+async function openAlbum(){
+ album.showModal()
+ try{await skin.decode();$('#friend').disabled=!defs;compose()}catch{notice('照片載入失敗，請重新開啟');$('#snap').disabled=true}
+}
+$('#albumBtn').onclick=openAlbum
+$('#closeAlbum').onclick=()=>album.close()
+$('#studio').onclick=compose
+$('#bg').onchange=$('#border').onchange=compose
+$('#friend').onchange=async()=>{
+ try{if($('#friend').checked)await buddy.decode();compose()}catch{$('#friend').checked=false;notice('史迪奇載入失敗')}
+}
+$('#snap').onclick=async()=>{
+ $('#snap').disabled=true
+ try{
+  const start=undo.map(entry=>entry.t).lastIndexOf(8)+1
+  const row={time:Date.now(),look:undo.slice(start),bg:$('#bg').selectedIndex,frame:$('#border').selectedIndex,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
+  row.id=await archive('add',row)
+  showPhoto(row);notice('已存入相簿 ✓')
+ }catch{notice('無法儲存，請檢查瀏覽器儲存空間')}
+ finally{$('#snap').disabled=false}
+}
+async function listPhotos(){
+ page('cards')
+ const cards=$('#cards');cards.replaceChildren()
+ try{
+  const rows=await archive('getAll')
+  if(!rows.length)notice('還沒有照片，先拍一張吧！')
+  for(const row of rows.reverse()){
+   const b=document.createElement('button'),img=new Image()
+   img.loading='lazy';img.src=row.image
+   b.append(img,new Date(row.time).toLocaleDateString('zh-TW'))
+   b.onclick=()=>showPhoto(row);cards.append(b)
+  }
+ }catch{notice('無法開啟相簿')}
+}
+$('#library').onclick=listPhotos
+function showPhoto(row){
+ page('detail')
+ $('#large').src=$('#download').href=row.image
+ $('#apply').onclick=()=>{
+  if(row.look.some(entry=>entry.fx&&!wallet?.owned.includes(entry.fx)))return notice('請先解鎖照片中的特殊用品')
+  undo.push({t:8},...row.look);redo=[]
+  $('#bg').selectedIndex=row.bg;$('#border').selectedIndex=row.frame;$('#friend').checked=row.friend
+  finished=false;shopping=false;selected=null;refresh();ui();album.close()
+ }
+ $('#remove').onclick=async()=>{
+  if(!confirm('要刪除這張照片嗎？'))return
+  try{await archive('delete',row.id);await listPhotos()}catch{notice('刪除失敗')}
+ }
+}
+</script></html>
