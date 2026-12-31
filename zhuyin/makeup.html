@@ -60,8 +60,27 @@ figure{position:relative}
  footer{grid-column:1/-1}
  #shelf{grid-template-columns:repeat(2,1fr)}
 }
+#wear{position:absolute;inset:0;background:none;pointer-events:none}
+#shelf{display:block;margin:0}
+#tabs,#goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:4px}
+#tabs{grid-template-columns:repeat(4,1fr)}
+#goods{max-height:min(40dvh,360px);overflow:auto;overscroll-behavior:contain;background:#f9e6e7;border-radius:16px;padding:8px}
+#shelf button{justify-content:center;flex-wrap:wrap;padding:4px;font-size:16px}
+#goods button{flex-direction:column;min-height:76px;font-size:15px}
+#offer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+#offer button{background:#a82b60;color:white;min-width:80px}
+#goods article{grid-column:1/-1;padding:8px;background:white;border-radius:13px;font-size:15px}
+#special input{width:90px;vertical-align:middle;height:40px}
+rt{font:11px system-ui} #goods rt{font-size:10px} #goods span{line-height:1.25} #offer{font-size:15px}
+@media(min-width:740px) and (orientation:portrait){
+ section:has(#shelf:not([hidden])){display:block;height:395px}
+ #tabs{grid-template-columns:repeat(7,1fr)}
+ #goods{grid-template-columns:repeat(5,1fr);max-height:201px}
+ #goods article{grid-column:span 2}
+ #special{padding:0}
+}
 </style>
-<main><figure><canvas width="1254" height="1254" aria-label="MIYA 的臉"></canvas><canvas id="twinkle" width="1254" height="1254" aria-hidden="true"></canvas></figure>
+<main><figure><canvas width="1254" height="1254" aria-label="MIYA 的臉"></canvas><canvas id="twinkle" width="1254" height="1254" aria-hidden="true"></canvas><canvas id="wear" width="1254" height="1254"></canvas></figure>
 <section><header>🎀 MIYA<button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">✕</button></header>
 <div id="shelf" hidden></div><div id="special" hidden></div>
 <dialog id="sale"><h3></h3><p id="receipt"></p><button id="cancel">取消</button><button id="buy">確認購買</button></dialog>
@@ -69,6 +88,7 @@ figure{position:relative}
 <aside><label>濃淡<input id="power" type="range" min="10" max="100" value="75"></label><label>大小<input id="size" type="range" min="20" max="150" value="90"></label><button id="pair" aria-pressed="false">左右同步</button></aside>
 <p role="status"></p>
 <footer><button id="undo">↶ 復原</button><button id="redo">重做</button><button id="clearAll">卸妝</button><button id="done">完成</button></footer></section></main>
+<script src="boutique.js?v=3.10"></script>
 <script>
 const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d')
 const tools=['🌸腮紅','💄唇彩','🎨眼影','🖌️眼線','✨亮粉','🦋貼紙','🖍️畫筆','🧽擦拭']
@@ -97,34 +117,204 @@ window.addEventListener('message',e=>{
  ui()
  if(wallet.error)$('p[role=status]').textContent=wallet.error
 })
+const sets=[
+ ['櫻花公主','sakura wreath petals','🌸 櫻花相框'],
+ ['海洋公主','sea pearls bubble','🐚 海底世界背景'],
+ ['夢幻獨角獸','horn rainbow halo','🌈 彩虹相框'],
+ ['皇家公主','crown royal diamond','🏰 皇家宮殿背景'],
+ ['星空精靈','night moon galaxy','🌠 星空相框']
+]
+const owned=k=>wallet?.owned.includes(k)
+const unlocked=i=>sets[i][1].split(' ').every(owned)
+let tab='彩妝',preview=null,drag=null
+const slot=k=>({peach:'腮紅',sakura:'腮紅',jelly:'唇',diamond:'唇',liner:'眼線',sea:'眼影',night:'眼影',candy:'眼影'})[k]||beautyGoods[k].group
+function outfit(){
+ const result={}
+ for(const e of undo.slice(undo.map(o=>o.t).lastIndexOf(8)+1)){
+  if(e.t===9&&owned(e.fx))result[slot(e.fx)]=e
+  if(e.t===10)delete result[e.slot]
+ }
+ return result
+}
+function commit(e){undo.push(e);redo=[];refresh()}
 function equip(k){
- selected=k;tool=catalog[k][1];shopping=finished=false
+ preview=null;shopping=finished=false
+ if(catalog[k]){selected=k;tool=catalog[k][1]}
+ else{
+  selected=k;tool=5
+  if(outfit()[slot(k)]?.fx!==k)commit({t:9,fx:k,x:405,y:814,scale:1,angle:0})
+ }
  ui()
 }
+const phonetics={彩妝:'ㄘㄞˇ ㄓㄨㄤ',頭飾:'ㄊㄡˊ ㄕˋ',飾品:'ㄕˋ ㄆㄧㄣˇ',彩繪:'ㄘㄞˇ ㄏㄨㄟˋ',特效:'ㄊㄜˋ ㄒㄧㄠˋ',收藏:'ㄕㄡ ㄘㄤˊ',套裝:'ㄊㄠˋ ㄓㄨㄤ',試戴:'ㄕˋ ㄉㄞˋ',使用:'ㄕˇ ㄩㄥˋ',購買:'ㄍㄡˋ ㄇㄞˇ',取下:'ㄑㄩˇ ㄒㄧㄚˋ',返回:'ㄈㄢˇ ㄏㄨㄟˊ',取消:'ㄑㄩˇ ㄒㄧㄠ',確認:'ㄑㄩㄝˋ ㄖㄣˋ',商店:'ㄕㄤ ㄉㄧㄢˋ',旋轉:'ㄒㄩㄢˊ ㄓㄨㄢˇ',大小:'ㄉㄚˋ ㄒㄧㄠˇ'}
+const readings=Object.fromEntries(`愛ㄞˋ 心ㄒㄧㄣ 腮ㄙㄞ 紅ㄏㄨㄥˊ 花ㄏㄨㄚ 仙ㄒㄧㄢ 子˙ㄗ 彩ㄘㄞˇ 繪ㄏㄨㄟˋ 極ㄐㄧˊ 光ㄍㄨㄤ 眼ㄧㄢˇ 影ㄧㄥˇ 珍ㄓㄣ 珠ㄓㄨ 唇ㄔㄨㄣˊ 蜜ㄇㄧˋ 星ㄒㄧㄥ 閃ㄕㄢˇ 粉ㄈㄣˇ 水ㄕㄨㄟˇ 桃ㄊㄠˊ 草ㄘㄠˇ 莓ㄇㄟˊ 果ㄍㄨㄛˇ 凍ㄉㄨㄥˋ 櫻ㄧㄥ 糖ㄊㄤˊ 蝴ㄏㄨˊ 蝶ㄉㄧㄝˊ 線ㄒㄧㄢˋ 人ㄖㄣˊ 魚ㄩˊ 鑽ㄗㄨㄢˋ 石ㄕˊ 空ㄎㄨㄥ 結ㄐㄧㄝˊ 小ㄒㄧㄠˇ 髮ㄈㄚˇ 夾ㄐㄧㄚˊ 貓ㄇㄠ 咪ㄇㄧ 耳ㄦˇ 朵ㄉㄨㄛˇ 兔ㄊㄨˋ 環ㄏㄨㄢˊ 獨ㄉㄨˊ 角ㄐㄧㄠˇ 獸ㄕㄡˋ 頭ㄊㄡˊ 飾ㄕˋ 公ㄍㄨㄥ 主ㄓㄨˇ 皇ㄏㄨㄤˊ 冠ㄍㄨㄢ 項ㄒㄧㄤˋ 鍊ㄌㄧㄢˋ 月ㄩㄝˋ 亮ㄌㄧㄤˋ 寶ㄅㄠˇ 家ㄐㄧㄚ 鬍ㄏㄨˊ 鬚ㄒㄩ 貼ㄊㄧㄝ 紙ㄓˇ 組ㄗㄨˇ 虹ㄏㄨㄥˊ 臉ㄌㄧㄢˇ 雪ㄒㄩㄝˇ 片ㄆㄧㄢˋ 晶ㄐㄧㄥ 動ㄉㄨㄥˋ 態ㄊㄞˋ 流ㄌㄧㄡˊ 夢ㄇㄥˋ 幻ㄏㄨㄢˋ 泡ㄆㄠˋ 繞ㄖㄠˋ 飄ㄆㄧㄠ 落ㄌㄨㄛˋ 冰ㄅㄧㄥ 世ㄕˋ 界ㄐㄧㄝˋ 園ㄩㄢˊ 銀ㄧㄣˊ 河ㄏㄜˊ 天ㄊㄧㄢ 使ㄕˇ 翅ㄔˋ 膀ㄅㄤˇ 還ㄏㄞˊ 差ㄔㄚ 拖ㄊㄨㄛ 相ㄒㄧㄤˋ 簿ㄅㄨˋ`.split(' ').map(v=>[v[0],v.slice(1)]))
+function ruby(s){return [...s].map((c,i)=>'<ruby>'+c+'<rt>'+(phonetics[s]?.split(' ')[i]||readings[c]||'')+'</rt></ruby>').join('')}
 function shelf(){
- $('#shop').textContent=(shopping?'‹ 返回':'🛍️ 商店')+' 🪙'+(wallet?.coins??'…')
+ refresh()
+ $('#shop').innerHTML=(shopping?'‹ '+ruby('返回'):'🛍️ '+ruby('商店'))+' 🪙'+(wallet?.coins??'…')
+ $('#albumBtn').innerHTML='📕 '+ruby('相簿');$('#albumBtn').disabled=shopping
  $('#shelf').hidden=!shopping
- $('#special').hidden=!selected||shopping||finished
- $('#special').textContent=selected?catalog[selected][0]+' · 點下方工具換回基本款':''
- if(!shopping)return
- for(let el of document.querySelectorAll('nav,aside,#tray,footer'))el.hidden=true
- $('p[role=status]').textContent='買一次就能一直用'
- $('#shelf').replaceChildren()
- for(let [k,[name]] of Object.entries(catalog)){
-  const b=document.createElement('button'),owned=wallet.owned.includes(k),cost=wallet.prices[k]
-  b.innerHTML=name+'<strong>'+(owned?'✓ 使用':'🪙 '+cost)+'</strong>'
-  b.setAttribute('aria-pressed',selected===k)
-  b.onclick=()=>{
-   if(owned)return equip(k)
-   $('#sale h3').textContent=name
-   const diff=wallet.coins-cost
-   $('#receipt').textContent=diff<0?'還差 '+(-diff)+' 枚金幣':'花 '+cost+' 枚金幣，剩下 '+diff+' 枚'
-   $('#buy').disabled=diff<0
-   $('#buy').onclick=()=>{pending=k;$('#sale').close();send('buy',k)}
-   $('#sale').showModal()
-  }
-  $('#shelf').append(b)
+ const special=$('#special')
+ special.hidden=!selected||shopping||finished
+ if(!shopping){
+  preview=null
+  if(selected&&!catalog[selected]){
+   const item=outfit()[slot(selected)]
+   special.hidden=finished||item?.fx!==selected
+   special.innerHTML=ruby(beautyGoods[selected].name)+' <button id="off">'+ruby('取下')+'</button>'
+   $('#off').onclick=()=>{commit({t:10,slot:slot(selected)});selected=null;ui()}
+   if(item?.fx===selected&&slot(selected)==='彩繪'){
+    for(const [field,label,min,max] of [['scale','大小',0.4,2],['angle','旋轉',-180,180]]){
+     const input=document.createElement('input')
+     input.type='range';input.min=min;input.max=max;input.step=field==='scale'?0.05:1;input.value=item[field];input.ariaLabel=label
+     input.oninput=()=>{preview={...item,[field]:+input.value};renderWear()}
+     input.onchange=()=>{commit({...item,[field]:+input.value});ui()}
+     special.insertAdjacentHTML('beforeend',ruby(label));special.append(input)
+    }
+    $('#tray').hidden=true
+   }
+  }else special.textContent=selected?catalog[selected][0]+' · 點下方工具換回基本款':''
+  renderWear();return
  }
+ for(let el of document.querySelectorAll('nav,aside,#tray,footer'))el.hidden=true
+ $('p[role=status]').textContent=''
+ $('#shelf').innerHTML='<div id="tabs"></div><div id="goods"></div><div id="offer"></div>'
+ for(const name of ['彩妝','頭飾','飾品','彩繪','特效','收藏','套裝']){
+  const b=document.createElement('button');b.innerHTML=ruby(name)
+  b.setAttribute('aria-pressed',tab===name)
+  b.onclick=()=>{tab=name;preview=null;shelf()};$('#tabs').append(b)
+ }
+ const grid=$('#goods')
+ if(tab==='套裝'){
+  sets.forEach(([name,keys,reward],i)=>{
+   const list=keys.split(' ')
+   grid.insertAdjacentHTML('beforeend','<article>'+name+' · '+list.filter(owned).length+'/3<br>'+list.map(k=>(owned(k)?'✓':'○')+beautyGoods[k].name).join(' ')+'<br>'+(unlocked(i)?'✓':'🔒')+reward+'</article>')
+  })
+ }else for(const [k,{name,icon,group,price}] of Object.entries(beautyGoods)){
+  if(tab==='收藏'?!owned(k):tab!==(group==='耳環'||group==='項鍊'?'飾品':group))continue
+  const b=document.createElement('button')
+  b.innerHTML='<span>'+icon+' '+ruby(name)+'</span><strong>'+(owned(k)?'✓':'🪙'+price)+'</strong>'
+  b.dataset.key=k
+  b.onclick=()=>{
+   preview=outfit()[slot(k)]?.fx===k?outfit()[slot(k)]:{fx:k,x:405,y:814,scale:1,angle:0}
+   refresh()
+   if(catalog[k])paint({fx:k,t:catalog[k][1],points:[[410,k==='aurora'?591:793]],a:.85,both:true,s:103,c:'#f24a81'},true)
+   grid.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))
+   const diff=wallet.coins-price
+   $('#offer').innerHTML='<span>'+ruby('試戴')+' '+ruby(name)+(owned(k)?'':diff<0?' · '+ruby('還差')+' 🪙'+(-diff):' · 🪙'+price)+'</span><button>'+ruby(owned(k)?'使用':'購買')+'</button>'
+   const action=$('#offer button')
+   action.disabled=!owned(k)&&diff<0
+   action.onclick=()=>{
+    if(owned(k))return equip(k)
+    $('#sale h3').innerHTML=icon+ruby(name)
+    $('#receipt').textContent='🪙 '+wallet.coins+' − '+price+' ＝ '+diff
+    $('#cancel').innerHTML=ruby('取消');$('#buy').innerHTML=ruby('確認')+ruby('購買')
+    $('#buy').onclick=()=>{pending=k;$('#sale').close();send('buy',k)}
+    $('#sale').showModal()
+   }
+  }
+  grid.append(b)
+ }
+ if(!grid.children.length)grid.textContent='還沒有收藏，先去試戴吧！'
+ if(tab!=='套裝'&&grid.firstElementChild)grid.firstElementChild.click()
+ else renderWear()
+}
+const wearCanvas=$('#wear'),w=wearCanvas.getContext('2d')
+let animation
+function renderWear(){
+ cancelAnimationFrame(animation)
+ const items=outfit()
+ if(preview&&!catalog[preview.fx])items[slot(preview.fx)]=preview
+ const animated=Object.values(items).some(e=>slot(e.fx)==='特效'||['flutter','night','diamond'].includes(e.fx))
+ function draw(){
+  const time=performance.now()/1000
+  w.clearRect(0,0,1254,1254)
+  w.textAlign='center';w.textBaseline='middle'
+  for(const item of Object.values(items))drawItem(item,time)
+  if(animated&&!matchMedia('(prefers-reduced-motion: reduce)').matches)animation=requestAnimationFrame(draw)
+ }
+ draw()
+}
+function stamp(icon,x,y,size){
+ w.font=size+'px system-ui';w.fillText(icon,x,y)
+}
+function drawItem({fx:k,x,y,angle,scale},t){
+ const {icon,group}=beautyGoods[k]
+ w.save()
+ if(group==='頭飾'){
+  if(k==='wreath')for(let i=-5;i<=5;i++)stamp(i%2?'🌸':'🌼',627+i*65,140+i*i*6,103)
+  else if(['bunny','cat','horn'].includes(k)){
+   for(const side of k==='horn'?[0]:[-1,1]){
+    w.save();w.translate(627+side*213,242);w.rotate(side*.32)
+    for(const size of [1,.68]){
+     w.scale(size,size);w.fillStyle=size===1?(k==='cat'?'#644064':'#fff5e5'):(side?'#ff9aba':'#fac050')
+     w.beginPath()
+     if(k==='bunny')w.ellipse(0,-45,65,166,0,0,7)
+     else {w.moveTo(-89,17);w.lineTo(0,-205);w.lineTo(89,17)}
+     w.fill()
+    }
+    w.restore()
+   }
+   stamp(k==='horn'?'🌺':'🎀',627,194,155)
+  }else if(k==='flower'||k==='berry')stamp(icon,319,358,143)
+  else stamp(icon,627,164,325)
+ }else if(group==='耳環'){
+  for(const a of [283,971]){stamp('🔸',a,813,36);stamp(icon,a,862,86)}
+ }else if(group==='項鍊'){
+  for(let i=-9;i<=9;i++){
+   w.fillStyle=k==='pearls'?'ivory':'#f5ba42';w.strokeStyle='#ae7849'
+   w.beginPath();w.arc(627+i*16,1115-i*i*.96,k==='pearls'?11:7,0,7);w.fill();w.stroke()
+  }
+  stamp(icon,627,1149,89)
+ }else if(group==='彩繪'){
+  w.translate(x,y);w.rotate(angle*Math.PI/180);w.scale(scale,scale)
+  if(k==='whiskers'){
+   w.strokeStyle='#5c3549';w.lineWidth=7;w.lineCap='round'
+   for(const i of [-1,0,1]){w.beginPath();w.moveTo(35,10*i);w.lineTo(-103,i*38);w.stroke()}
+  }else{
+   stamp(icon,0,k==='flutter'?17*Math.sin(t*4):0,109)
+   if(k!=='flutter')for(let i=0;i<3;i++)stamp(k==='sweets'?['🍭','🍫','🍩'][i]:icon,68-i*54,-35-i*19,38-i*5)
+  }
+ }else if(group==='特效'){
+  if(k==='halo')stamp(icon,627,214+20*Math.sin(t*2),403)
+  else if(k==='wings'){
+   for(const side of [-1,1]){
+    w.save();w.translate(627+side*312,1000);w.scale(side,1);w.rotate(.14*Math.sin(t*4))
+    for(let i=0;i<6;i++){
+     w.rotate(.19);w.beginPath();w.ellipse(80,-122,49,206-i*14,.35,0,7)
+     w.fillStyle='#fffdf4';w.fill();w.strokeStyle='#e0c5fc';w.lineWidth=4;w.stroke()
+    }
+    w.restore()
+   }
+  }else for(let i=0;i<19;i++){
+   let h=(i*199+t*(86+i*4))%1320
+   let a=(i%2?1010:225)+104*Math.sin(i*8+t)
+   if(k==='garden'){a=627+475*Math.cos(t*.6+i*3);h=627+510*Math.sin(t*.6+i*3)}
+   stamp(k==='galaxy'?(i%4?'✨':'🌠'):icon,a,['bubble','hearts'].includes(k)?1320-h:h,39+i%5*10)
+  }
+ }else if(k==='jelly'||k==='diamond'){
+  w.fillStyle=k==='jelly'?'#ff456ba6':'#eb558cbf'
+  w.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
+  w.fillStyle='white';w.fillRect(607,879,42,5)
+  if(k==='diamond')stamp('✨',665,864,37+13*Math.sin(t*5))
+ }else for(const flip of [false,true]){
+  w.save();if(flip){w.translate(1254,0);w.scale(-1,1)}
+  if(k==='peach'){
+   let g=w.createRadialGradient(401,797,0,401,797,108)
+   g.addColorStop(0,'#ff725cad');g.addColorStop(1,'#ff896000');w.fillStyle=g;w.fillRect(290,684,220,220)
+  }else if(k==='sakura'){w.globalAlpha=.73;stamp('🌸',400,798,100)}
+  else if(k==='liner'){
+   w.strokeStyle='#61397c';w.lineWidth=10;w.stroke(new Path2D('M307 590 Q355 649 390 621 Q480 551 541 677'));stamp('🦋',328,596,66)
+  }else{
+   let g=w.createLinearGradient(343,0,545,0)
+   const pair={sea:['#29deda','#8747ef'],night:['#272f92','#ad57cc'],candy:['#fc5ea6','#ffca67']}[k]
+   g.addColorStop(0,pair[0]);g.addColorStop(1,pair[1]);w.fillStyle=g
+   w.fill(new Path2D('M346 654 Q464 474 548 683 Q498 552 346 654'))
+   if(k!=='candy')stamp('✨',447,586,k==='sea'?29:35+12*Math.sin(5*t))
+  }
+  w.restore()
+ }
+ w.restore()
 }
 $('#cancel').onclick=()=>$('#sale').close()
 $('#shop').onclick=()=>{shopping=!shopping;ui()}
@@ -158,6 +348,10 @@ function ui(){
   picker.onchange=()=>{picks[tool]=picker.value;ui()}
   tray.append(label)
  }
+ if(selected&&!catalog[selected]){
+  tray.hidden=true;$('aside').hidden=true
+  $('p[role=status]').textContent=slot(selected)==='彩繪'?'拖ㄊㄨㄛ 動ㄉㄨㄥˋ 彩ㄘㄞˇ 繪ㄏㄨㄟˋ':'✓ '+beautyGoods[selected].name
+ }
  if(selected==='fairy'||selected==='aurora')tray.hidden=true
  shelf()
 }
@@ -166,8 +360,9 @@ tools.forEach((name,i)=>{
  b.innerHTML='<span>'+name.slice(0,-2)+'</span>'+name.slice(-2)
  b.onclick=()=>{selected=null;tool=i;ui()};$('nav').append(b)
 })
-function paint({t,c,s,a,both,points,fx}){
- if(fx&&!wallet?.owned.includes(fx))return
+function paint({t,c,s,a,both,points,fx},sample=false){
+ if(t>=9)return
+ if(!sample&&fx&&!wallet?.owned.includes(fx))return
  if(t===8)glow.clearRect(0,0,1254,1254)
  if(t===8){ctx.clearRect(0,0,1254,1254);return}
  pen.clearRect(0,0,1254,1254)
@@ -246,6 +441,7 @@ function refresh(){
  glow.clearRect(0,0,1254,1254)
  ctx.clearRect(0,0,1254,1254)
  for(let entry of undo)paint(entry)
+ renderWear()
  $('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length
  try{sessionStorage.setItem(paintKey,JSON.stringify(undo))}catch{}
 }
@@ -256,6 +452,13 @@ function point(e){
 canvas.onpointerdown=e=>{
  if(shopping||finished||stroke||pending)return
  let [x,y]=point(e)
+ if(selected&&!catalog[selected]){
+  if(slot(selected)==='彩繪'&&outfit()['彩繪']?.fx===selected){
+   drag=e.pointerId;canvas.setPointerCapture(drag)
+   preview={...outfit()['彩繪'],x,y};renderWear()
+  }
+  return
+ }
  if(tool===1&&(Math.abs(x-627)>180||Math.abs(y-865)>110))return
  if((tool===2||tool===3)&&(y<430||y>770))return
  id=e.pointerId;canvas.setPointerCapture(id)
@@ -265,6 +468,7 @@ canvas.onpointerdown=e=>{
 }
 const base=layer.cloneNode()
 canvas.onpointermove=e=>{
+ if(e.pointerId===drag&&preview){[preview.x,preview.y]=point(e);renderWear();return}
  if(!stroke||e.pointerId!==id||[1,2,3].includes(stroke.t))return
  let p=point(e),[x,y]=stroke.points.at(-1)
  if(Math.hypot(p[0]-x,p[1]-y)<([0,4].includes(stroke.t)?stroke.s*.45:3))return
@@ -272,13 +476,14 @@ canvas.onpointermove=e=>{
  ctx.clearRect(0,0,1254,1254);ctx.drawImage(base,0,0);paint(stroke)
 }
 canvas.onlostpointercapture=e=>{
+ if(e.pointerId===drag){drag=null;if(preview&&!shopping){commit(preview);ui()}return}
  if(!stroke||e.pointerId!==id)return
  undo.push(stroke);stroke=null;redo=[];refresh()
 }
 $('#pair').onclick=()=>{pair=!pair;ui()}
-$('#undo').onclick=()=>{redo.push(undo.pop());refresh()}
-$('#redo').onclick=()=>{undo.push(redo.pop());refresh()}
-$('#clearAll').onclick=()=>{undo.push({t:8});redo=[];refresh()}
+$('#undo').onclick=()=>{redo.push(undo.pop());ui()}
+$('#redo').onclick=()=>{undo.push(redo.pop());ui()}
+$('#clearAll').onclick=()=>{selected=null;commit({t:8});ui()}
 $('#done').onclick=()=>{finished=!finished;ui();if(finished)openAlbum()}
 $('#back').onclick=()=>parent.postMessage('closeMirror',location.origin)
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector("dialog[open]"))$('#back').click()})
@@ -345,31 +550,38 @@ function page(id){
 }
 function compose(){
  page('compose')
- const bg=$('#bg').selectedIndex,frame=$('#border').selectedIndex
+ const bg=+$('#bg').value,frame=+$('#border').value
  const g=brush.createLinearGradient(0,0,900,900)
- const palette=[['#fff1c8','#ff9ec3'],['#322560','#947ddd'],['#8de5fa','#158bb2']][bg]
+ const palette=[['#fff1c8','#ff9ec3'],['#322560','#947ddd'],['#8de5fa','#158bb2'],['#73e8de','#065398'],['#ffda88','#b13b78']][bg]
  g.addColorStop(0,palette[0]);g.addColorStop(1,palette[1])
  brush.fillStyle=g;brush.fillRect(0,0,900,900)
  brush.textAlign='center';brush.textBaseline='middle'
  for(let i=0;i<42;i++){
   brush.font=(22+i%4*9)+'px system-ui'
-  brush.fillText(['🌸','✨','🫧'][bg],(i*163+32)%900,(i*257+36)%900)
+  brush.fillText(['🌸','✨','🫧','🐚','🏰'][bg],(i*163+32)%900,(i*257+36)%900)
  }
  brush.save()
  brush.beginPath();brush.arc(450,437,348,0,7);brush.clip()
- for(const img of [skin,canvas,$('#twinkle')])brush.drawImage(img,102,89,696,696)
+ for(const img of [skin,canvas,$('#twinkle'),wearCanvas])brush.drawImage(img,102,89,696,696)
  brush.restore()
- brush.strokeStyle=['#fff4ec','#ffe082','#fff'][frame];brush.lineWidth=17;brush.stroke()
+ brush.strokeStyle=['#fff4ec','#ffe082','#fff','#ff9eba','#9adfff','#975fe6'][frame];brush.lineWidth=17;brush.stroke()
  brush.strokeRect(13,13,874,874)
  if(frame!==2){
   brush.font='82px system-ui'
-  for(const x of [73,827])brush.fillText(['🎀','⭐'][frame],x,74)
+  for(const x of [73,827])brush.fillText(['🎀','⭐','','🌸','🌈','🌠'][frame],x,74)
  }
  if($('#friend').checked)brush.drawImage(buddy,573,564,315,296)
  brush.fillStyle='#fff';brush.beginPath();brush.roundRect(272,799,356,66,32);brush.fill()
  brush.fillStyle='#8f3560';brush.font='bold 36px system-ui';brush.fillText('✦  M I Y A  ✦',450,835)
 }
 async function openAlbum(){
+ if(shopping||preview||pending)return
+ for(const [id,ids] of [['bg',[1,3]],['border',[0,2,4]]]){
+  const select=$('#'+id)
+  select.length=3
+  Array.from(select.options).forEach((o,i)=>o.value=i)
+  ids.forEach((i,n)=>{if(unlocked(i))select.add(new Option(sets[i][2],3+n))})
+ }
  album.showModal()
  try{await skin.decode();$('#friend').disabled=!defs;compose()}catch{notice('照片載入失敗，請重新開啟');$('#snap').disabled=true}
 }
@@ -384,7 +596,7 @@ $('#snap').onclick=async()=>{
  $('#snap').disabled=true
  try{
   const start=undo.map(entry=>entry.t).lastIndexOf(8)+1
-  const row={time:Date.now(),look:undo.slice(start),bg:$('#bg').selectedIndex,frame:$('#border').selectedIndex,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
+  const row={time:Date.now(),look:undo.slice(start),bg:+$('#bg').value,frame:+$('#border').value,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
   row.id=await archive('add',row)
   showPhoto(row);notice('已存入相簿 ✓')
  }catch{notice('無法儲存，請檢查瀏覽器儲存空間')}
@@ -411,7 +623,7 @@ function showPhoto(row){
  $('#apply').onclick=()=>{
   if(row.look.some(entry=>entry.fx&&!wallet?.owned.includes(entry.fx)))return notice('請先解鎖照片中的特殊用品')
   undo.push({t:8},...row.look);redo=[]
-  $('#bg').selectedIndex=row.bg;$('#border').selectedIndex=row.frame;$('#friend').checked=row.friend
+  $('#bg').value=row.bg;$('#border').value=row.frame;$('#friend').checked=row.friend
   finished=false;shopping=false;selected=null;refresh();ui();album.close()
  }
  $('#remove').onclick=async()=>{
