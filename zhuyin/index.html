@@ -408,7 +408,7 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.20</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.30</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script src="boutique.js?v=3.10"></script>
 <script>
@@ -1946,10 +1946,18 @@ function bindBedtime(room){
  mirror.onclick=()=>{
   const modal=document.createElement('dialog')
   modal.id='mirrorGame'
-  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.10.2"></iframe>'
+  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.30"></iframe>'
   document.body.append(modal)
   function closeMirror(e){
    if(e.source!==modal.firstChild.contentWindow||e.origin!==location.origin)return
+   if(e.data?.type==='carry330'){
+    const {frames,entries}=e.data.item||{}
+    if(!Array.isArray(frames)||!Array.isArray(entries)||frames.length>8||!frames.every(x=>/^data:image\/(webp|png);base64,/.test(x)))return
+    try{localStorage.setItem('miya.roomLook330',JSON.stringify({frames,entries}))}catch{return alert('儲存空間不足，請清出空間再試')}
+    awakeUntil=Date.now()+30000
+    dressFace();sync();modal.close()
+    return
+   }
    if(e.data==='closeMirror')return modal.close()
    const prices=Object.fromEntries(Object.entries(beautyGoods).map(([k,v])=>[k,v.price]))
    if(!['wallet','buy'].includes(e.data?.type))return
@@ -1975,9 +1983,30 @@ function bindBedtime(room){
   }
   window.addEventListener('message',closeMirror)
   modal.onclose=()=>{window.removeEventListener('message',closeMirror);modal.remove();refreshBedtime()}
+  modal.oncancel=e=>{e.preventDefault();modal.firstChild.contentDocument?.getElementById("back")?.click()}
   modal.showModal()
  }
- room.append(wake,art,foam,bath,mirror)
+ const clear=document.createElement('button')
+ clear.textContent='🫧 卸妝'
+ clear.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:3%;z-index:12;font-size:clamp(13px,3cqw,18px);padding:6px 10px;background:white;color:#853457'
+ clear.onclick=()=>{localStorage.removeItem('miya.roomLook330');sessionStorage.removeItem('miya.paint2');dressFace()}
+ room.append(wake,art,foam,bath,mirror,clear)
+ standing.style.position='relative'
+ const mask=document.createElement('span')
+ mask.style.cssText='position:absolute;inset:0;pointer-events:none'
+ standing.append(mask)
+ function dressFace(){
+  let frames=[]
+  try{frames=JSON.parse(localStorage.getItem('miya.roomLook330'))?.frames||[]}catch{}
+  clear.style.display=frames.length?"":"none";mask.replaceChildren()
+  frames.forEach((src,i)=>{
+   const img=new Image();img.src=src;img.alt=''
+   img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom'
+   mask.append(img)
+   if(frames.length>1)img.animate(frames.map((_,n)=>({opacity:n===i?1:0,easing:'steps(1,end)',offset:n/frames.length})).concat({opacity:i===0?1:0}),{duration:1680,iterations:Infinity})
+  })
+ }
+ dressFace()
  function sync(){
   if(!room.isConnected)return
   clearTimeout(sleepTimer)

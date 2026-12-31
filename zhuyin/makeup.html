@@ -112,7 +112,10 @@ const picks=[colors[0],colors[2],colors[4],colors[10],colors[8],stickers[0],colo
 const layer=document.createElement('canvas')
 layer.width=layer.height=1254
 const pen=layer.getContext('2d')
-try{undo=JSON.parse(sessionStorage.getItem(paintKey))||[]}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem('miya.roomLook330'))
+ undo=JSON.parse(sessionStorage.getItem(paintKey))||saved?.entries||[]
+}catch{}
 const catalog={
  heart:['💗 愛心腮紅',0],fairy:['🧚 花仙子彩繪',5],aurora:['🌈 極光眼影',2],pearl:['🫧 珍珠唇蜜',1],shine:['🌟 星光閃粉',4]
 }
@@ -499,7 +502,7 @@ $('#undo').onclick=()=>{redo.push(undo.pop());ui()}
 $('#redo').onclick=()=>{undo.push(redo.pop());ui()}
 $('#clearAll').onclick=()=>{selected=null;commit({t:8});ui()}
 $('#done').onclick=()=>{finished=!finished;ui();if(finished)openAlbum()}
-$('#back').onclick=()=>parent.postMessage('closeMirror',location.origin)
+$('#back').onclick=()=>carryHome(undo.slice(undo.map(e=>e.t).lastIndexOf(8)+1))
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector("dialog[open]"))$('#back').click()})
 ui();refresh()
 </script>
@@ -531,7 +534,7 @@ ui();refresh()
 </div>
 <div id="cards" hidden></div>
 <div id="detail" hidden><img id="large" alt="造型照片"><div class="row">
-<button id="apply" class="primary">套用妝容</button><a id="download" download="MIYA.png">下載照片</a><button id="remove">刪除</button></div></div>
+<button class="primary" id="photoHome">🏠 帶回小屋</button><button id="apply" class="primary">套用妝容</button><a id="download" download="MIYA.png">下載照片</a><button id="remove">刪除</button></div></div>
 <div id="notice" role="status"></div>
 <small>照片只保存在這個裝置的瀏覽器</small>
 </dialog>
@@ -634,7 +637,7 @@ $('#library').onclick=listPhotos
 function showPhoto(row){
  page('detail')
  $('#large').src=$('#download').href=row.image
- $('#apply').onclick=()=>{
+ $('#photoHome').onclick=()=>{if(Array.isArray(row.look))carryHome(row.look);else notice('照片缺少妝容資料')};$('#apply').onclick=()=>{
   if(row.look.some(entry=>entry.fx&&!wallet?.owned.includes(entry.fx)))return notice('請先解鎖照片中的特殊用品')
   undo.push({t:8},...row.look);redo=[]
   $('#bg').value=row.bg;$('#border').value=row.frame;$('#friend').checked=row.friend
@@ -644,5 +647,31 @@ function showPhoto(row){
   if(!confirm('要刪除這張照片嗎？'))return
   try{await archive('delete',row.id);await listPhotos()}catch{notice('刪除失敗')}
  }
+}
+function carryHome(entries){
+ if(!wallet||pending||stroke)return
+ if(entries.some(e=>e.fx&&!owned(e.fx)))return alert('請先解鎖照片中的特殊用品')
+
+ try{
+  undo=entries;preview=null;refresh()
+  const layer=document.createElement('canvas')
+  layer.width=512;layer.height=768
+  const g=layer.getContext('2d')
+  g.scale(2,2)
+  g.translate(124,77);g.rotate(.585);g.scale(.117,.117);g.translate(-627,-690)
+  g.drawImage(canvas,0,0);g.drawImage($('#twinkle'),0,0)
+  const items=Object.values(outfit())
+  const frames=[]
+  for(let i=0;i<(items.some(o=>slot(o.fx)==='特效'||['flutter','night','diamond'].includes(o.fx))?8:1);i++){
+   w.clearRect(0,0,1254,1254)
+   for(const item of items)drawItem(item,i*.21)
+   const output=document.createElement('canvas')
+   output.width=512;output.height=768
+   const c=output.getContext('2d')
+   c.drawImage(layer,0,0);c.setTransform(g.getTransform());c.drawImage(wearCanvas,0,0)
+   frames.push(output.toDataURL('image/webp',.97))
+  }
+  send('carry330',{frames:entries.length?frames:[],entries})
+ }finally{undo=entries;redo=[];preview=null;refresh()}
 }
 </script></html>
