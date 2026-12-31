@@ -327,6 +327,9 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 .lightsOut #garland use{filter:drop-shadow(0 0 7px #ffd453)}
 #clubhouse #wakeMiya{position:absolute;bottom:8%;left:5%;width:48%;max-width:none;z-index:3;padding:0;border:none;background:transparent;box-shadow:none;filter:drop-shadow(0 4px 2px #54332638)}
 #mirrorGame{width:min(100vw,980px);height:min(100dvh,820px);max-width:100%;max-height:100%;border:0;padding:0;border-radius:22px;margin:auto}
+@media(min-width:740px) and (min-height:600px){
+ #mirrorGame{width:min(100vw,1280px);height:min(100dvh,1280px)}
+}
 #mirrorGame iframe{display:block;width:100%;height:100%;border:0}
 #mirrorGame::backdrop{background:#332335aa}
 #clubhouse #mirrorBtn{position:absolute;left:2%;top:3%;z-index:12;background:#fff0f5;color:#90325c;border:2px solid #ed93b1;padding:6px 12px;min-height:44px;font:bold 16px system-ui}
@@ -405,7 +408,7 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 <use id="hedge" href="#look0"/><g id="flower"><path d="M0 0v47q-29-4-24-22Q-8 25 0 40Q5 20 24 20Q24 40 0 45" fill="#488c53" stroke="#488c53" stroke-width="4"/><path d="M0 0C-49-7-18-42 0-10C20-45 46-6 10 0C45 13 14 37 0 10C-17 40-46 6 0 0" fill="currentColor"/><circle r="9" fill="#ffbd37"/></g>
 <g id="balloon"><path d="M0 0q-22 45 0 93" fill="none" stroke="#745448" stroke-width="2"/><path fill="#fc6956" d="M0 0C-75-43-22-106 10-85C61-68 26-12 0 0L6 7H-7Z"/><ellipse cx="-17" cy="-62" rx="6" ry="12" fill="#ffc2aa" transform="rotate(22 -17 -62)"/></g>
 </defs></svg>
-<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.00</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><span class="miya portrait" role="img" aria-label="MIYA"></span><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.01</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script>
 // Update the release number once in .appVersion above.
@@ -508,14 +511,15 @@ function save(){
 function show(s){if(get('jpStreet'))Bgm.resume();EN.stop();if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=s;window.scrollTo(0,0);save();Fest.after()}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cloudProgress(){const {cinema,profile,parentPin,dictationPracticeRounds,dictationPracticeLog,...progress}=d;return progress}
-function birthdayCountdown(value){
- if(!value)return '尚未設定生日'
- const [year,month,date]=value.split('-').map(Number)
- const today=new Date();today.setHours(0,0,0,0)
- let next=new Date(today.getFullYear(),month-1,date)
- if(next<today)next=new Date(today.getFullYear()+1,month-1,date)
- const days=Math.round((next-today)/86400000)
- return days===0?'今天生日！':'距離生日 '+days+' 天'
+function birthdayEvent(){
+ const date=day(),md=d.profile.birthday?.slice(5)||'12-28'
+ const tomorrow=new Date(Date.parse(date)+86400000).toISOString().slice(0,10)
+ if(date.slice(5)===md)return {phase:28,year:date.slice(0,4)}
+ if(tomorrow.slice(5)===md)return {phase:27,year:tomorrow.slice(0,4)}
+ return null
+}
+function birthdayCountdown(){
+ return birthdayEvent()?.phase===27?'明天生日！':birthdayEvent()?'今天生日！':''
 }
 const list=l=>bank.filter(b=>l===REVIEW?d.miss.includes(b.w):b.l===l),count=l=>list(l).filter(x=>d.stars.includes(x.w)).length
 function completed(step,total,area){
@@ -672,9 +676,9 @@ function parents(){show(`<div class="box left"><div class="row">${back}<h2>家�
 function unlockParents(event){event.preventDefault();if(get('parentPinInput').value!==d.parentPin){get('parentPinMessage').textContent='PIN 不正確，請再試一次。';get('parentPinInput').select();return false}parentDashboard();return false}
 function parentDashboard(){
  const tasks=d.profile.tasks.map((task,i)=>`<div class="row" style="align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #eee;padding:8px 0"><input aria-label="作業日期" type="date" value="${escapeHTML(task.date)}" onchange="updateProfileTask(${i},'date',this.value)" style="width:160px;height:auto"><input aria-label="作業內容" value="${escapeHTML(task.text)}" onchange="updateProfileTask(${i},'text',this.value)" style="width:min(360px,100%);height:auto"><label style="padding:0"><input type="checkbox" ${task.done?'checked':''} onchange="updateProfileTask(${i},'done',this.checked)"> 完成</label><button type="button" onclick="deleteProfileTask(${i})">刪除</button></div>`).join('')
- show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button class="cinemaEntry" onclick="openCinema(true)">🎬 電影院管理 · 新增 YouTube 影片與設定票價</button>${Rewards.giftPanel()}${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button>${Fest.setting()}<h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
+ show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button class="cinemaEntry" onclick="openCinema(true)">🎬 電影院管理 · 新增 YouTube 影片與設定票價</button>${Rewards.giftPanel()}${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button><div id="partySettings">${Fest.setting()}</div><h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">🍎 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
 }
-function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;get('birthdayCountdown').textContent=birthdayCountdown(d.profile.birthday);save()}
+function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;Fest.check();save()}
 function addProfileTask(event){event.preventDefault();const date=get('newTaskDate').value,text=get('newTaskText').value.trim();if(!date||!text)return false;d.profile.tasks.push({id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),date,text,done:false,rewarded:false});parentDashboard();return false}
 function updateProfileTask(index,key,value){const task=d.profile.tasks[index];if(!task)return;if(key==='done'){task.done=!!value;if(task.done&&!task.rewarded){Rewards.homework(task)}}else if(key==='date')task.date=value;else if(key==='text')task.text=String(value).trim();save()}
 function deleteProfileTask(index){if(index<0||index>=d.profile.tasks.length)return;d.profile.tasks.splice(index,1);parentDashboard()}
@@ -1744,11 +1748,11 @@ function invite(i){
  else a.guests.push(i)
  open(0);if(j<0)cheer(i)
 }
-const canVisit=i=>i===7?Fest.owned(28):i<=limit()
+const canVisit=i=>i===7?birthdayEvent()&&Fest.owned(28):i<=limit()
 const layout=()=>data().layouts[data().room]
 function room(part){
  const a=data(),[sky,floor,token]=palettes[a.room].split(',')
- const selector=`<div class="ohRoomTop"><label for="ohRoomSelect">目前的房間 · Room</label><select id="ohRoomSelect" onchange="Family.change(+this.value)">${themes.map((s,i)=>`<option value="${i}" ${i===a.room?'selected':''} ${canVisit(i)?'':'disabled'}>${i===7?'🏅':'Lv.'+lv(i)} ${s}</option>`).join('')}</select></div>`
+ const selector=`<div class="ohRoomTop"><label for="ohRoomSelect">目前的房間 · Room</label><select id="ohRoomSelect" onchange="Family.change(+this.value)">${themes.slice(0,birthdayEvent()?8:7).map((s,i)=>`<option value="${i}" ${i===a.room?'selected':''} ${canVisit(i)?'':'disabled'}>${i===7?'🏅':'Lv.'+lv(i)} ${s}</option>`).join('')}</select></div>`
  if(part==='selector')return selector
  const scene=`<div id="ohRoom" style="--sky:${sky};--floor:${floor}">${a.room===0?`<svg class="wall" aria-hidden="true" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -1774,7 +1778,7 @@ function room(part){
 <g id="garland"><path d="M-5 105Q119 220 289 62" stroke="#b78248" stroke-width="3" fill="none"/><use href="#shine" x="42" y="147"/><use href="#shine" x="102" y="166"/><use href="#shine" x="167" y="153"/><use href="#shine" x="238" y="117"/></g>
 <ellipse cx="305" cy="340" rx="222" ry="54" fill="#d28b63"/><ellipse cx="305" cy="333" rx="224" ry="53" fill="#58bbbc"/><ellipse cx="305" cy="333" rx="209" ry="45" fill="#a7ebdd" stroke="#fffaeb" stroke-width="5" stroke-dasharray="12 7"/>
 </svg>`:`<span class="ohWindow">${token}</span>`}${a.room===7?'<div class="ribbons">✨ 🎈 🎀 🎊 🎈 ✨</div><span class="bigGift">🎁</span>':''}
- ${Fest.owned(27)?'<span style="position:absolute;left:6%;top:2%;font-size:3em">🎈</span>':''}
+ ${birthdayEvent()&&Fest.owned(27)?'<span style="position:absolute;left:6%;top:2%;font-size:3em">🎈</span>':''}
  <div class="ohCast ${a.room===7?'birthdayCast':''}"><span class="miya"></span>${avatar(a.room===7?18:d.skin,95)}${a.guests.filter(i=>i<=limit()).map(i=>`<button onclick="Family.dance(this,${i})">${art(i)}</button>`).join('')}</div>
  ${layout().map(([id,x,y])=>`<button class="ohProp" data-id="${id}" aria-label="${goods[id].title}" style="left:${x}%;top:${y}%">${goods[id].icon}</button>`).join('')}</div>`
  return scene
@@ -1846,7 +1850,7 @@ function bindBedtime(room){
  mirror.onclick=()=>{
   const modal=document.createElement('dialog')
   modal.id='mirrorGame'
-  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.00"></iframe>'
+  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.01"></iframe>'
   document.body.append(modal)
   function closeMirror(e){
    if(e.source!==modal.firstChild.contentWindow||e.origin!==location.origin)return
@@ -2057,7 +2061,7 @@ function clubhouse(i,msg=''){
  dress?`<b>選一套衣服 · Choose an outfit</b><div class="suits">${[['🌸','櫻花','Sakura'],['🌊','海洋','Ocean'],['🌻','陽光','Sunny'],['🧚','星光','Fairy']].map(([icon,zh,en],j)=>`<button aria-pressed="${e.wear===j}" onclick="EN.buy(0,${j})"><i>${icon}</i>${zh}<small>${en}</small><small>${e.wear===j?'穿著中 · On':e.owned.includes(j)?'穿上 · Wear':'買 · 10 '+coinIcon}</small></button>`).join('')}</div><p id="note" role="status"></p>`:
  `<div class="oh">${room('selector')}<p>點家具玩，拖曳移動 · Tap to play, drag to move</p><div class="wrap"><button class="green" onclick="Family.open(2)">家具商店 · Shop</button><button onclick="Family.premium()">✨ 高階互動 · Premium</button><button onclick="Family.open(4)">🏅 里程碑 · Milestones</button><button onclick="Family.open(3)">我的倉庫 · Items</button></div>
  <div class="ohGrid">${e.items.map(j=>`<button onclick="Family.use(${j})" aria-pressed="${placed(j)}"><span class="ohIcon">${goods[j].icon}</span>${goods[j].title}<small>${placed(j)?'收起 Store':'擺放 Place'}</small></button>`).join('')}</div>
- ${Fest.owned(28)?'<button onclick="Fest.party(0)">🎂 生日派對 · Party</button>':''}</div>`
+ ${birthdayEvent()&&Fest.owned(28)?'<button onclick="Fest.party(0)">🎂 生日派對 · Party</button>':''}</div>`
  show(subjectTabs(englishActive,true)+`<section id="clubhouse" class="dual"><div class="oh">${room('scene')} </div><div class="ctabs">${tabs}</div><div class="cpanel"><div id="ohMsg" role="status"></div>${panel}</div>
  <div class="wrap cextra"><button onclick="Family.open(4)">🏆 成就 · Awards</button><button onclick="Family.open(5)">🎁 每日任務 · Daily</button></div></section>`)
  bind()
@@ -2084,7 +2088,7 @@ return {count:goods.length,toyArt,art,names,grant,valid,pay,open,invite,cheer,da
 
 const Fest=(()=>{
 const state=()=>d.party??={dates:{},claimed:[],english:d.en.wins.length,correct:0}
-const active=()=>/^12-(27|28|29|30|31)$/.test(day().slice(5))
+const active=()=>!!birthdayEvent()
 const owned=n=>state().claimed.some(k=>k.endsWith('-'+n))
 const labels=[...albumNames.map((s,j)=>s+' · '+['Buddies','Pineapple','Reading','Nap','Laugh','Cheer','Ride','Love'][j]),'墨鏡郵差 Postman','開心抱抱 Hugs','海島午睡 Hammock','夏日冰沙 Shaved ice','驚喜 Aloha','花冠 Flower crown','椰子音樂會 Coconut duet','生日派對 Birthday']
 const hints=[...goals.map((s,j)=>s+' · '+['Welcome','Feed once','Collect 3 words','Play Match','Collect 5 words','Try Dictation','Pop balloons','3 rounds today'][j]),'英文五回 · 5 English rounds','答對 30 題 · 30 correct','Lv.5','Lv.8','連續 3 天 · 3-day streak','Lv.10','Lv.15','生日禮物 · Birthday gift']
@@ -2138,16 +2142,17 @@ function burst(el){
  }
 }
 function setting(){
- return `<details class="dual"><summary>🎂 生日預覽 · Birthday preview</summary><p>僅限本機，預覽不發獎。Local message, no preview rewards.</p><textarea id="greeting" maxlength="220" style="width:100%;font:inherit" placeholder="自訂祝福 · Your greeting"></textarea><button onclick="Fest.message(this)">儲存 Save</button> <button onclick="Fest.party(27)">12/27</button> <button onclick="Fest.party(28)">12/28</button></details>`
+ if(!active())return ""
+ return `<details class="dual"><summary>🎂 生日預覽 · Birthday preview</summary><p>僅限本機，預覽不發獎。Local message, no preview rewards.</p><textarea id="greeting" maxlength="220" style="width:100%;font:inherit" placeholder="自訂祝福 · Your greeting"></textarea><button onclick="Fest.message(this)">儲存 Save</button> <button onclick="Fest.party(27)">生日前一天</button> <button onclick="Fest.party(28)">生日當天</button></details>`
 }
 function message(el){try{localStorage.setItem('miya.greeting',get('greeting').value.trim());el.textContent='已儲存 Saved'}catch{el.textContent='無法儲存 Not saved'}}
-function party(n=null){sim=n;mock=[];blown=false;draw()}
+function party(n=null){if(!active())return;sim=n;mock=[];blown=false;draw()}
 function draw(){
- const n=sim===0?28:sim||+day().slice(-2),eve=n===27
+ const n=sim===0?28:sim||birthdayEvent()?.phase,eve=n===27
  const title=eve?'MIYA，明天是妳的生日！':n===28?'MIYA 生日快樂！':'MIYA 的生日派對'
  const gifts=(eve?[27]:[27,28]).map(i=>{
- const got=sim?mock.includes(i):state().claimed.includes(day().slice(0,4)+'-'+i)
- return `<button class="present" ${got?'disabled':''} onclick="Fest.claim(${i})">${got?'✓ 已領取 Claimed':'🎁 拆禮物 Open'} 12/${i}<small>${i===27?'50 '+coinIcon+' · 5 🍎 · 🎈':'128 '+coinIcon+' · 12 🍎 · 🎂 👑 🎁 🏅'}</small></button>`
+ const got=sim?mock.includes(i):state().claimed.includes(birthdayEvent()?.year+'-'+i)
+ return `<button class="present" ${got?'disabled':''} onclick="Fest.claim(${i})">${got?'✓ 已領取 Claimed':'🎁 拆禮物 Open'} ${i===27?'前一天':'當天'}<small>${i===27?'50 '+coinIcon+' · 5 🍎 · 🎈':'128 '+coinIcon+' · 12 🍎 · 🎂 👑 🎁 🏅'}</small></button>`
  }).join('')
  const el=dialog(`${sim===0?'<b>🏅 生日派對房 · Party room 👑 🎂 🎁</b>':sim?'<b>家長預覽 · Preview</b>':''}<h2>${title}<span lang="en">${eve?'Your birthday is tomorrow!':'Happy birthday, MIYA!'}</span></h2><div class="sunPhoto ${blown?'out':''}"><span class="miya"></span><svg class="guest" width="96" height="122" viewBox="0 0 372 471" role="img" aria-label="生日蛋糕史迪奇" style="margin-left:8px"><use href="#cakeOriginal"/></svg></div><div class="sunPals">${[1,2,3,4,5,6].map(Family.art).join('')}</div>
  <p id="wish"></p><div class="wrap"><button onclick="Fest.song()">♫ 生日歌 Song</button><button onclick="Fest.blow(this)">${blown?'✨ 許願成功 Wish made':'🕯️ 吹蠟燭 Make a wish'}</button></div>
@@ -2159,10 +2164,10 @@ function greet(){try{return localStorage.getItem('miya.greeting')||''}catch{retu
 function blow(btn){blown=true;get('sunDialog').querySelector('.sunPhoto').classList.add('out');btn.textContent='✨ 許願成功 Wish made';burst(get('sunDialog'))}
 function claim(i){if(sim===0)return;
  if(sim){mock.push(i);draw();return}
- if(!active()||![27,28].includes(i)||+day().slice(-2)<i)return
- const code=day().slice(0,4)+'-'+i,a=state()
+ if(!active()||![27,28].includes(i)||birthdayEvent().phase<i)return
+ const code=birthdayEvent()?.year+'-'+i,a=state()
  if(a.claimed.includes(code))return
- Rewards.log('生日 Birthday 12/'+i,i===27?5:12,i===27?50:128);a.claimed.push(code);d.en.coins+=i===27?50:128;d.fruit+=i===27?5:12
+ Rewards.log(i===27?'生日前一天 Birthday Eve':'生日 Birthday',i===27?5:12,i===27?50:128);a.claimed.push(code);d.en.coins+=i===27?50:128;d.fruit+=i===27?5:12
  if(i===28){sync()}
  save();draw()
 }
@@ -2173,18 +2178,27 @@ function flash(id){
  const el=document.createElement('div');el.id='sunFlash';el.className='dual';el.innerHTML=picture(id)+'<br>'+labels[id];document.body.append(el);setTimeout(()=>el.remove(),2300)
 }
 function check(){
+ const enabled=active(),settings=get('partySettings')
+ if(settings&&!!settings.children.length!==enabled){
+   settings.innerHTML=setting()
+   if(get('greeting'))get('greeting').value=greet()
+ }
+ if(get('birthdayCountdown'))get('birthdayCountdown').textContent=birthdayCountdown()
+ const partyDialog=document.querySelector('#sunDialog[open] .sunPhoto')
+ if(partyDialog&&!enabled)get('sunDialog').close()
+ if(!enabled&&get('ohRoomSelect')?.querySelector('option[value="7"]'))Family.open(1)
  const el=get('sunSlot')
  if(!el)return
  const date=day()
  if(el.dataset.date===date)return
  el.dataset.date=date
  if(active()){
- el.innerHTML=`<button class="sunBar" onclick="Fest.party()">${avatar(18,85)}<span>🎉 MIYA ${date.endsWith('27')?'明天生日！':'生日快樂！'}<span lang="en">Birthday party · Open 🎁</span></span></button>`
+ el.innerHTML=`<button class="sunBar" onclick="Fest.party()">${avatar(18,85)}<span>🎉 MIYA ${birthdayEvent().phase===27?'明天生日！':'生日快樂！'}<span lang="en">Birthday party · Open 🎁</span></span></button>`
  let previous=lastHome
  try{previous=localStorage.getItem('miya.bdaySeen')||previous}catch{}
  if(previous!==date&&!get('sunDialog')){lastHome=date;try{localStorage.setItem('miya.bdaySeen',date)}catch{}party()}
  }else{
- el.innerHTML='';if(sim===null)get('sunDialog')?.close()
+ el.innerHTML=''
  if(has(12)&&state().hello!==date){state().hello=date;flash(12);save()}
  }
 }
@@ -2194,7 +2208,7 @@ function after(){
 }
 setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
 function valid(a){return a===undefined||!!a&&a.dates&&typeof a.dates==='object'&&Array.isArray(a.claimed)&&a.claimed.every(s=>typeof s==='string')&&Number.isSafeInteger(a.english)&&Number.isSafeInteger(a.correct)}
-return {valid,album,zoom,looks,party,claim,blow,song,setting,message,after,banner,owned,state,sync,total,flash,hit(ok){combo=ok?combo+1:0;if(combo===3){flash(9);combo=0}}}
+return {check,valid,album,zoom,looks,party,claim,blow,song,setting,message,after,banner,owned,state,sync,total,flash,hit(ok){combo=ok?combo+1:0;if(combo===3){flash(9);combo=0}}}
 })()
 
 const schoolBossArt='<img class="gantu" alt="Captain Gantu" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTAgMTAwMCI+CjxnIHN0cm9rZT0iIzEwMTQyNiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSIjMjYyNTM2Ij4KPHBhdGggZmlsbD0iIzY0NjY3YiIgZD0iTTMwNSA1MzlRMjgxIDYyMiAyMTMgNzIyUTE0MCA4MjYgMjExIDkwMlEyMzIgOTM3IDM0MCA5MzNRNDU1IDkyNiA0MzEgODY4UTQyMiA4MzQgNDQyIDgxMEw0ODEgNzM0TDQ5MCA4MjVRNDQ3IDkyNiA1MjMgOTQyUTYxMiA5ODYgNzE4IDkzM1E3NjcgOTA5IDczNyA4MjdRNzc4IDc1MSA2NzggNjE1TDU5NCA1MjNaIi8+CjxwYXRoIGZpbGw9IiMzOTM5NDkiIGQ9Ik0yMTYgOTE2UTIwMiA4NTcgMjUwIDg3NEwyNjggOTIxWk0yNzUgOTI5UTMxNiA4MjYgMzgzIDkyNlpNMzk4IDkxNFE0MDQgODU5IDQzMCA4ODhMNDI0IDkwMVpNNTE2IDkzNlE1ODYgODUxIDU5NiA5NTVaTTYwNyA5NTZRNzA0IDgzMiA3MTUgOTM0UTY3MyA5NjIgNjA3IDk1NlpNNzI1IDkyMFE3MzIgODY0IDc0OSA4ODZMNzQ1IDkwMloiLz4KPHBhdGggZD0iTTIwOSA3NTZMMjk0IDU5OUwzMTQgNDc1TDYxNCA0OTNRNjI4IDU3MCA2NzMgNjExUTczOCA2OTMgNzQ4IDc3MlE2MTUgNjk3IDQ5MCA4MTVMNDg5IDc0MVE0NjAgNzQ0IDQzMiA4MTBRMjc4IDg4MCAyMDkgNzU2WiIvPgo8cGF0aCBmaWxsPSIjYTYyYTQ5IiBkPSJNMjIwIDc1N0wzMTMgNTg5TDMyOSA2MTZMMjM5IDc4MVoiLz4KPHBhdGggZmlsbD0iIzE1MzY0ZSIgZD0iTTI4OCA1NDNRMjU5IDU2MSAyNzMgNjI4TDI5OSA3MDlRMzMzIDczNiAzNjEgNzExTDM4NCA1NjhaIi8+CjxwYXRoIGZpbGw9IiNhYTI2NDIiIGQ9Ik0yNjkgNTgxUTI0MiA1MjAgMzE2IDUwMFEzNTcgNDc4IDM3MCA2MDZRMzYwIDY1OSAzMDcgNjE3TDI4NyA1NjhaIi8+CjxwYXRoIGZpbGw9IiNlYzdmMjUiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTM0MSA1NTZMMzU1IDU0MEwzNjkgNjE1TDM1MSA2MjZaIi8+CjxwYXRoIGQ9Ik01NTMgMTkwUTY2OSAxMzYgNzA0IDMwM0w3NzQgMzM5TDg2NiA0ODJROTA3IDU0NyA4MTAgNTgzUTc0NSA2MTEgNzIwIDU0NEw1OTcgNDgxWiIvPgo8cGF0aCBmaWxsPSIjNjA2NDdhIiBkPSJNNzQ4IDQ2NlE4MTIgNDM3IDg0MyA0NDhROTE0IDUyMiA4MzYgNTY1UTc0NyA2MTkgNzMwIDUzMloiLz4KPHBhdGggZmlsbD0iI2RhZGJkNSIgZD0iTTczMiA0ODNMNzUxIDQ2NUw3ODAgNDgwTDc3MyA1MjlMNzMwIDU0N0w3MDkgNTIxWiIvPgo8cGF0aCBmaWxsPSJub25lIiBkPSJNNzc1IDUyOVE4MDYgNTg2IDg0MyA1MTlMODM5IDQ4NE03NDcgNTM5TDc3NSA1NzciLz4KPHBhdGggZmlsbD0iIzE2NjE4MyIgZD0iTTYzMSA0MjZMNzE5IDQ5Mkw3MDMgNTE5TDYwNyA0NzZaIi8+CjxwYXRoIGZpbGw9IiNkZWRmZDgiIGQ9Ik02NjkgMjg0UTc1NCAzMDMgNjk4IDM4N0w2NDcgNDI1WiIvPgo8cGF0aCBmaWxsPSIjYTQyNDQzIiBkPSJNNjIyIDE4NUw2NDYgMTg4UTY4MSAyMTIgNjcxIDI3MloiLz4KPHBhdGggZD0iTTI0NyAxNTVRMzA5IDEzNiAzNDEgOTBRNDE3IDQ3IDUzMSA4OEw2MjcgMTk2UTcwNiAzMzAgNjQ3IDQyMVE2NDcgNDk0IDU4MyA1NjFMNTE4IDYwNUwzNTcgNTI3UTMxMCA0NDcgMjY1IDM3MVoiLz4KPHBhdGggZmlsbD0iIzQyNDI1NSIgc3Ryb2tlPSJub25lIiBkPSJNMzQ2IDI0MlE0MTYgMzkwIDYxOCAzNDNRNDc2IDMzNSA0MzAgNDgxTDM5NSA0NDNRMzY1IDM4MCAzNDYgMjQyIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTM0OSAzNTBRNDEwIDQwNSA1MDAgMzYzUTU2MyAzMzQgNjI2IDM1N001MTIgMzcwUTQ1OSAzOTAgNDMyIDQ0Nk01NDggNDE4TDUzOSA0NjlMNTEwIDQ3M002MDEgMzc3TDYyMSA0MDJNNDM2IDQ3OUw0MzUgNTMyTTU2NSA2MjNRNTMyIDY3MSA0NzAgNjk4Ii8+CjxwYXRoIGZpbGw9IiMxNjUzNzUiIGQ9Ik0zNDMgNDk3UTQ3MCA1OTEgNjAxIDU0Nkw1MTcgNjI0TDM1OSA1NDhaIi8+CjxwYXRoIGZpbGw9IiMxOTlhY2QiIGQ9Ik00NjIgNTY4UTQ4MyA1NTUgNTE0IDU4MlE1NDYgNTQ5IDU3MyA1NjVMNTE4IDYyM1oiLz4KPHBhdGggZmlsbD0iI2E1Mjc0OSIgZD0iTTE2NiAyMjBRMjA1IDgzIDMwNSAxNjZRMzg0IDIzNSAyOTUgMzQ5TDM1MCA0NjBMMzQ0IDUxNEwzMjQgNTA4UTMzNiA0NDUgMjYzIDQwMloiLz4KPHBhdGggZmlsbD0iIzY5NmI4MCIgZD0iTTkzIDMyN1ExMDEgMjY4IDEzOSAyNDlRMTczIDE1NSAyNTQgMTgxUTMyMiAxOTUgMzE4IDMwM0wyNzMgMzgzTDE3NCA0MzlaIi8+CjxwYXRoIGZpbGw9IiNkOGRkZDgiIGQ9Ik0yMjIgMzcwUTI0MyAyNDQgMjk4IDMxMEwzMTcgMjg5UTMwOCAzODggMjU4IDQwOVoiLz4KPHBhdGggZD0iTTU4IDQ4OFEyMCA0MjAgNjMgMzU2UTU1IDI5NSA5NSAzMjdRMjA5IDI5MCAyNTUgNDExUTI4NiA0MjggMjMyIDUxOFoiLz4KPHBhdGggZmlsbD0iIzY5NmI4MCIgZD0iTTQ4IDUxNlE3MSAzOTkgMTgxIDQzNFEyNDkgNDUzIDIzNSA1MjhMMjIwIDU1MVEyMTYgNjA2IDE0OSA1OTVMMTQwIDU4NFE5MiA2MTAgNTIgNTQ4WiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjkiIGQ9Ik0xNDEgNTgzTDExMyA1NDFNMjIxIDU1MUwyMDQgNTIwTTEwMCA0MjRMOTEgMzUwIi8+CjxwYXRoIGZpbGw9IiM2MjY3N2IiIGQ9Ik0zNTQgMTgyUTMxMCAxNDkgMzY4IDk1UTQxMCA1MCA0NzAgNDBRNDgyIDEzIDUxNyA0MFE2MDUgNzIgNjA1IDE2MUw2MjggMTc5TDU5MCAyMTNMNDI5IDE4M0w0MDggMTUyUTM4NSAxOTMgMzU0IDE4MloiLz4KPHBhdGggZmlsbD0iIzgzOGJhMCIgc3Ryb2tlPSJub25lIiBkPSJNMzQ0IDE0NFEzNzAgNzcgNDgwIDQ2UTUyMyAzMSA1NzYgODdRNDc1IDM2IDM0NCAxNDRaIi8+CjxwYXRoIGZpbGw9IiNlM2UyZDkiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik0zOTMgMTM5TDQwNyAxMjNRNDUxIDEyOCA0OTkgMTIxUTU4NiAxMTMgNjA1IDIwMVE1NTMgMjQ5IDQ2OSAyMjlRNDIzIDIxNiAzOTYgMTc0TDQxNCAxNDVaIi8+CjxwYXRoIGZpbGw9IiM5MDUwNjkiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTQxMyAxNjFRNDgzIDEwMyA1ODAgMTc1TDU4OSAyMDBRNTQwIDE1MSA0MTMgMTYxWiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNNDMyIDE2MUw0NDcgMTQzTDQ1MSAxNjFMNDYwIDE0M0w0NzEgMTYwWk01NjMgMTc5TDU3NyAxNjlMNTg2IDE5NVoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI5IiBkPSJNNDkyIDE5NlE1MjQgMTkzIDU0OCAyMDRNNDQxIDg2TDQ1MCAxMDVNNDYxIDY3TDQ3MyA4NE01OTAgMTE5TDU5OCAxMDlNNTkzIDEzNUw2MDIgMTI2Ii8+CjxlbGxpcHNlIGN4PSI0NTYiIGN5PSI4OCIgcng9IjgiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM3IDQ1NiA4OCkiIGZpbGw9IiMxMTEzMjUiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBmaWxsPSIjZGMzNzU4IiBzdHJva2Utd2lkdGg9IjciIGQ9Ik02MDQgMjU2UTYxMCAyNDAgNjQyIDI2N1oiLz4KPC9nPjwvc3ZnPgo=">'
