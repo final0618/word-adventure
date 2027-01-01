@@ -349,6 +349,7 @@ body:has(#cinemaDialog[open]){overflow:hidden}
 #wakeMiya img{width:100%;display:block}
 #wakeMiya::after{content:"💤";position:absolute;top:-14%;left:4%;font-size:clamp(18px,5cqw,36px)}
 #clubhouse #wakeMiya[hidden]{display:none}
+.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}.ctabs button{width:100%;min-height:68px;margin:0;border-radius:18px}.ctabs small{display:block;font-size:13px}@media(max-width:560px){.ctabs{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="base" transform="translate(-4 -15) scale(.42) translate(-900 -435)" stroke="#172039" stroke-width="5" stroke-linejoin="round" fill="#577faf">
@@ -479,7 +480,7 @@ body:has(.suite) #app{width:100%;max-width:none;margin:auto;padding:0}
 #clubhouse.suite #life button[disabled]{font-size:clamp(12px,1.4vw,18px)!important}
 @media(max-width:370px){.suite .top button,.suite .dock button{font-size:12px!important}.suite .top b{font-size:14px}.suite .top span{width:49px}.suite #life button,.suite aside button{font-size:13px!important}}
 </style>
-<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.56</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.57</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script src="nail-goods.js?v=355"></script>
 <script src="boutique.js?v=3.10"></script>
@@ -2268,7 +2269,7 @@ function clubhouse(i,msg=''){
  const a=data(),e=d.en
  const care=i===6,dress=i===7
 if(i===1){
- show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.56</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
+ show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.57</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
  bind()
  const suite=get('clubhouse'),tools=suite.querySelector('.toyBar')
  if(tools)get('tools340').prepend(tools)
@@ -2297,7 +2298,7 @@ if(i===1){
  <p>${next()}</p><button onclick="Family.open(0)">🌺 邀請夥伴 · Friends</button>
  <details><summary>史迪奇造型 · Stitch looks</summary><div class="wrap">${looks()}</div></details>`:
  `<b>選一套衣服 · Choose an outfit</b><div class="suits">${[['🌸','櫻花','Sakura'],['🌊','海洋','Ocean'],['🌻','陽光','Sunny'],['🧚','星光','Fairy']].map(([icon,zh,en],j)=>`<button aria-pressed="${e.wear===j}" onclick="EN.buy(0,${j})"><i>${icon}</i>${zh}<small>${en}</small><small>${e.wear===j?'穿著中 · On':e.owned.includes(j)?'穿上 · Wear':'買 · 10 '+coinIcon}</small></button>`).join('')}</div><p id="note" role="status"></p>`
- show(subjectTabs(englishActive,true)+`<section id="clubhouse" class="dual"><div class="oh">${room('scene')} </div><div class="ctabs">${tabs}</div><div class="cpanel"><div id="ohMsg" role="status"></div>${panel}</div>
+ show(subjectTabs(englishActive,true)+`<section id="clubhouse" class="dual"><div class="oh">${room('scene')} </div><div class="ctabs">${tabs}<button id="arcade" aria-pressed="false" onclick="location.href='games.html'">遊戲室<small>Game Room</small></button></div><div class="cpanel"><div id="ohMsg" role="status"></div>${panel}</div>
  <div class="wrap cextra"><button onclick="Family.open(4)">🏆 成就 · Awards</button><button onclick="Family.open(5)">🎁 每日任務 · Daily</button></div></section>`)
  bind()
  if(a.room===1)Fest.flash(14)
@@ -2311,7 +2312,7 @@ function open(i=0,msg=''){
  <div class="ohDaily"><p>今日已領 ${today()} / ${Rewards.capText('day')} · Rewards today</p><p>同課同玩法 · Per mode ${Rewards.capText('lesson')} 回</p><p>首答目標 · Accuracy ${Rewards.settings().accuracy}%</p><button onclick="Rewards.progress()">今日成績</button><p>🔥 連續練習 · Streak ${data().streak} 天</p><button onclick="School.open(false)">🎁 今日任務 · Daily missions</button>
 </div>`][i]()
  show(`<div class="box oh"><div class="ohTop"><div class="ohBrand"><span class="ohBrandIcon">🌺</span><div><b>星際夥伴樂園</b><small>OHANA WORLD</small></div></div>
- <div class="ohStats"><button onclick="location.href='games.html'">🎮 遊戲室</button><button onclick="returnMap()">‹ 回首頁 Home</button><button onclick="pet()">MIYA 樂園 · Clubhouse</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
+ <div class="ohStats"><button onclick="returnMap()">‹ 回首頁 Home</button><button onclick="pet()">MIYA 樂園 · Clubhouse</button><span class="ohStat">Lv.${level()}</span><span class="ohStat">${coinIcon} ${d.en.coins}</span><button onclick="pet()">🍎 ${d.fruit} 餵食 Feed</button></div></div>
  <div class="ohLayout"><aside class="ohSidebar"><div class="ohSidebarTitle">EXPLORE · 探索</div><nav class="ohNav" aria-label="小屋功能 House navigation">${tags.map(([icon,name,en],k)=>nav(k,`<span class="ohNavIcon">${icon}</span><span class="dual">${name}<span lang="en">${en}</span></span>`)).join('')}</nav><p class="ohSidebarHint">✨ 和夥伴一起，把小屋佈置成喜歡的模樣。</p></aside>
  <section class="ohMain"><div class="ohHeading"><div><h1 class="dual">${tags[i][1]}</h1><p>${tags[i][3]}</p></div><span class="ohTag">${tags[i][2]}</span></div><div id="ohMsg" role="status"></div>${html}</section></div></div>`)
  const navigation=document.querySelector('.ohNav'),active=navigation.querySelector('[aria-pressed=true]')
