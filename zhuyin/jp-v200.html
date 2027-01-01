@@ -240,7 +240,7 @@ function advance(){
  locked=false
  const passed=score>=parent.jpGoal()
  if(passed){book.stamps[station+'-base']=['base'];done.add(station)}
- const receipt=parent.jpResult(station+'-base',score,stops[station])
+ const receipt=parent.jpResult(station+'-base',score,stops[station],round)
  draw()
  frame('<h2 class="big">'+(passed?'過關了！':'再練一次吧！')+'</h2><p>首答正確 '+score+' / 5</p>'+receipt+btn('回到日語一條街','box.close()','primary')+btn('再練一次','openStop(station)','wide'))
 }
@@ -380,7 +380,7 @@ function advanceJP(){
   const list=book.stamps[stamp]??=[]
   if(!list.includes(mode))list.push(mode)
  }
- const receipt=parent.jpResult(stamp+'-'+mode,score,stops[station]+' '+routes[station][group]+' '+modes[station][mode])
+ const receipt=parent.jpResult(stamp+'-'+mode,score,stops[station]+' '+routes[station][group]+' '+modes[station][mode],round)
  refresh()
  const next=routes[station].findIndex((_,i)=>!book.stamps[station+'-'+i])
  frame('<h2 class="big">'+(passed?'✓ 取得紀念章':'再練一次吧！')+'</h2><p>'+routes[station][group]+' · 首答正確 '+score+' / 5</p>'+receipt+btn('回本課','visit(station,group)','wide')+(passed&&next>=0?btn('下一站・'+routes[station][next],'visit(station,'+next+')','primary'):btn(passed?'回街上':'再試一次',passed?'box.close()':'startJP(mode)','primary')))

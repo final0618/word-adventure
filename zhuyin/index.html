@@ -480,10 +480,11 @@ body:has(.suite) #app{width:100%;max-width:none;margin:auto;padding:0}
 #clubhouse.suite #life button[disabled]{font-size:clamp(12px,1.4vw,18px)!important}
 @media(max-width:370px){.suite .top button,.suite .dock button{font-size:12px!important}.suite .top b{font-size:14px}.suite .top span{width:49px}.suite #life button,.suite aside button{font-size:13px!important}}
 </style>
-<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.57</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.58</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script src="nail-goods.js?v=355"></script>
 <script src="boutique.js?v=3.10"></script>
+<script src="doctor.js?v=358s"></script>
 <script>
 // Update the release number once in .appVersion above.
 document.title = document.title.replace(' | ', ' ' + document.querySelector('.appVersion').textContent.trim() + ' | ')
@@ -654,7 +655,7 @@ function openCinema(manage=false){
 }
 function japaneseStreet(){
  englishActive=false
- show(subjectTabs(false,false,true)+'<iframe id="jpStreet" title="日語一條街" src="jp-v200.html?v=214"></iframe>')
+ show(subjectTabs(false,false,true)+'<iframe id="jpStreet" title="日語一條街" src="jp-v200.html?v=358"></iframe>')
  Bgm.pause();fitStreet()
 }
 function fitStreet(){
@@ -666,8 +667,8 @@ function jpProgress(){
  const state=d.japanese??={}
  return state
 }
-function jpResult(code,score,label){
- const result=earn('ja-'+code,score,5,{min:60,label:'日語 · '+label,lang:'ja'})
+function jpResult(code,score,label,items){
+ const result=earn('ja-'+code,score,5,{min:60,label:'日語 · '+label,lang:'ja',items})
  save()
  return result
 }
@@ -750,7 +751,7 @@ function parents(){show(`<div class="box left"><div class="row">${back}<h2>家�
 function unlockParents(event){event.preventDefault();if(get('parentPinInput').value!==d.parentPin){get('parentPinMessage').textContent='PIN 不正確，請再試一次。';get('parentPinInput').select();return false}parentDashboard();return false}
 function parentDashboard(){
  const tasks=d.profile.tasks.map((task,i)=>`<div class="row" style="align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #eee;padding:8px 0"><input aria-label="作業日期" type="date" value="${escapeHTML(task.date)}" onchange="updateProfileTask(${i},'date',this.value)" style="width:160px;height:auto"><input aria-label="作業內容" value="${escapeHTML(task.text)}" onchange="updateProfileTask(${i},'text',this.value)" style="width:min(360px,100%);height:auto"><label style="padding:0"><input type="checkbox" ${task.done?'checked':''} onchange="updateProfileTask(${i},'done',this.checked)"> 完成</label><button type="button" onclick="deleteProfileTask(${i})">刪除</button></div>`).join('')
- show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button class="cinemaEntry" onclick="openCinema(true)">🎬 電影院管理 · 新增 YouTube 影片與設定票價</button>${Rewards.giftPanel()}${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button><div id="partySettings">${Fest.setting()}</div><h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">作業次數 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
+ show(`<div class="box left"><div class="row">${back}<h2>家長專區</h2></div><button class="cinemaEntry" onclick="openCinema(true)">🎬 電影院管理 · 新增 YouTube 影片與設定票價</button>${Doctor.panel()}${Rewards.giftPanel()}${Rewards.panel()}${School.report()}<button onclick="EN.report()">英文學習紀錄 · English progress</button> <button onclick="Cloud.open()" >☁ 家長同步 · Cloud</button><div id="partySettings">${Fest.setting()}</div><h3>孩子檔案</h3><label>姓名<input id="childName" maxlength="40" value="${escapeHTML(d.profile.name)}" onchange="updateChildProfile()" style="width:100%;height:auto"></label><label>生日<input id="childBirthday" type="date" value="${escapeHTML(d.profile.birthday)}" onchange="updateChildProfile()" style="width:200px;height:auto"></label><p id="birthdayCountdown" class="small">${birthdayCountdown(d.profile.birthday)}</p><h3>作業清單</h3><p class="small">新增或編輯孩子的作業；此清單預設為空白。首次勾選完成發放蘋果，超過上限只記錄完成。<br><b id="hwInfo">作業次數 ${Rewards.ledger().homework} / ${Rewards.capText('homework')}</b></p><form onsubmit="return addProfileTask(event)" class="row" style="justify-content:flex-start;flex-wrap:wrap"><input id="newTaskDate" aria-label="作業日期" type="date" required style="width:160px;height:auto"><input id="newTaskText" aria-label="作業內容" placeholder="作業內容" maxlength="160" required style="width:min(360px,100%);height:auto"><button class="green" type="submit">新增作業</button></form>${tasks||'<p class="small">目前沒有作業。</p>'}<h3>累計學習紀錄</h3><p>首次作答正確 ${d.correct} / ${d.total} 題　已收集 ${d.stars.length} / 500 個詞</p><p>待複習　${d.miss.join('、')||'目前沒有錯題'}</p><p>${d.rounds.map((v,i)=>names[i]+" "+v+" 回").join("　")}</p><p class="small">已確認的紙筆聽寫才會列入答題統計與獎勵。未確認的自評練習 ${d.dictationPracticeRounds||0} 回。</p><h3>變更家長 PIN</h3><form onsubmit="return changeParentPin(event)"><label>目前 PIN<input id="currentParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><label>新 PIN<input id="newParentPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required style="width:160px;height:auto"></label><button type="submit">更新 PIN</button><p id="changePinMessage" role="status"></p></form></div>`)
 }
 function updateChildProfile(){d.profile.name=get('childName').value.trim();d.profile.birthday=get('childBirthday').value;Fest.check();save()}
 function addProfileTask(event){event.preventDefault();const date=get('newTaskDate').value,text=get('newTaskText').value.trim();if(!date||!text)return false;d.profile.tasks.push({id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),date,text,done:false,rewarded:false});parentDashboard();return false}
@@ -987,7 +988,7 @@ const Rewards=(()=>{
  function totals(){
   const a=ledger()
   return a.totals??=a.log.reduce((t,r)=>{
-   if(!/^(家長直接獎勵|生日)/.test(r.label)){
+   if(!/^(家長直接獎勵|博士挑戰|生日)/.test(r.label)){
     t.fruit+=r.fruit;t.coins+=r.coins
    }
    return t
@@ -1074,7 +1075,7 @@ const Rewards=(()=>{
 
  return {factor,practice,credit,progress,amount,tier,exam,giftPanel,adjust,give,settings,cap,capText,toggle,ledger,log,homework,panel,apply,reset,claim,chests,tasks,growth,cost,meter,eligible,weekend}
 })()
-function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label='',lang='zh',task=-1}={}){
+function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label='',lang='zh',items=pool,task=-1}={}){
  const c=Rewards.settings(),a=Rewards.ledger(),date=day(),e=d.en
  const note=t=>'<p role="status" class="dual">'+t+'</p>'
  if(!manual&&!Rewards.eligible(ok,n,min)){
@@ -1095,6 +1096,7 @@ function earn(bucket,ok,n,{speech=false,review=false,manual=false,min=0,label=''
   d.daily++;receipt=Rewards.practice(label,lang,ok,n,manual,review);gifts106=Family.pay()
  }
  if(!paid)Rewards.log(label,0,0,lang,manual?0:ok,manual?0:n)
+ Doctor.after(lang,items,bucket.startsWith("school:"))
  unlock();Fest.sync()
  if(paid&&today()===3)Fest.flash(13)
  const reason=limit()
@@ -1590,7 +1592,7 @@ function finish(verified=false,practiceOnly=false){
  if(qualified)Fest.state().english++
  if(![0,2].includes(mode))Fest.state().correct+=total
  const bucket=unit===11?'extra:'+category:'en:'+unit+':'+mode
- const rewardMessage=mode===2&&!speechVerified?'<p>自評練習已記錄，未計入獎勵或正式完成次數。 · Practice only</p>':earn(bucket,total,round.length,{lang:'en',manual:mode===2,speech:mode===2,review:unit===10,min:mode===0?66:0,label:(unit===10?'錯題 Review':unit===11?'延伸 '+(category+1):'第 '+(unit+1)+' 關')+' · '+modes[mode],task:unit===10?-1:[0,1].includes(mode)?2:3})
+ const rewardMessage=mode===2&&!speechVerified?'<p>自評練習已記錄，未計入獎勵或正式完成次數。 · Practice only</p>':earn(bucket,total,round.length,{lang:'en',items:round,manual:mode===2,speech:mode===2,review:unit===10,min:mode===0?66:0,label:(unit===10?'錯題 Review':unit===11?'延伸 '+(category+1):'第 '+(unit+1)+' 關')+' · '+modes[mode],task:unit===10?-1:[0,1].includes(mode)?2:3})
  if(![0,2].includes(mode)&&total===round.length)Fest.flash(11)
 
  page(bar(round.length,round.length)+'<h1>完成一回！<span lang="en">Round complete!</span></h1>'+pic()+rewardMessage+(mode===2?'Practiced 已練習 '+round.length:'First try 首次答對 '+total+' / '+round.length)+res.map(r=>'<p>'+(r.ok?'✅ ':'🔁 ')+(mode===7?r.x[1]+' → '+r.x[2]:(mode===5&&!r.ok?(r.typed||'—')+' → ':'')+r.x.w+' · '+r.x.z)+'</p>').join('')+(mode===7&&category===3?'<p>說說看或寫下來 · Say or write<br>I would rather be as small as an ant because ____.</p>':'')+'<div class="wrap">'+btn(dual('回地圖','Map'),'map()','green')+btn(dual('MIYA 換裝','Dress Up'),'shop(0)')+btn(dual('我的小屋','My Home'),'shop(1)')+'</div>')
@@ -2269,7 +2271,7 @@ function clubhouse(i,msg=''){
  const a=data(),e=d.en
  const care=i===6,dress=i===7
 if(i===1){
- show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.57</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
+ show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.58</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
  bind()
  const suite=get('clubhouse'),tools=suite.querySelector('.toyBar')
  if(tools)get('tools340').prepend(tools)
@@ -2954,7 +2956,7 @@ function finish(verified){
  if((isBoss||mode===5||group(level,mode).every(q=>s.seen.includes(q.id)))&&!progress(level))s.done.push(level)
  goals.forEach((ls,i)=>{if(ls.every(progress)&&!d.en.items.includes(92+i)){d.en.items.push(92+i);won.push(gifts[i])}})
  }
- const receipt=(review||verified)?earn('school:'+level+':'+mode,correct,scored,{min,review,manual:!scored,speech:level===23,lang:level>=16?'en':'zh',task:review?-1:task,label:review?'學校錯題 Review':names(level)+(level<7?' · '+(mode===6?'閱讀練習':modes[mode]):'')}):'只記錄練習 · Practice only'
+ const receipt=(review||verified)?earn('school:'+level+':'+mode,correct,scored,{min,review,items:queue,manual:!scored,speech:level===23,lang:level>=16?'en':'zh',task:review?-1:task,label:review?'學校錯題 Review':names(level)+(level<7?' · '+(mode===6?'閱讀練習':modes[mode]):'')}):'只記錄練習 · Practice only'
  const all=group(level,mode)
  const stat=!review&&!isBoss&&mode!==5?'本模式 · Practice '+all.filter(q=>s.seen.includes(q.id)).length+'/'+all.length:''
  ui(bar(1,1)+(level===14&&!review?avatar(d.skin,88)+'<div>🪷🪷🪷🪷🪷🪷</div>':'')+'<h2>'+(isBoss?(!eligible?'再挑戰 Try again':points===20?'💎 完美 Perfect':points>=18?'🥇 金牌 Gold':pass?'🏅 過關 Passed':'再挑戰 Try again'):needs?'完成練習 Done':'首次答對 First try')+' '+points+' / '+queue.length+'</h2>'+stat+'<p>'+receipt+'</p>'+(writing?'<p class="pass">'+escapeHTML(writing)+'</p>':'')+(won.length?'<h3>小屋新收藏 · New items</h3>'+won.join(' · ')+'<button onclick="Family.open(1)">我的小屋 Room</button>':'')+'<div>'+backBtn()+(!review?b('繼續練習 Continue','start('+mode+')','green'):'')+'</div>')

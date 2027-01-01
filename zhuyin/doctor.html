@@ -1,0 +1,132 @@
+<!doctype html><html lang=zh-TW><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MIYA 博士突襲</title><style>#stage{height:834px;margin:0;background:radial-gradient(circle at 24% 48%,#aa62fa,#4b339e 32%,#201853 65%,#110d34);color:white;font:bold 24px "Noto Sans CJK TC";overflow:hidden}
+i{position:absolute;color:#c3faff}header{position:absolute;left:42px;top:30px;letter-spacing:2px}aside{position:absolute;top:33px;right:50px;color:#ddd1ff;font-size:20px}
+main{position:absolute;left:550px;top:120px;width:575px;height:610px;border-radius:50px;background:linear-gradient(white,#fff5ee);box-shadow:0 12px #6241aa,0 24px 60px #14094099,inset 0 0 0 7px white;border:6px solid #c8aeff;color:#32265d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+h1{font-size:52px;margin:0;color:#5328a7;line-height:1.3}small{background:#eee6ff;padding:6px 24px;border-radius:40px;color:#7542bb;letter-spacing:2px}
+.bonus{background:#fff1c8;border:3px solid #ffda81;border-radius:25px;padding:14px 30px;color:#8f4312;font-size:${win?45:i==1?24:37}px}
+footer{background:linear-gradient(#ffe987,#ffbd30);box-shadow:0 7px #df8118,inset 0 3px white;border:2px solid #ffbd30;border-radius:60px;padding:14px;width:380px;font-size:32px;color:#672f19}
+article{background:#f3efff;border:2px solid #d2bfff;border-radius:20px;box-shadow:0 4px #c5acef;width:440px;padding:10px;font-size:32px}section{position:absolute;left:55px;top:194px;width:420px;height:420px;border-radius:50%;box-shadow:0 0 45px #56eeff,inset 0 0 64px #56eeff,0 0 0 14px #584cc4,0 0 0 16px #81cfef;border:5px solid #caffff;background:#412580}
+svg{position:absolute;left:6px;top:132px;width:550px;filter:drop-shadow(0 12px 6px #170b4666)}nav{position:absolute;top:694px;width:550px;text-align:center;font-size:29px}sub{display:block;font:17px Arial;color:#e7cdff;margin-top:8px}
+
+body{margin:0;background:#110d34;overflow:hidden}
+#stage{width:1194px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit));overflow:hidden}
+button{position:absolute;top:20px;left:472px;background:#31215e;color:white;font:bold 21px sans-serif;border:2px solid #a18ce9;border-radius:40px;padding:14px 25px}
+button,footer,main span,.s1 article{cursor:pointer;touch-action:manipulation}
+.s1 article:hover,footer:hover{filter:brightness(.94)}
+section:before,section:after{content:"";position:absolute;inset:-32px;border-radius:50%;background:repeating-conic-gradient(#a7ffff 0deg 14deg,transparent 14deg 30deg);mask:radial-gradient(transparent 68%,black 68%);animation:spin 9s linear infinite}
+section:after{inset:-49px;animation-direction:reverse;opacity:.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s0 section{animation:portal .78s both}
+@keyframes portal{0%{transform:translateX(320px) scale(.01);opacity:0}55%{transform:translateX(320px) scale(1.15);filter:brightness(2)}100%{transform:translateX(320px)}}
+.s0 section{animation:portal .78s both,shift .48s 2.65s forwards}
+@keyframes shift{from{transform:translateX(320px)}to{transform:none}}
+.s0 svg{animation:jump 1.14s .4s both,shift .48s 2.65s forwards}
+@keyframes jump{
+0%{opacity:0;transform:translateX(320px) scale(.05) rotate(-40deg)}
+30%{opacity:1;transform:translate(320px,-63px) scale(1.22) rotate(8deg)}
+52%{transform:translate(320px,47px) scale(1.12,.78)}
+72%{transform:translate(320px,-18px) scale(.95,1.07)}
+100%{transform:translateX(320px)}}
+.s0 .arm{transform-origin:160px 262px;animation:wave .65s 1s backwards}
+@keyframes wave{from{transform:rotate(122deg)}65%{transform:rotate(-12deg)}}
+.ear,.ear+path{transform-origin:185px 140px;animation:wiggle 2.6s .9s infinite}
+@keyframes wiggle{10%{transform:rotate(-17deg)}20%{transform:rotate(6deg)}30%{transform:none}}
+.s0 main{animation:slide .48s 2.8s backwards}
+@keyframes slide{from{transform:translateX(700px)}75%{transform:translateX(-15px)}}
+.s0 nav,.s0 .bonus,.s0 footer,.s0 main span,.s2 .bonus{animation:pop .45s 3.1s backwards}
+.s0 .bonus{animation-delay:3.3s}.s0 footer,.s0 main span{animation-delay:3.5s}
+.s2 .bonus{animation-delay:.25s}
+@keyframes pop{from{opacity:0;transform:scale(.4)}70%{transform:scale(1.1)}}
+.s2 svg{animation:bounce .42s 2}
+@keyframes bounce{50%{transform:translateY(-48px)}}
+.s0 i{animation:burst .84s .56s backwards}
+@keyframes burst{0%{left:597px;top:405px;transform:scale(4)}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important}}
+
+svg{overflow:visible}
+.s0 .torso{transform-origin:245px 385px;animation:pose 1.65s 1s both}
+@keyframes pose{
+0%,100%{transform:none}
+12%,49%{transform:scale(1.06,.86) rotate(6deg)}
+22%,39%,72%,84%{transform:rotate(-9deg) scale(.97,1.04)}
+58%{transform:rotate(4deg) scale(1.03,.93)}}
+.s0 .a1{animation:point 1.65s 1s both}
+@keyframes point{0%,12%{transform:rotate(-135deg)}24%,40%,72%,85%{transform:rotate(3deg)}50%,58%{transform:rotate(-115deg)}100%{transform:rotate(2deg)}}
+.s0 .a0{animation:other 1.65s 1s both}
+@keyframes other{0%,100%{transform:rotate(-139deg)}25%,78%{transform:rotate(-73deg)}52%{transform:rotate(-40deg)}}
+.s0 .eye{transform-origin:191px 172px;animation:squint 1.65s 1s}
+@keyframes squint{0%,18%,41%,61%,98%{transform:none}11%,48%,54%{transform:scaleY(.08)}}
+.s0 .mouth{transform-origin:245px 205px;animation:laugh .39s 1s 4}
+@keyframes laugh{0%,100%{transform:scaleY(.27)}50%{transform:scaleY(1.16)}}
+.s0 .ear,.s0 .ear+path{animation:flop .825s 1s 2,wiggle 3s 3s infinite}
+@keyframes flop{24%{transform:rotate(-39deg)}52%{transform:rotate(11deg)}}
+.tail{transform-origin:330px 375px;animation:swish 1.9s infinite ease-in-out}
+@keyframes swish{50%{transform:rotate(-14deg)}}
+.s0 svg:before{content:none}
+.s0 .bonus{animation-delay:3.28s}
+.fold,.s1 .arm,.s3 .arm{display:none}.s1 .fold,.s3 .fold{display:inline}
+.s1 .mouth,.s3 .mouth{transform-origin:245px 210px;transform:scale(.89,.66)}
+.s1 .torso,.s3 .torso{transform-origin:245px 360px;transform:rotate(-4deg)}
+main{gap:15px}main h1,article{overflow-wrap:anywhere}main h1{max-width:515px}article{padding:6px 10px}
+rt{font-size:12px;color:#8553ae}button{left:500px}main small{font-size:18px}
+</style><div id=stage></div><script>
+let question,trial,submit,leave,stopSound
+function layout(i){
+ const promptHTML=esc(question.prompt)
+ const answers=question.choices.map(a=>'<article style="font-size:'+(a.length>12?21:a.length>8?26:32)+'px">'+esc(a)+'</article>').join('')
+
+let win=i==2,bonus='<div class="bonus">🍎 × 3　<img alt="金幣" style="width:1.2em;height:1.2em;vertical-align:-.22em" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iLjQiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmZjljIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2ZmZDAyOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOWIwMiIvPjwvbGluZWFyR3JhZGllbnQ+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMyIgcj0iMzAiIGZpbGw9IiNiYjU2MDQiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMwIiByPSIyOCIgZmlsbD0idXJsKCNnKSIgc3Ryb2tlPSIjZWI4NTAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMwIiByPSIyMiIgZmlsbD0iI2ZmYjgxMCIgc3Ryb2tlPSIjZmZlYzY4IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzIgMTJMMzggMjRMNTEgMjZMNDEgMzVMNDQgNDhMMzIgNDFMMjAgNDhMMjMgMzVMMTMgMjZMMjYgMjRaIiBmaWxsPSIjZmZmNDhkIiBzdHJva2U9IiNkODc0MDMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=="> × 50</div>',go=t=>'<footer>'+t+'</footer>'
+return `
+${Array.from({length:110},(_,j)=>'<i style="left:'+j*71%1194+'px;top:'+j*j*31%831+'px;font-size:'+(j%7?10:25)+'px">'+(j%7?'•':'✦')+'</i>').join('')}
+<header>⭐ MIYA 樂園</header><aside>隱藏挑戰</aside><section></section>
+<svg viewBox="0 0 500 500"><ellipse cx="240" cy="438" rx="186" ry="29" fill="#88ffff"/>
+<g stroke="#493343" stroke-width="2.5" stroke-linejoin="round" fill="#f3e8d4">
+<g class="tail"><path d="M330 375Q452 401 435 289Q430 246 456 235" fill="none" stroke="#f3e8d4" stroke-width="7"/><path d="M439 248Q415 187 483 211L476 217L492 237Q470 227 457 259Z" fill="#d4b9ae"/>
+</g><path d="M144 242Q111 320 48 378L102 371L93 394Q250 346 408 387L352 242" fill="#bd1841"/>
+<path d="M167 359Q77 431 144 430L210 416M289 411Q404 455 358 407L316 358"/>
+<g class="torso"><path d="M154 221C104 253 76 341 126 375C168 411 317 416 365 367Q410 308 336 220Z"/>
+${[0,1].map(k=>`<g transform="${k?'translate(490 0) scale(-1 1)':''}"><path class="ear" d="M183 145C91 107 84 11 113 4C148 -6 155 94 201 147"/><path d="M181 137C109 105 88 18 114 10Q138 10 181 137" fill="${k?'#e6acb4':'#e5d7c5'}" stroke="none"/>
+<path class="arm a${k}" transform="rotate(${win||(k&&i==0)?0:i==3?-25:-139} 160 262)" d="M182 253Q125 211 109 164L101 120Q93 109 87 123L87 151Q74 144 71 158Q56 157 57 176Q69 229 132 290" />
+</g>`).join('')}
+<path d="M139 239Q249 329 352 239L323 212H163Z" fill="#b31332"/>
+<text x="211" y="320" fill="#ffc633" font-family="Arial" font-size="87">H</text>
+<path d="M154 159Q232 85 334 151L351 146L344 157L370 160L358 166L378 181L367 180L379 199L369 195Q333 262 249 263Q171 263 119 208L108 212L124 193L112 196L133 176L121 178Z"/>
+${[0,1].map(k=>`<g transform="${k?'translate(490 0) scale(-1 1)':''}"><g class="eye"><path d="M167 149Q181 139 211 177Q179 163 167 149" fill="#674c54" stroke="none"/>${win?'<ellipse cx="191" cy="172" rx="16" ry="22" fill="#cb0031"/>':'<path d="M174 153Q181 184 207 175Q191 157 174 153Z" fill="#d30021"/>'}<circle cx="184" cy="162" r="4" fill="white" stroke="none"/></g></g>`).join('')}
+<path d="M220 181Q239 158 264 176M230 178Q243 169 253 175" fill="none"/><path d="M224 184Q245 188 264 179Q249 206 224 184" fill="#fa97a4" stroke="#b34c64"/>
+<g class="mouth">${win?'<ellipse cx="245" cy="226" rx="22" ry="24" fill="#58214a"/>':'<path d="M159 216C190 184 245 246 329 180C317 247 267 276 193 219Q174 207 159 216" fill="#34204d"/><path d="M223 237Q238 224 269 229Q300 231 318 205Q288 265 223 237" fill="#a15baf" stroke="none"/><path d="M206 210Q255 221 292 203L283 218Q254 236 219 222Z" fill="#fff"/><path d="M248 214L251 226"/><path d="M213 245Q241 263 280 250" fill="none" stroke-width="1.5"/>'}
+</g>
+<g class="fold"><path d="M144 245Q111 228 120 277Q133 362 254 331Q268 316 257 293L171 278Z"/><path d="M346 243C372 245 358 327 311 335Q269 343 210 313L222 286Q281 300 328 253Z"/><path d="M122 283Q148 361 221 314L262 279Q246 258 222 268L163 285L151 273"/></g></g></g></svg>
+<nav>倉鼠飛輪博士<sub>Dr. Jacques von Hämsterviel</sub></nav>
+<main>${[
+'<small>隱藏頭目登場</small><h1>博士突襲！</h1>「我是偉大的倉鼠飛輪博士！」<br>答對一題，就能獲得額外獎勵！'+bonus+go('接受挑戰')+'<span style="color:#776592">下次再說</span>',
+'<small>博士的挑戰　1 / 1</small><h1 style="font-size:35px">'+promptHTML+'</h1>'+answers+bonus,
+'<small>★　挑戰成功　★</small><h1>答對了！</h1>'+esc(question.answer)+'<br>「竟然被你猜中了！」<b>'+(trial?'試玩不發獎':'額外獎勵已入袋')+'</b>'+bonus+go('太棒了！'),
+'<small>博士的挑戰</small><h1>差一點點！</h1>正確答案是<article style="background:#cefaeb;color:#11664f;border-color:#69daba;box-shadow:none">'+esc(question.answer)+'</article>這次沒有加碼，原本的獎勵都還在喔！'+go('繼續冒險')][i]||""}</main>`}
+const root=document.querySelector('#stage')
+function fit(){root.style.setProperty('--fit',Math.min(innerWidth/1194,innerHeight/834))}
+onresize=fit;fit()
+const zy={}
+'中ㄓㄨㄥ 拼ㄆㄧㄣ 胃ㄨㄟˋ 畫ㄏㄨㄚˋ 愛ㄞˋ 面ㄇㄧㄢˋ 說ㄕㄨㄛ 姪ㄓˊ 見ㄐㄧㄢˋ 藍ㄌㄢˊ 色ㄙㄜˋ 池ㄔˊ 塘ㄊㄤˊ 鯉ㄌㄧˇ 魚ㄩˊ 臉ㄌㄧㄢˇ 柿ㄕˋ 貝ㄅㄟˋ 殼ㄎㄜˊ 寫ㄒㄧㄝˇ 秋ㄑㄧㄡ 天ㄊㄧㄢ 聲ㄕㄥ 機ㄐㄧ 械ㄒㄧㄝˋ 汗ㄏㄢˋ 牛ㄋㄧㄡˊ 鹽ㄧㄢˊ 那ㄋㄚˋ 裡ㄌㄧˇ 喜ㄒㄧˇ 歡ㄏㄨㄢ 鹿ㄌㄨˋ 世ㄕˋ 界ㄐㄧㄝˋ 手ㄕㄡˇ 月ㄩㄝˋ 亮ㄌㄧㄤˋ 嘴ㄗㄨㄟˇ 巴˙ㄅㄚ 響ㄒㄧㄤˇ 外ㄨㄞˋ 立ㄌㄧˋ 太ㄊㄞˋ 鼓ㄍㄨˇ 男ㄋㄢˊ 地ㄉㄧˋ 鐵ㄊㄧㄝˇ 肉ㄖㄡˋ 布ㄅㄨˋ 夏ㄒㄧㄚˋ 狐ㄏㄨˊ 狸ㄌㄧˊ 蘑ㄇㄛˊ 菇ㄍㄨ 錢ㄑㄧㄢˊ 二ㄦˋ 樓ㄌㄡˊ 笛ㄉㄧˊ 箱ㄒㄧㄤ 船ㄔㄨㄢˊ 星ㄒㄧㄥ 人ㄖㄣˊ 肚ㄉㄨˋ 臍ㄑㄧˊ 骨ㄍㄨˇ 頭ㄊㄡˊ 衣ㄧ 服ㄈㄨˊ 向ㄒㄧㄤˋ 陽ㄧㄤˊ 處ㄔㄨˋ 馬ㄇㄚˇ 昆ㄎㄨㄣ 蟲ㄔㄨㄥˊ 陀ㄊㄨㄛˊ 螺ㄌㄨㄛˊ 耳ㄦˇ 朵ㄉㄨㄛˇ 雲ㄩㄣˊ 行ㄒㄧㄥˊ 李ㄌㄧˇ 剪ㄐㄧㄢˇ 刀ㄉㄠ 女ㄋㄩˇ 兒ㄦˊ 閱ㄩㄝˋ 讀ㄉㄨˊ 夢ㄇㄥˋ 屋ㄨ 頂ㄉㄧㄥˇ 冬ㄉㄨㄥ 熱ㄖㄜˋ 水ㄕㄨㄟˇ 旁ㄆㄤˊ 邊ㄅㄧㄢ 休ㄒㄧㄡ 息ㄒㄧˊ 浴ㄩˋ 猴ㄏㄡˊ 栗ㄌㄧˋ 晴ㄑㄧㄥˊ 空ㄎㄨㄥ 看ㄎㄢˋ 這ㄓㄜˋ 白ㄅㄞˊ 理ㄌㄧˇ 科ㄎㄜ 袋ㄉㄞˋ 河ㄏㄜˊ 川ㄔㄨㄢ 鱷ㄜˋ 笑ㄒㄧㄠˋ 忘ㄨㄤˋ 記ㄐㄧˋ 佐ㄗㄨㄛˇ 藤ㄊㄥˊ 去ㄑㄩˋ 本ㄅㄣˇ 吃ㄔ 喝ㄏㄜ 線ㄒㄧㄢˋ 考ㄎㄠˇ 試ㄕˋ 吵ㄔㄠˇ 架ㄐㄧㄚˋ 家ㄐㄧㄚ 簡ㄐㄧㄢˇ 單ㄉㄢ 親ㄑㄧㄣ 切ㄑㄧㄝˋ 專ㄓㄨㄢ 業ㄧㄝˋ'.split(' ').forEach(t=>zy[t[0]]=t.slice(1))
+'貓ㄇㄠ 狗ㄍㄡˇ 壽ㄕㄡˋ 司ㄙ 西ㄒㄧ 瓜ㄍㄨㄚ 雨ㄩˇ 傘ㄙㄢˇ 櫻ㄧㄥ 花ㄏㄨㄚ 烏ㄨ 龜ㄍㄨㄟ 山ㄕㄢ 雪ㄒㄩㄝˇ 橘ㄐㄩˊ 子˙ㄗ 車ㄔㄜ 站ㄓㄢˋ 大ㄉㄚˋ 學ㄒㄩㄝˊ 圖ㄊㄨˊ 書ㄕㄨ 館ㄍㄨㄢˇ 十ㄕˊ 字ㄗˋ 路ㄌㄨˋ 口ㄎㄡˇ 紅ㄏㄨㄥˊ 綠ㄌㄩˋ 燈ㄉㄥ 美ㄇㄟˇ 術ㄕㄨˋ 房ㄈㄤˊ 間ㄐㄧㄢ 時ㄕˊ 鐘ㄓㄨㄥ 鏡ㄐㄧㄥˋ 電ㄉㄧㄢˋ 窗ㄔㄨㄤ 戶ㄏㄨˋ 桌ㄓㄨㄛ 垃ㄌㄜˋ 圾ㄙㄜˋ 桶ㄊㄨㄥˇ 椅ㄧˇ 早ㄗㄠˇ 安ㄢ 你ㄋㄧˇ 好ㄏㄠˇ 晚ㄨㄢˇ 上ㄕㄤˋ 再ㄗㄞˋ 見ㄐㄧㄢˋ 請ㄑㄧㄥˇ 用ㄩㄥˋ 謝ㄒㄧㄝˋ 我ㄨㄛˇ 要ㄧㄠˋ 開ㄎㄞ 動ㄉㄨㄥˋ 了˙ㄌㄜ 不ㄅㄨˊ 客ㄎㄜˋ 氣ㄑㄧˋ 對ㄉㄨㄟˋ 起ㄑㄧˇ 找ㄓㄠˇ 出ㄔㄨ 的˙ㄉㄜ 日ㄖˋ 文ㄨㄣˊ 哪ㄋㄚˇ 個˙ㄍㄜ 念ㄋㄧㄢˋ 聽ㄊㄧㄥ 音ㄧㄣ 選ㄒㄩㄢˇ 答ㄉㄚˊ 案ㄢˋ 是ㄕˋ'.split(' ').forEach(t=>zy[t[0]]=t.slice(1))
+'博ㄅㄛˊ 士ㄕˋ 突ㄊㄨˊ 襲ㄒㄧˊ 挑ㄊㄧㄠˇ 戰ㄓㄢˋ 接ㄐㄧㄝ 受ㄕㄡˋ 的˙ㄉㄜ 注ㄓㄨˋ 英ㄧㄥ 一ㄧˊ'.split(' ').forEach(t=>zy[t[0]]=t.slice(1))
+function esc(s){let el=document.createElement('div');el.textContent=s;return el.innerHTML}
+function startDoctor(q,test,answer,close,stop){
+ stopSound=stop
+ question=q;trial=test;submit=answer;leave=close;show(0)
+}
+function show(i){
+ if(i)stopSound()
+ root.className='s'+i
+ root.innerHTML=layout(i)+'<button>🔊 聽一聽</button>'
+ const main=root.querySelector('main')
+ const words=main.querySelector('h1').textContent
+ root.querySelector('button').onclick=()=>{stopSound();parent.say(i===0?'我是偉大的倉鼠飛輪博士！答對一題就能獲得額外獎勵！':words)}
+ for(const el of main.querySelectorAll('footer,h1')){
+  if(el.textContent.length<14)el.innerHTML=[...el.textContent].map(c=>zy[c]?'<ruby>'+c+'<rt>'+zy[c]+'</rt></ruby>':esc(c)).join('')
+  else el.style.fontSize='24px'
+ }
+ function action(el,fn){el.tabIndex=0;el.role='button';el.onclick=fn;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')fn()}}
+ if(i===1)main.querySelectorAll('article').forEach((el,n)=>action(el,()=>show(submit(question.choices[n])?2:3)))
+ else action(main.querySelector('footer'),i?leave:()=>show(1))
+ if(!i)action(main.querySelector('span'),leave)
+}
+</script></html>
