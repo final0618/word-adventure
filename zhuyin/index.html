@@ -479,8 +479,9 @@ body:has(.suite) #app{width:100%;max-width:none;margin:auto;padding:0}
 #clubhouse.suite #life button[disabled]{font-size:clamp(12px,1.4vw,18px)!important}
 @media(max-width:370px){.suite .top button,.suite .dock button{font-size:12px!important}.suite .top b{font-size:14px}.suite .top span{width:49px}.suite #life button,.suite aside button{font-size:13px!important}}
 </style>
-<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.41.1</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.55</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
+<script src="nail-goods.js?v=355"></script>
 <script src="boutique.js?v=3.10"></script>
 <script>
 // Update the release number once in .appVersion above.
@@ -2027,7 +2028,7 @@ function bindBedtime(room){
  mirror.onclick=()=>{
   const modal=document.createElement('dialog')
   modal.id='mirrorGame'
-  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.41.1"></iframe>'
+  modal.innerHTML='<iframe title="MIYA 的化妝鏡" src="makeup.html?v=3.55"></iframe>'
   document.body.append(modal)
   function closeMirror(e){
    if(e.source!==modal.firstChild.contentWindow||e.origin!==location.origin)return
@@ -2040,7 +2041,7 @@ function bindBedtime(room){
     return
    }
    if(e.data==='closeMirror')return modal.close()
-   const prices=Object.fromEntries(Object.entries(beautyGoods).map(([k,v])=>[k,v.price]))
+   const prices=Object.fromEntries(Object.entries({...beautyGoods,...nailGoods}).map(([k,v])=>[k,v.price]))
    if(!['wallet','buy'].includes(e.data?.type))return
    const owned=d.makeupItems??=[]
    let error=''
@@ -2267,7 +2268,7 @@ function clubhouse(i,msg=''){
  const a=data(),e=d.en
  const care=i===6,dress=i===7
 if(i===1){
- show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.41.1</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
+ show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.55</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
  bind()
  const suite=get('clubhouse'),tools=suite.querySelector('.toyBar')
  if(tools)get('tools340').prepend(tools)

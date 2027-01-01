@@ -92,13 +92,14 @@ section>header button{white-space:nowrap}
 }
 </style>
 <main><figure><canvas width="1254" height="1254" aria-label="MIYA 的臉"></canvas><canvas id="twinkle" width="1254" height="1254" aria-hidden="true"></canvas><canvas id="wear" width="1254" height="1254"></canvas></figure>
-<section><header><span class="brand">🎀 MIYA</span><button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">← 回小屋</button></header>
+<section><header><button id="nailBtn">💅 美甲</button><button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">← 回小屋</button></header>
 <div id="shelf" hidden></div><div id="special" hidden></div>
 <dialog id="sale"><h3></h3><p id="receipt"></p><button id="cancel">取消</button><button id="buy">確認購買</button></dialog>
 <nav></nav><div id="tray"></div>
 <aside><label>濃淡<input id="power" type="range" min="10" max="100" value="75"></label><label>大小<input id="size" type="range" min="20" max="150" value="90"></label><button id="pair" aria-pressed="false">左右同步</button></aside>
 <p role="status"></p>
 <footer><button id="undo">↶ 復原</button><button id="redo">重做</button><button id="clearAll">卸妝</button><button id="done">完成</button></footer></section></main>
+<script src="nail-goods.js?v=355"></script>
 <script src="boutique.js?v=3.10"></script>
 <script>
 const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d')
@@ -566,16 +567,17 @@ ui();refresh()
 #notice{font-size:15px;margin:5px}
 </style>
 <dialog id="album" aria-label="專屬造型相簿">
-<header>🎀 專屬造型相簿<button id="closeAlbum">✕</button></header>
+<header><span id="albumName">🎀 專屬造型相簿</span><button id="closeAlbum">✕</button></header>
 <div class="row"><button id="studio">📷 拍照</button><button id="library">📕 我的相簿</button></div>
 <div id="compose">
 <div class="row" id="faces"><button class="primary">微笑</button><button disabled>大笑</button><button disabled>眨眼</button><button disabled>驚喜</button></div>
 <canvas id="photo" width="900" height="900"></canvas>
+<select id="gesture" aria-label="手勢"><option>自然</option><option>捧臉</option><option>展示雙手</option><option>美甲特寫</option></select>
 <div class="row"><select id="bg" aria-label="背景"><option>🌸 櫻花</option><option>🌌 星空</option><option>🌊 海洋</option></select>
 <select id="border" aria-label="相框"><option>🎀 緞帶</option><option>⭐ 星星</option><option>🤍 白框</option></select>
 <label><input type="checkbox" id="friend">史迪奇</label></div>
 <label id="resizePal" hidden>拖動史迪奇 · 大小 <input type="range" min="140" max="520" value="315" id="palWidth"></label>
-<button id="snap" class="primary">📸 拍下存入相簿</button>
+<button id="snap" class="primary">📸 拍照存檔</button>
 </div>
 <div id="cards" hidden></div>
 <div id="detail" hidden><img id="large" alt="造型照片"><div class="row">
@@ -666,6 +668,7 @@ function compose(){
  for(const img of [expression?ink:canvas,$('#twinkle'),expression?photoWear:wearCanvas])brush.drawImage(img,102,89,696,696)
  brush.restore()
  brush.strokeStyle=['#fff4ec','#ffe082','#fff','#ff9eba','#9adfff','#975fe6'][frame];brush.lineWidth=17;brush.stroke()
+ Salon.pose(brush,$("#gesture").selectedIndex)
  brush.strokeRect(13,13,874,874)
  if(frame!==2){
   brush.font='82px system-ui'
@@ -708,7 +711,7 @@ $('#snap').onclick=async()=>{
  $('#snap').disabled=true
  try{
   const start=undo.map(entry=>entry.t).lastIndexOf(8)+1
-  const row={time:Date.now(),look:undo.slice(start),bg:+$('#bg').value,frame:+$('#border').value,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
+  const row={nails:Salon.snapshot(),gesture:$("#gesture").selectedIndex,time:Date.now(),look:undo.slice(start),bg:+$('#bg').value,frame:+$('#border').value,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
   row.id=await archive('add',row)
   showPhoto(row);notice('已存入相簿 ✓')
  }catch{notice('無法儲存，請檢查瀏覽器儲存空間')}
@@ -733,8 +736,10 @@ function showPhoto(row){
  page('detail')
  $('#large').src=$('#download').href=row.image
  $('#photoHome').onclick=()=>{if(Array.isArray(row.look))carryHome(row.look);else notice('照片缺少妝容資料')};$('#apply').onclick=()=>{
+  if(!Salon.allowed(row.nails))return notice('請先解鎖照片中的美甲用品')
   if(row.look.some(entry=>entry.fx&&!wallet?.owned.includes(entry.fx)))return notice('請先解鎖照片中的特殊用品')
   undo.push({t:8},...row.look);redo=[]
+  if(row.nails)Salon.restore(row.nails);$("#gesture").selectedIndex=row.gesture||0
   $('#bg').value=row.bg;$('#border').value=row.frame;$('#friend').checked=row.friend
   finished=false;shopping=false;selected=null;refresh();ui();album.close()
  }
@@ -769,4 +774,4 @@ function carryHome(entries){
   send('carry330',{frames:entries.length?frames:[],entries})
  }finally{undo=entries;redo=[];preview=null;refresh()}
 }
-</script></html>
+</script><link rel="stylesheet" href="nails.css?v=355"><script src="nails.js?v=355"></script></html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" preserveAspectRatio="none">
+<defs>
+<linearGradient id="silk" x2=".44" y2="1" spreadMethod="reflect">
+<stop stop-color="#ffdaeb"/><stop offset=".13" stop-color="#d55681"/><stop offset=".29" stop-color="#f193ae"/><stop offset=".37" stop-color="#ffd2de"/><stop offset=".47" stop-color="#ee90ab"/><stop offset=".65" stop-color="#c1446c"/><stop offset=".84" stop-color="#f594b3"/><stop offset="1" stop-color="#ffcadb"/>
+</linearGradient>
+<filter id="wave" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".003 .004" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="245" xChannelSelector="R" yChannelSelector="G"/></filter>
+<radialGradient id="pink" cy="1" r="1"><stop stop-color="#ff8ca9"/><stop offset=".62" stop-color="#ffcede"/><stop offset="1" stop-color="#fff0ed"/></radialGradient>
+<radialGradient id="gold"><stop stop-color="#fffce3"/><stop offset=".6" stop-color="#ffd670"/><stop offset="1" stop-color="#bb631c"/></radialGradient>
+<path id="p" fill="url(#pink)" stroke="#fff9ec" d="M0 0Q-39-48-9-57L0-50 9-57Q39-48 0 0"/>
+<g id="f"><use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/><circle r="10" fill="url(#gold)"/><circle r="15" fill="none" stroke="#fff5ab" stroke-dasharray="2 5" stroke-width="4"/></g>
+<path id="s" fill="#fffbe2" d="M0-20Q2 0 12 0Q2 0 0 20Q-2 0-12 0Q-2 0 0-20"/>
+</defs>
+<path fill="url(#silk)" filter="url(#wave)" d="M-160-160H960V820H-160Z"/>
+<ellipse cx="398" cy="400" rx="430" ry="390" stroke="#b86d37" stroke-width="8" fill="none"/>
+<ellipse cx="398" cy="400" rx="430" ry="390" stroke="#ffe396" stroke-width="6" stroke-dasharray="3 1" fill="none"/>
+<ellipse cx="398" cy="400" rx="430" ry="390" stroke="white" stroke-width="2" fill="none"/>
+<use href="#f" transform="translate(37 145) rotate(20) scale(1.28)"/><use href="#f" transform="translate(48 544) rotate(8) scale(1.4)"/><use href="#f" transform="translate(761 570)"/><use href="#p" transform="translate(744 245) rotate(40)"/><use href="#p" transform="translate(73 335) rotate(-38) scale(.8)"/>
+<use href="#s" x="122" y="173"/><use href="#s" x="605" y="62"/><use href="#s" x="706" y="315"/><use href="#s" x="688" y="535"/><use href="#s" x="42" y="433"/><use href="#s" x="198" y="66"/>
+</svg>
