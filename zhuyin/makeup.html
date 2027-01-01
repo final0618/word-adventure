@@ -256,10 +256,44 @@ function renderWear(){
  }
  draw()
 }
-function stamp(icon,x,y,size){
- w.font=size+'px system-ui';w.fillText(icon,x,y)
+// Portrait coordinates in the mirror's 1254-square drawing space.
+// Each lid runs outer to inner corner, with the right side reflected.
+const lids=[
+ [[365,649,411,596,507,586,542,677]],
+ [[361,703,412,661,489,660,543,720],[361,703,413,661,490,659,536,719]],
+ [[360,645,413,589,510,584,547,669],[354,703,405,661,478,665,529,719]],
+ [[377,656,419,580,516,561,548,655],[350,644,400,576,496,565,534,654]]
+]
+function eyeShape(face,right){
+ const [x,y,a,b,c,d,u,v]=lids[face][+right]||lids[face][0]
+ const curve='C'+[a,b,c,d,u,v].join(' ')
+ const top=(y+3*b+3*d+v)/8
+ return {
+  line:new Path2D('M'+(x-29)+' '+(y-16)+' Q'+(x-13)+' '+(y+3)+' '+x+' '+y+curve),
+  shade:new Path2D('M'+x+' '+y+curve+' C'+[c,d-54,a,b-54,x,y].join(' ')),
+  x,y,top,mid:(x+3*a+3*c+u)/8
+ }
 }
-function drawItem({fx:k,x,y,angle,scale},t){
+const lips=[
+ ['M550 847 Q627 883 705 847 Q626 930 550 847',627,877],
+ ['M535 819 C553 997 706 997 723 819 C710 1017 546 1017 535 819',629,961],
+ ['M554 861 Q655 904 729 815 Q666 928 554 861',634,887],
+ ['M607 868 C608 906 651 907 653 868 C655 922 605 921 607 868',630,902]
+]
+function lipTint(p,face,gloss){
+ const [path,x,y]=lips[face]
+ p.fill(new Path2D(path))
+ p.fillStyle='white'
+ const r=face===3?5:14
+ p.beginPath();p.ellipse(x,y,r,2,face===2?-.15:0,0,7);p.fill()
+ if(gloss)for(const sign of [-1,1]){
+  p.beginPath();p.arc(x+sign*r*1.5,y-2,2,0,7);p.fill()
+ }
+}
+function drawItem({fx:k,x,y,angle,scale},t,face=0,w=wearCanvas.getContext('2d')){
+ function stamp(icon,x,y,size){
+  w.font=size+'px system-ui';w.fillText(icon,x,y)
+ }
  const {icon,group}=beautyGoods[k]
  w.save()
  if(group==='頭飾'){
@@ -315,23 +349,24 @@ function drawItem({fx:k,x,y,angle,scale},t){
   }
  }else if(k==='jelly'||k==='diamond'){
   w.fillStyle=k==='jelly'?'#ff456ba6':'#eb558cbf'
-  w.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
-  w.fillStyle='white';w.fillRect(607,879,42,5)
-  if(k==='diamond')stamp('✨',665,864,37+13*Math.sin(t*5))
+  lipTint(w,face,true)
+  const [,lx,ly]=lips[face]
+  if(k==='diamond')stamp('✨',lx+(face===3?17:35),ly-9,30+8*Math.sin(t*5))
  }else for(const flip of [false,true]){
   w.save();if(flip){w.translate(1254,0);w.scale(-1,1)}
+  const eye=eyeShape(face,flip)
   if(k==='peach'){
    let g=w.createRadialGradient(401,797,0,401,797,108)
    g.addColorStop(0,'#ff725cad');g.addColorStop(1,'#ff896000');w.fillStyle=g;w.fillRect(290,684,220,220)
   }else if(k==='sakura'){w.globalAlpha=.73;stamp('🌸',400,798,100)}
   else if(k==='liner'){
-   w.strokeStyle='#61397c';w.lineWidth=10;w.stroke(new Path2D('M307 590 Q355 649 390 621 Q480 551 541 677'));stamp('🦋',328,596,66)
+   w.strokeStyle='#61397c';w.lineWidth=10;w.stroke(eye.line);stamp('🦋',eye.x-32,eye.y-20,66)
   }else{
    let g=w.createLinearGradient(343,0,545,0)
    const pair={sea:['#29deda','#8747ef'],night:['#272f92','#ad57cc'],candy:['#fc5ea6','#ffca67']}[k]
    g.addColorStop(0,pair[0]);g.addColorStop(1,pair[1]);w.fillStyle=g
-   w.fill(new Path2D('M346 654 Q464 474 548 683 Q498 552 346 654'))
-   if(k!=='candy')stamp('✨',447,586,k==='sea'?29:35+12*Math.sin(5*t))
+   w.fill(eye.shade)
+   if(k!=='candy')stamp('✨',eye.mid,eye.top-24,k==='sea'?29:35+12*Math.sin(5*t))
   }
   w.restore()
  }
@@ -401,40 +436,29 @@ function paint({t,c,s,a,both,points,fx},sample=false,ctx=mirrorInk,face=0){
   }else if(fx==='fairy'){
    pen.font=s+'px system-ui';pen.textAlign='center';pen.textBaseline='middle'
    pen.fillText('🦋',x,y);pen.font=s*.46+'px system-ui';pen.fillText('🌸',x-s*.55,y+s*.25);pen.fillText('✨',x+s*.53,y-s*.26)
-  }else if(t===1&&face&&face!==2){
-   // Follow the outer lip without filling the open mouth.
-   pen.lineWidth=12
-   pen.stroke(new Path2D(face===1?'M534 821 Q553 956 627 958 Q701 956 720 821':'M605 885 Q627 912 649 885'))
-   pen.strokeStyle='white';pen.lineWidth=fx==='pearl'?7:4
-   pen.stroke(new Path2D(face===1?'M604 954 q23 6 46 0':'M620 896 h14'))
   }else if(t===1){
-   if(face===2){pen.translate(628,868);pen.rotate(-.14);pen.scale(1.14,1);pen.translate(-628,-868)}
-   pen.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
    if(fx==='pearl'){
-    let gloss=pen.createLinearGradient(570,0,690,0)
-    for(let i=0;i<5;i++)gloss.addColorStop(i/4,[c,'#ffbbe4',c,'#fff6d6',c][i])
-    pen.fillStyle=gloss;pen.fill(new Path2D('M551 849 Q628 873 704 849 Q628 933 551 849'))
-    for(let j=0;j<7;j++){pen.fillStyle='white';pen.beginPath();pen.arc(587+j*13,872+(j%2)*5,2.8,0,7);pen.fill()}
+    const [,lx]=lips[face],width=face===3?20:60
+    const gloss=pen.createLinearGradient(lx-width,0,lx+width,0)
+    ;[c,'#ffbbe4',c,'#fff6d6',c].forEach((color,i)=>gloss.addColorStop(i/4,color))
+    pen.fillStyle=gloss
    }
-   pen.strokeStyle='#812832';pen.lineWidth=5;pen.stroke(new Path2D('M551 849 Q625 890 704 849'))
-   pen.strokeStyle='white';pen.stroke(new Path2D('M604 875 q20 5 38 0'))
+   lipTint(pen,face,fx==='pearl')
   }else if(t===2||t===3){
    if(x>627){pen.translate(1254,0);pen.scale(-1,1)}
-   const rightEye=flip!==(x>627)
-   if(face===1||(face===2&&rightEye))pen.translate(0,68)
-   if(face===3)pen.translate(0,-20)
+   const eye=eyeShape(face,flip!==(x>627))
    if(t===2){
-    let g=pen.createLinearGradient(0,620,0,620-s*.65)
+    let g=pen.createLinearGradient(0,eye.top,0,eye.top-s*.65)
     g.addColorStop(0,c);g.addColorStop(1,c+'00');pen.fillStyle=g
     if(fx==='aurora'){
      g=pen.createLinearGradient(360,0,540,0)
      ;['#25e1ca','#776cff','#ff7edc','#ffe685'].forEach((v,i)=>g.addColorStop(i/3,v))
      pen.fillStyle=g
     }
-    pen.fill(new Path2D('M346 654 Q464 474 548 683 Q498 552 346 654'))
+    pen.fill(eye.shade)
    }else{
     pen.lineWidth=s*.14
-    pen.stroke(new Path2D('M340 630 Q357 652 391 626 Q498 560 541 677'))
+    pen.stroke(eye.line)
    }
   }else if(t===5){
    pen.font=s+'px system-ui';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(c,x,y)
@@ -588,6 +612,7 @@ function page(id){
 }
 const portraits=new Image(),ink=document.createElement('canvas')
 ink.width=ink.height=1254
+const photoWear=ink.cloneNode(),wearPen=photoWear.getContext("2d")
 let expression=0,px=730,py=712,dragPal=null
 const faceButtons=[...document.querySelectorAll('#faces button')]
 portraits.onload=()=>faceButtons.forEach(b=>b.disabled=false)
@@ -628,13 +653,17 @@ function compose(){
  brush.beginPath();brush.arc(450,437,348,0,7);brush.clip()
  if(expression){
   brush.drawImage(portraits,(expression-1)*724+10,10,704,704,102,89,696,696)
+  wearPen.clearRect(0,0,1254,1254)
+  wearPen.textAlign='center';wearPen.textBaseline='middle'
+  const time=performance.now()/1000
+  for(const item of Object.values(outfit()))drawItem(item,time,expression,wearPen)
   const target=ink.getContext('2d')
   target.clearRect(0,0,1254,1254)
   for(const entry of undo.slice(undo.map(e=>e.t).lastIndexOf(8)+1)){
    if(entry.fx!=='shine')paint(entry,false,target,expression)
   }
  }else brush.drawImage(skin,102,89,696,696)
- for(const img of [expression?ink:canvas,$('#twinkle'),wearCanvas])brush.drawImage(img,102,89,696,696)
+ for(const img of [expression?ink:canvas,$('#twinkle'),expression?photoWear:wearCanvas])brush.drawImage(img,102,89,696,696)
  brush.restore()
  brush.strokeStyle=['#fff4ec','#ffe082','#fff','#ff9eba','#9adfff','#975fe6'][frame];brush.lineWidth=17;brush.stroke()
  brush.strokeRect(13,13,874,874)
