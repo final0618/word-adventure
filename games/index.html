@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MIYA 遊戲室 · 找找一樣</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(circle,#ffffff25 1px,transparent 2px) 0 0/33px 33px,radial-gradient(ellipse at top,#544998,#171838 80%);color:white;text-align:center;font:700 clamp(15px,2.3vmin,24px) system-ui}
+button,a{font:inherit;cursor:pointer;border:none;color:#252044;background:white;padding:.6em 1em;border-radius:2em;text-decoration:none;touch-action:manipulation;min-height:44px}
+button:active{scale:.96}
+[hidden]{display:none!important}
+main{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:3vmin;padding:20px}
+article{background:#fffaf1;color:#272350;max-width:660px;padding:3vmin 5vmin 4vmin;border-radius:5vmin;box-shadow:0 10px #b4a4ef,0 20px 60px #09072e88}
+h1{font-size:clamp(26px,5vmin,55px);margin:.15em}
+small{letter-spacing:.18em;color:#ffd678}
+.banner{display:flex;justify-content:center;gap:2vmin;margin:1em}
+.banner div{padding:.6em;border-radius:20px;background:#aceafa;font-size:clamp(24px,5vmin,50px);transform:rotate(-6deg);line-height:1.3}
+.banner div+div{transform:rotate(6deg);background:#ffc4cd}
+mark{background:#fff;border-radius:50%;box-shadow:0 0 0 3px #ffb700}
+select{font:inherit;border:2px solid #ddd7ef;padding:.5em;border-radius:14px;color:inherit;background:white}
+#start{display:block;width:100%;background:#ffcf4f;box-shadow:0 5px #ed922d;margin-top:1em;font-size:1.25em}
+#arena{display:grid;height:100dvh;grid-template-rows:1fr auto 1fr;touch-action:none;overflow:hidden}
+section{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;background:radial-gradient(circle at 25% 70%,#fff4,transparent 50%),var(--team);color:#191c46;min-height:0;padding:1vmin}
+#blue{--team:#56ccf3;transform:rotate(180deg)}
+#pink{--team:#ff879b}
+.board{background:#fffaf3;border:4px solid white;border-radius:5vmin;box-shadow:0 .7vmin #1c295333;display:grid;position:relative;width:min(94vw,102dvh);height:96%;min-height:0;place-items:center;overflow:hidden;container-type:size}
+.tile{position:absolute;background:none;padding:0;min-height:0;line-height:1;border-radius:3vmin}
+.tile span{display:block;pointer-events:none;filter:drop-shadow(0 4px 1px #57224322)}
+.hit{background:#ffdc61;box-shadow:inset 0 0 0 4px #f4aa17}
+.dim{opacity:.28;filter:grayscale(1)}
+.miss{background:#ffb6ac}
+output{display:flex;gap:3vw;align-items:center;padding-top:1vmin;font-size:clamp(16px,3vmin,32px)}
+nav{display:flex;justify-content:space-around;align-items:center;gap:6px;padding:4px;background:#25234a}
+nav button{padding:.3em .8em}
+#resume{background:#ffcf4f}
+.message{grid-column:1/-1;font-size:clamp(22px,5vmin,48px)}
+.message button{background:var(--team);font-size:.8em;box-shadow:0 5px #29225133}
+</style>
+<main><small>✦ MIYA　遊戲室 ✦</small><article>
+<div class="banner"><div>🛸 <mark>🍓</mark><br>🐳 🌻</div><div>🎈 🐱<br><mark>🍓</mark> 🚀</div></div>
+<h1>找找一樣</h1>雙人對戰 · 同一台平板
+<p>兩人面對面，各看一邊。<br>找出兩邊唯一相同的圖案，搶先點自己這邊的圖！</p>
+<p>答對得 1 分，點錯要等 1 秒。</p>
+<select id="level" aria-label="每邊圖案數"><option value="4">入門 · 4 圖</option><option value="6" selected>標準 · 6 圖</option><option value="8">高手 · 8 圖</option></select>
+<select id="goal" aria-label="獲勝分數"><option value="5">先得 5 分</option><option value="10">先得 10 分</option></select>
+<button id="start">▶　開始對戰</button></article></main>
+<div id="arena" hidden><section id="blue"><div class="board"></div><output></output></section>
+<nav><button id="exit">‹ 遊戲室</button><b id="status"></b><button id="resume">Ⅱ 暫停</button></nav>
+<section id="pink"><div class="board"></div><output></output></section></div>
+<script>
+const $=s=>document.querySelector(s), boards=[...document.querySelectorAll('.board')], labels=[...document.querySelectorAll('output')]
+const pool='🍓 🐳 🚀 🛸 🌻 🍕 🐱 🎈 🐸 🎧 🦋 🥕 ⚽ 🐙 🚗 🎁 🌵 🌈 🍇 🐝 🐢 🍉 🍔 🧸 🐧 💎 🍄 🎹 👑 🍩 🐘 🦀'.split(' ')
+let score,ready,phase,target,timer,number,until,count,goal
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function deal(n){
+ const [same,...others]=shuffle([...pool])
+ return [0,1].map(i=>shuffle([same,...others.slice(i*(n-1),(i+1)*(n-1))]))
+}
+function scores(winner){
+ labels.forEach((l,i)=>l.textContent=(i?'♥ 粉紅':'◆ 天藍')+'　'+score[i]+' / '+goal+(winner===i?'　＋1 ⭐':''))
+}
+function message(i,text,action){
+ const div=document.createElement('div');div.className='message';div.textContent=text
+ if(action){const b=document.createElement('button');b.textContent=action;b.onclick=()=>accept(i);div.append(document.createElement('br'),b)}
+ boards[i].replaceChildren(div)
+}
+function lobby(win){
+ phase='ready';ready=[false,false];$('#resume').disabled=true
+ $('#status').textContent=win==null?'雙方準備':score.join('　·　')
+ boards.forEach((_,i)=>message(i,win==null?'找到一樣就點！':win===i?'🏆 你贏了！':'👏 再接再厲',win==null?'準備好了':'再玩一局'))
+}
+function accept(i){
+ if(phase!=='ready')return
+ ready[i]=true;message(i,'✓ 等對方準備')
+ if(ready.every(Boolean)){score=[0,0];number=0;scores();countdown(3)}
+}
+function countdown(k){
+ phase='count';$('#resume').disabled=false;$('#resume').textContent='Ⅱ 暫停'
+ if(!k)return round()
+ $('#status').textContent='準備';boards.forEach((_,i)=>message(i,k))
+ timer=setTimeout(()=>countdown(k-1),650)
+}
+// Divide the available space into irregular, disjoint touch regions.
+function scatter(w,h,n){
+ const spots=[]
+ function split(x,y,width,height,k){
+  if(k===1){
+   const limit=Math.min(width,height)-6
+   const size=Math.min(limit,Math.max(44,limit*(.92-Math.random()*(.14+n*.045))))
+   spots.push({x:x+3+Math.random()*(width-size-6),y:y+3+Math.random()*(height-size-6),size})
+   return
+  }
+  const a=Math.floor(k/2)+(k%2&&Math.random()<.5?1:0)
+  const fraction=a/k+(Math.random()-.5)*.14
+  if(width>height){
+   const cut=width*fraction
+   split(x,y,cut,height,a);split(x+cut,y,width-cut,height,k-a)
+  }else{
+   const cut=height*fraction
+   split(x,y,width,cut,a);split(x,y+cut,width,height-cut,k-a)
+  }
+ }
+ // Try free placement first. Use the split layout only on crowded boards.
+ for(let attempt=0;attempt<6;attempt++){
+  const base=Math.min(h*.48,w*.48,Math.sqrt(w*h/n)*.78)*(1-attempt*.045)
+  const sizes=Array.from({length:n},(_,i)=>Math.max(44,base*(1.12-(.24+n*.045)*i/(n-1))))
+  for(const size of sizes){
+   if(size+16>Math.min(w,h))break
+   let best=null,space=-1
+   for(let j=0;j<55;j++){
+    const x=8+Math.random()*(w-size-16),y=8+Math.random()*(h-size-16)
+    const gap=spots.reduce((d,b)=>Math.min(d,Math.max(x-b.x-b.size,b.x-x-size,y-b.y-b.size,b.y-y-size)),base)
+    const score=gap+Math.random()*base*.5
+    if(gap>=6&&score>space){space=score;best={x,y,size}}
+   }
+   if(!best)break
+   spots.push(best)
+  }
+  if(spots.length===n)return shuffle(spots)
+  spots.length=0
+ }
+ split(4,4,w-8,h-8,n)
+ return shuffle(spots)
+}
+function arrange(board){
+ const tiles=board.querySelectorAll('.tile')
+ if(!tiles.length||!board.clientWidth||!board.clientHeight)return
+ scatter(board.clientWidth,board.clientHeight,tiles.length).forEach(({x,y,size},i)=>{
+  Object.assign(tiles[i].style,{left:x+'px',top:y+'px',width:size+'px',height:size+'px',fontSize:size*.68+'px'})
+ })
+}
+const observer=new ResizeObserver(entries=>entries.forEach(e=>arrange(e.target)))
+boards.forEach(board=>observer.observe(board))
+function round(){
+ const cards=deal(count);target=cards[0].find(x=>cards[1].includes(x))
+ phase='play';until=[0,0];scores();$('#status').textContent='第 '+(++number)+' 回合'
+ boards.forEach((board,i)=>{
+
+  board.replaceChildren(...cards[i].map(icon=>{
+   const b=document.createElement('button');b.className='tile';b.innerHTML='<span>'+icon+'</span>'
+   b.firstChild.style.transform='rotate('+((Math.random()-.5)*count*17)+'deg)'
+   b.onpointerdown=e=>{if(e.button===0)choose(i,b,icon)}
+   b.onclick=e=>{if(!e.detail)choose(i,b,icon)}
+   return b
+  }))
+  arrange(board)
+ })
+}
+function choose(i,b,icon){
+ if(phase!=='play'||performance.now()<until[i])return
+ if(icon!==target){
+  until[i]=performance.now()+1000;b.classList.add('miss')
+  const turn=number;labels[i].textContent='✕ 等 1 秒'
+  setTimeout(()=>{b.classList.remove('miss');if(phase==='play'&&turn===number&&b.isConnected)labels[i].textContent=(i?'♥ 粉紅':'◆ 天藍')+'　'+score[i]+' / '+goal},1000)
+  return
+ }
+ phase='result';score[i]++;scores(i);$('#resume').disabled=true
+ document.querySelectorAll('.tile').forEach(el=>el.classList.add(el.textContent===target?'hit':'dim'))
+ $('#status').textContent=target+' ＋1'
+ timer=setTimeout(()=>score[i]>=goal?lobby(i):round(),1050)
+}
+$('#start').onclick=()=>{
+ count=+$('#level').value;goal=+$('#goal').value
+ $('main').hidden=true;$('#arena').hidden=false;score=[0,0];scores();lobby()
+}
+function pause(){
+ clearTimeout(timer);phase='paused';$('#resume').textContent='▶ 繼續';$('#status').textContent='暫停'
+ boards.forEach((_,i)=>message(i,'Ⅱ 暫停'))
+}
+$('#resume').onclick=()=>phase==='paused'?countdown(3):pause()
+$('#exit').onclick=()=>{clearTimeout(timer);phase='home';$('#arena').hidden=true;$('main').hidden=false}
+document.onvisibilitychange=()=>{if(document.hidden&&['play','count'].includes(phase))pause()}
+</script></html>
