@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200"><defs><radialGradient id="g0" cx=".38" cy=".3" r=".74"><stop stop-color="#ffbd6c"/><stop offset=".72" stop-color="#d57830"/><stop offset="1" stop-color="#9d421e"/></radialGradient><radialGradient id="g1" cx=".38" cy=".3" r=".74"><stop stop-color="#4e291b"/><stop offset=".72" stop-color="#211316"/><stop offset="1" stop-color="#100e12"/></radialGradient><radialGradient id="g2" cx=".38" cy=".3" r=".74"><stop stop-color="#ff6550"/><stop offset=".72" stop-color="#e5261c"/><stop offset="1" stop-color="#a50919"/></radialGradient></defs><g stroke="#352038" stroke-opacity=".54" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="url(#g1)" d="M50 95Q27 37 60 21Q104 -12 125 34Q139 56 135 114Z"/>
+<path fill="url(#g0)" d="M58 169L56 181Q35 189 58 194Q79 196 75 169M103 170L105 193Q138 201 127 185L117 167"/>
+<path fill="url(#g0)" d="M67 76L39 56Q40 42 35 41Q30 41 31 49Q19 28 20 46Q10 34 13 48Q0 45 10 55L21 60Q34 84 60 89M117 99L139 129Q142 143 147 135Q163 145 158 135Q175 139 164 129Q179 128 155 118L140 91"/>
+<path id="dress" fill="url(#g2)" d="M63 65L52 63L42 86L61 91L38 178Q87 191 128 176L118 112L146 99L129 72Q117 64 63 65Z"/>
+<path fill="#ffefda" stroke="none" d="M62 97Q108 75 86 109L78 117L82 105L70 121L56 121L59 105L76 98L61 101ZM43 158Q85 123 73 153L59 168L64 153L43 171ZM99 141Q89 123 112 118L123 132L105 138L123 136L108 150L125 146L126 157Q92 180 77 163L104 149Z"/>
+<g transform="rotate(-12 87 50)"><path fill="url(#g0)" d="M50 41Q55 12 88 17Q117 15 121 40Q134 28 128 47L120 54C116 91 57 91 50 41Z"/>
+<path fill="url(#g1)" d="M46 43Q36 15 91 6Q117 3 125 33Q112 21 85 19Q89 35 75 30L69 19Q52 27 46 43Z"/>
+<ellipse cx="64" cy="42" rx="5" ry="7" fill="#331715"/><ellipse cx="104" cy="41" rx="6" ry="8" fill="#331715"/><circle cx="66" cy="39" r="2" fill="white"/><circle cx="106" cy="37" r="2" fill="white"/>
+<ellipse cx="82" cy="50" rx="10" ry="5" fill="url(#g0)"/><path fill="#4a1811" d="M67 58Q85 64 106 54Q92 83 67 58Z"/><path fill="#ee8071" d="M78 68Q92 59 98 65Q89 73 78 68Z"/></g></g></svg>

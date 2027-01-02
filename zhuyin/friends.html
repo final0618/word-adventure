@@ -44,8 +44,7 @@ let guests,apples,page,api
 function startLab(host){
  api=host
  for(let i=-6;i<0;i++){
-  const [name,svg,lani]=api.original(i)
-  if(i===-6)document.body.insertAdjacentHTML('beforeend','<svg style="position:absolute;width:0;height:0"><defs>'+lani+'</defs></svg>')
+  const [name,svg]=api.original(i)
   items['old'+i]={name,svg}
  }
  page=Math.min(3,Math.floor(Math.max(0,Math.floor(api.state().apples/10)-1)/12))

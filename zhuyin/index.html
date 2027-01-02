@@ -480,7 +480,7 @@ body:has(.suite) #app{width:100%;max-width:none;margin:auto;padding:0}
 #clubhouse.suite #life button[disabled]{font-size:clamp(12px,1.4vw,18px)!important}
 @media(max-width:370px){.suite .top button,.suite .dock button{font-size:12px!important}.suite .top b{font-size:14px}.suite .top span{width:49px}.suite #life button,.suite aside button{font-size:13px!important}}
 </style>
-<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.70</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
+<header><div class="row"><button id="scoreFace" class="miya portrait" aria-label="MIYA 查看今日成績" aria-haspopup="dialog" onclick="Rewards.progress()"></button><span class="brand">MIYA 的語文星球 <small class="appVersion">V3.71</small><span lang="en">MIYA’s Word Planet</span></span></div><div class="row"><strong id="stars"></strong><button id="musicToggle" class="musicToggle" onclick="Bgm.toggle()" aria-label="背景音樂">♫</button><button onclick="parents()">家長專區</button></div></header><main id="app"></main><footer class="small" id="foot">一年級學習星球　•　進度保存在這個瀏覽器</footer>
 <audio id="bgm" loop preload="auto" src="../assets/music/lilo-stitch.mp3"></audio>
 <script src="nail-goods.js?v=355"></script>
 <script src="boutique.js?v=3.10"></script>
@@ -1852,7 +1852,7 @@ function lab(fresh=false){
  const state=()=>({apples:fruitXP(),fruit:d.fruit,guests:data().guests.filter(allowedGuest).map(i=>i<=6?i-7:i-6)})
  frame.onload=()=>frame.contentWindow.startLab({
   state, fresh, close:(room=false)=>{modal.close();open(room?1:originTab)},
-  original:i=>[guestName(i+7),art(i+7),get('lani').outerHTML],
+  original:i=>[guestName(i+7),art(i+7)],
   give:()=>{if(d.fruit>0&&collected()<40)feed()},
   visit:(i,j)=>{
    const a=data(),previous=a.guests
@@ -1866,7 +1866,7 @@ function lab(fresh=false){
    return true
   }
  })
- frame.src='friends.html?v=370'
+ frame.src='friends.html?v=371'
  modal.append(frame);document.body.append(modal)
  modal.oncancel=e=>{e.preventDefault();modal.close();open(originTab)}
  modal.onclose=()=>modal.remove()
@@ -1913,30 +1913,10 @@ function pay(){
  return d.en.items.slice(before).filter(i=>goods[i].days).map(i=>goods[i].title).join('、')
 }
 function art(i){
- if(i>=7)return '<img src="'+cousins[i-7].url+'" alt="'+guestName(i)+'" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 2px #27374b35)">'
  if(!i)return avatar(d.skin,86)
- if(i===1)return '<svg viewBox="-70 -87 140 170"><use href="#lani"/></svg>' 
- const color=['','#d98752','#f297cf','#ffda42','#ffc21b','#cad879','#ca85ae'][i]
- const eye=(x,y,r=6)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r+2}" fill="#22203c"/><circle cx="${x-2}" cy="${y-3}" r="2.4" fill="white" stroke="none"/>`
- const horns='<path fill="none" d="M48 45Q19 -8 14 27M72 45Q101 -8 106 27" stroke-width="4"/>'
- const ears='<path d="M36 49Q-7 4 5 48Q17 82 38 73M84 49Q127 4 115 48Q103 82 82 73" fill="#ffc0d9"/>'
- const face=i===5?'<ellipse cx="60" cy="50" rx="23" ry="22" fill="white"/>'+eye(61,51,10):eye(39,57)+eye(81,57)+(i===6?eye(53,42,4)+eye(67,42,4):'')
- return `<svg viewBox="-12 0 144 172" aria-hidden="true"><g stroke="#392748" stroke-width="2.3" stroke-linejoin="round" fill="${color}">
- <g fill="${color}">
- <path d="M40 124L25 152Q7 162 33 165L50 161 60 136 72 161Q118 172 96 151L80 124Z"/>
- <path d="M38 99Q28 93 10 109Q-3 137 24 117L48 112M82 98Q110 105 110 78Q122 62 126 79Q122 116 87 120Z"/>
- <ellipse cx="60" cy="115" rx="${[0,28,32,20,35,14,53][i]}" ry="35" fill="${['','','#f8cce1','#fff0a8','#fff4bf','#fa719f','#48d8ad'][i]}"/>
- ${i===6?'<use href="#lei" x="33" y="119"/><use href="#lei" x="81" y="135"/>':i===4?'<path fill="#f4b250" d="M12 102h44v20H12Z"/><path stroke="#76ae37" stroke-width="5" d="M10 113h48"/>':''}
- </g>
- ${i===1?'<path fill="#211e31" d="M7 94Q12 86 13 52C12 -9 108 -9 107 52L115 94Z"/>':i===2?ears+horns:i===3||i===5?horns:i===4?'<path d="M54 36Q23 4 57 20Q68 -6 68 14Q99 6 63 36M25 47Q-21 80 28 68M95 47Q141 80 92 68"/>':''}
- <path fill="${['','#ee4256','#ffc5de','#fff3a9','#fff0a2','#fa709d','#47d6b9'][i]}" d="M23 106Q28 62 60 69Q96 62 99 106Z"/>
- <ellipse cx="60" cy="58" rx="${[0,39,39,34,39,28,51][i]}" ry="34"/>
- ${i===1?'<path fill="#211e31" d="M20 51Q19 12 60 17Q98 12 101 52L79 33Q55 49 20 51Z"/>':''}
- ${face}
- ${[2,3,4,6].includes(i)?`<ellipse cx="60" cy="64" rx="11" ry="8" fill="${['','','#9967ab','#345787','#ab2157','','#5045aa'][i]}"/>`:''}
- <path d="M45 76Q60 90 75 76Q60 81 45 76Z" fill="#f85b72"/>
- ${i===1||i===2?'<path d="M29 26C7 1 4 34 16 34C-1 48 27 55 27 39C43 56 53 27 36 32C54 14 25 8 29 26Z" fill="#fa4564"/><circle cx="27" cy="33" r="5" fill="#ffda40"/>':i===5?'<path d="M53 92h14l-6 14z" fill="#63429b"/>':''}
- </g></svg>`
+ if(i>=7)return '<img src="'+cousins[i-7].url+'" alt="'+guestName(i)+'" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 2px #27374b35)">'
+ const file=['','lilo.svg','624.webp','221.webp','625.webp','pleakley.svg','jumba.svg'][i]
+ return `<svg viewBox="0 0 144 172" role="img" aria-label="${names[i]}"><image href="cousins/${file}" width="144" height="172" preserveAspectRatio="xMidYMax meet"/></svg>`
 }
 const tags=[
  ['🌺','星際夥伴','Friends','邀請喜歡的朋友，一起來小屋玩。'],
@@ -2332,7 +2312,7 @@ function clubhouse(i,msg=''){
  const a=data(),e=d.en
  const care=i===6,dress=i===7
 if(i===1){
- show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.70</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
+ show('<section id="clubhouse" class="suite"><div class="top"><button onclick="Family.open(0)">‹ 樂園</button><b>MIYA 的小屋 <small>V3.71</small></b><span>🍎 '+d.fruit+'　🪙 <output id="roomCoins">'+e.coins+'</output></span><button id="wide">⛶ 全景</button></div><div class="inside"><div class="oh">'+room('scene')+'</div><aside><section><h3>🌷 生活日常</h3><div id="life"><button onclick="Family.open(7)">👗 換裝</button></div></section><section><h3>🪴 房間管理</h3><div><button id="edit">🪑 布置</button><button onclick="Family.open(2)">🛍️ 商店</button><button onclick="document.querySelector(`#themes340`).showModal()">🎨 房間</button><button onclick="Family.open(3)">📦 倉庫</button></div></section></aside></div><div id="ohMsg"></div><div id="tools340" class="oh" hidden>拖曳家具移動位置，點一下和它互動。<div class="wrap"><button onclick="Family.open(3)">＋ 挑選家具</button><button onclick="Family.premium()">✨ 高階互動</button></div></div><dialog id="themes340">'+room('selector')+'<form method="dialog"><button>關閉</button></form></dialog><div class="dock"><button onclick="Family.open(5)">🎯 任務</button><button onclick="Family.open(6)">🐾 史迪奇</button><button id="photos340">📷 相簿</button><button onclick="Family.open(4)">🏆 成就</button></div></section>')
  bind()
  const suite=get('clubhouse'),tools=suite.querySelector('.toyBar')
  if(tools)get('tools340').prepend(tools)
