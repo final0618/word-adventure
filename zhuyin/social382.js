@@ -13,13 +13,13 @@ style.textContent=`#friends382{padding:0;border:0;border-radius:26px;width:min(1
 #park382 .tile382 b{display:block;padding:10px;background:white;font-size:20px}
 #park382 em:not(:empty){position:absolute;right:8px;top:8px;background:#e93d63;color:white;border-radius:22px;font:800 16px system-ui;padding:6px 11px;border:2px solid white}
 #friends382 .sheet{background:white;border-radius:21px;padding:12px;box-shadow:0 4px #e4d9fc;text-align:center;min-width:0}
-#friends382 .single{max-width:580px;margin:10px auto}#friends382 input:not([type=checkbox]){width:min(100%,310px);font:inherit;border:2px solid #ded2ef;border-radius:15px;padding:12px}#friends382 label{display:flex;align-items:center;gap:12px;padding:10px;text-align:left}#friends382 input[type=checkbox]{width:22px;height:22px}#friends382 small{font:600 14px system-ui;color:#755b88}#friends382 #notice382{position:sticky;top:0;background:#fff5d7;color:#7c4700;text-align:center;z-index:5}#notice382:not(:empty){padding:10px}#friends382 video{width:100%;max-height:40vh}#friends382 .mailrow{padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee}#friends382 .mailrow small{margin-left:auto}
+#friends382 .single{max-width:580px;margin:10px auto}#friends382 input:not([type=checkbox]){width:min(100%,310px);font:inherit;border:2px solid #ded2ef;border-radius:15px;padding:12px}#friends382 label:has(:checked){text-decoration:none;color:#463075;background:#f3efff;border-radius:14px}#friends382 #cap382{width:100px}#friends382 .status382{padding:8px;color:#573986}#friends382 label{display:flex;align-items:center;gap:12px;padding:10px;text-align:left}#friends382 input[type=checkbox]{width:22px;height:22px}#friends382 small{font:600 14px system-ui;color:#755b88}#friends382 #notice382{position:sticky;top:0;background:#fff5d7;color:#7c4700;text-align:center;z-index:5}#notice382:not(:empty){padding:10px}#friends382 video{width:100%;max-height:40vh}#friends382 .mailrow{padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee}#friends382 .mailrow small{margin-left:auto}
 @media(max-width:940px){:is(#park382,#friends382) .grid382{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){#friends382 .grid382{grid-template-columns:1fr}#park382 .grid382{gap:10px}#park382,#friends382 .pad{padding:10px}#park382 .tile382 b{font-size:16px;padding:7px 0}#park382 .tile382 span{font-size:58px} :is(#park382,#friends382) h2{font-size:18px}:is(#park382,#friends382) button{font-size:14px;padding:8px 10px}#friends382 .sheet{padding:6px}}`
 document.head.append(style);document.body.append(dlg)
 const $=id=>document.getElementById(id),esc=escapeHTML
 const messages=['❤️ 喜歡你的名片','👋 你好呀！','💪 一起加油！','🌟 你好厲害！','💕 喜歡你的造型','🎉 恭喜過關！','🥰 好想你！','☀️ 早安！','🌙 晚安！','🐾 一起冒險！','🎉 成為好友了！']
-const prefs={enabled:'開啟好友功能',ask:'送出邀請需家長 PIN',approve:'接受邀請需家長 PIN',greetings:'接收問候',likes:'接收按讚',scores:'向好友展示學習成績與收藏'}
+const prefs={ask:'送出邀請需家長 PIN',approve:'接受邀請需家長 PIN',greetings:'接收問候',likes:'接收按讚',scores:'向好友展示學習成績與收藏'}
 const defaults={enabled:false,ask:true,approve:true,greetings:true,likes:true,scores:false,capacity:30}
 let data,screen,admin=false,camera=null,serial=0,working=false,invite='',scanLib
 const people=()=>data?.people||[],friends=()=>people().filter(p=>p.state==='friend'),incoming=()=>people().filter(p=>p.state==='in'),mail=()=>data?.mail||[]
@@ -74,9 +74,9 @@ function draw(page=screen){
  if(!MiyaCloud.linked())return layout('好友專區','<div class="sheet">請家長先在「家長專區 → 玩家備份與救援碼」建立或還原備份，再開啟好友功能。<p>'+btn('parents','家長專區',true)+'</p></div>')
  if(page==='settings'&&admin){
  const v={...defaults,...data}
- return layout('好友權限與管理','<div class="sheet single"><small>開啟後，持有代碼的人可預覽暱稱和造型。請使用暱稱，避免真名。PIN 使用本機家長設定。</small>'+Object.keys(prefs).map(k=>'<label><input type="checkbox" id="pref'+k+'" '+(v[k]?'checked':'')+'>'+prefs[k]+'</label>').join('')+'<label>好友上限 <input id="cap382" type="number" min="1" max="30" value="'+v.capacity+'"></label>'+btn('save','儲存設定',true)+(data.enabled?btn('all','管理好友')+'<p>已封鎖</p>'+(data.blocks||[]).map(p=>btn('unblock:'+p.id,esc(p.nick)+' · 解封')).join(''):'')+'</div>')
+ return layout('好友權限與管理','<div class="sheet single"><div class="status382">好友功能目前'+(v.enabled?'已開啟':'已關閉')+'</div><small>開啟後，持有代碼的人可預覽暱稱和造型。請使用暱稱，避免真名。PIN 使用本機家長設定。</small>'+Object.keys(prefs).map(k=>'<label><input type="checkbox" id="pref'+k+'" '+(v[k]?'checked':'')+'>'+prefs[k]+'</label>').join('')+'<label>好友上限 <input id="cap382" type="number" min="1" max="30" value="'+v.capacity+'"></label>'+btn('save',v.enabled?'儲存設定':'開啟好友功能並儲存',true)+(data.enabled?btn('all','管理好友')+btn('disable','關閉好友功能')+'<p>已封鎖</p>'+(data.blocks||[]).map(p=>btn('unblock:'+p.id,esc(p.nick)+' · 解封')).join(''):'')+'</div>')
  }
- if(!data?.enabled)return layout('好友專區','<div class="sheet">好友功能預設關閉，請家長在「好友權限與管理」啟用。<p>'+btn('parents','家長專區',true)+'</p></div>')
+ if(!data?.enabled)return layout('好友專區','<div class="sheet">好友功能尚未開啟，請家長輸入 PIN 後設定。<p>'+btn('authorize','家長驗證後設定',true)+'</p></div>')
  if(page==='add')return layout('新增好友','<div class="sheet single"><p>輸入好友代碼或貼上邀請連結</p><input id="code382" placeholder="MY-…" value="'+esc(invite)+'"><p>'+btn('preview','預覽名片',true)+btn('scan','掃描 QR Code')+'</p><div id="scanner"></div><hr>'+btn('share','分享我的邀請連結')+btn('mine','我的 QR Code')+'</div>','all')
  if(page==='mail'){
  layout('好友信箱','<div class="sheet">'+btn('pending','好友邀請 '+incoming().length)+btn('read','全部已讀',true)+btn('refresh','重新整理')+'<p>最近 100 則通知</p>'+mail().map(m=>'<div class="mailrow">'+(m.seen?'':'🟣 ')+esc(people().find(p=>p.id===m.id)?.nick||'好友')+'　'+messages[m.kind]+'<small>'+new Date(m.sent).toLocaleString('zh-TW')+'</small></div>').join('')+(!mail().length?'還沒有新信件':'')+'</div>','all');return
@@ -140,11 +140,34 @@ dlg.onclick=async e=>{
  if(a==='mine'){dlg.close();return PlayerCard.open()}
  if(a==='share')return await share()
  if(a==='scan'){try{await scan()}catch{stop();note('無法開啟相機，請允許相機權限或輸入代碼。')}return}
- if(a==='save'&&admin){
- const opts={capacity:Number($('cap382').value)}
+ if(a==='authorize'){
+ if(await pin()&&dlg.open)await open('settings',true)
+ return
+ }
+ if((a==='save'||a==='disable')&&admin&&screen==='settings'){
+ if(a==='disable'&&!confirm('確定關閉好友功能？好友名單會保留。'))return
+ const opts={enabled:a==='save',capacity:Number($('cap382').value)}
  if(!Number.isInteger(opts.capacity)||opts.capacity<1||opts.capacity>30)throw Error('上限請輸入 1 到 30。')
  for(const k in prefs)opts[k]=$('pref'+k).checked
- await rpc('settings','',opts);draw('settings');note('設定已儲存');return
+ const form=dlg.querySelector('.sheet')
+ const controls=form.querySelectorAll('input,button')
+ controls.forEach(el=>el.disabled=true)
+ note('正在儲存並確認設定…')
+ try{
+ await rpc('settings','',opts)
+ const saved=await rpc('list')
+ if(!form.isConnected||!dlg.open||!admin)return
+ if(Object.keys(opts).some(k=>saved[k]!==opts[k]))throw Error('設定尚未確認，請重新載入後再試。')
+ data=saved
+ draw('settings')
+ note('設定已儲存，好友功能已'+(saved.enabled?'開啟':'關閉'))
+ if(saved.enabled&&invite){
+ const next=document.createElement('button')
+ next.textContent='繼續新增好友';next.dataset.do='add'
+ $('notice382').append(next)
+ }
+ }finally{controls.forEach(el=>el.disabled=false)}
+ return
  }
  if(a==='detail')return detail(people().find(p=>p.id===id))
  if(a==='preview'){invite=parse($('code382').value);const p=await rpc('preview',invite);if(dlg.open)detail(p,true);return}
