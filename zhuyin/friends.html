@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIYA 樂園 · 夥伴來作客</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#254967;font: bold 16px "Noto Sans CJK TC",sans-serif;background:radial-gradient(circle at 15% 10%,#fffbe9,transparent 40%),linear-gradient(140deg,#c1f3eb,#f2faff 60%,#d6e8ff);min-height:100vh}
+main{max-width:1250px;margin:auto;padding:2vw}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 4px 18px}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:21px}small{color:#257d81;font-size:14px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:#e6f4f8;border-radius:18px;padding:10px 16px;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.45}header button{background:#ffffffa8}b{color:#078b87}section{display:grid;grid-template-columns:45fr 55fr;gap:20px;align-items:start}article,dialog{padding:18px;border:3px solid white;border-radius:30px;background:#ffffffed;box-shadow:0 8px 0 #70aeb426,0 12px 26px #29678812}
+#room{position:relative;border-radius:22px;overflow:hidden;margin:14px 0}svg{display:block;width:100%}img{object-fit:contain;filter:drop-shadow(0 4px 2px #36325f22)}#cast > *{position:absolute;bottom:13%;height:33%;width:27%;left:36.5%;animation:pop .45s}#cast > *:nth-child(2){left:11%;height:29%}#cast > *:nth-child(3){left:62%;height:29%}
+aside{padding:16px;margin-top:18px;border-radius:20px;background:#fff3db;color:#8c4c2f}progress{width:100%;height:17px;accent-color:#fa855c;margin:9px 0}aside p{font-size:14px;margin-bottom:12px}.primary{background:#007e80;color:white;box-shadow:0 4px #00565e}.apple{background:#ff7666;box-shadow:0 4px #c54b49;color:white;flex:1}.skip{background:white;color:#9a492c}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.tile{padding:8px 3px 10px;border:2px solid transparent;background:linear-gradient(#e0f7f6,#f2fbff);position:relative;font-size:14px}.tile:nth-child(3n+2){background:linear-gradient(#ffe4ee,#fff5fa)}.tile:nth-child(3n){background:linear-gradient(#eee7ff,#f9f7ff)}.tile img{display:block;width:100%;height:clamp(70px,8vw,103px);margin:4px auto}.tile span{display:block;font-size:12px;color:#287878}.tile.on{border-color:#00a39d;background:#cbf6ea}.tile.lock img{filter:brightness(.2) sepia(.5);opacity:.27}.tile.lock{background:#eff3f8;color:#698095}.tile.lock span{color:#698095}nav{justify-content:center;gap:22px}dialog{color:inherit;text-align:center;width:min(92vw,390px);background:linear-gradient(#dbfcfa,white);padding:25px}dialog::backdrop{background:#16294a88;backdrop-filter:blur(4px)}dialog img{height:185px;width:90%;margin:16px auto;display:block;animation:pop .55s}dialog p{margin:10px 0 16px}dialog button{margin:4px}#status{font-size:14px}footer{text-align:center;font-size:13px;color:#51728e;margin:19px 0}
+@keyframes pop{0%{transform:scale(.2) rotate(-15deg)}70%{transform:scale(1.12)}}
+@media(max-width:900px){section{grid-template-columns:1fr}main{max-width:660px}#room{max-width:390px;margin:10px auto}article{padding:12px}h1{font-size:21px}h2{font-size:18px}.tile{font-size:12px}#grid{gap:6px;grid-template-columns:repeat(3,1fr)}.row{font-size:14px}button{padding:10px}aside{padding:11px}small{font-size:12px}header{margin:6px 0 10px}}
+.old svg{width:100%;height:100%}#status button{font-size:13px;padding:6px;margin:2px}</style>
+<main><header><div><small>MIYA 樂園　 /　強霸的實驗室</small><h1>史迪奇的夥伴來作客</h1></div><button onclick="api.close()">‹ 返回</button></header>
+<section><article><div class="row"><h2>我的小屋</h2><small id="visits"></small></div><div id="room"><svg class="wall" aria-hidden="true" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="planks" width="52" height="300" patternUnits="userSpaceOnUse"><rect width="52" height="300" fill="#ffebc7"/><path d="M0 0V300" stroke="#ffdbac" stroke-width="4"/></pattern>
+<path id="shine" fill="#ffca48" stroke="#f6963c" stroke-width="3" stroke-linejoin="round" d="M0-19L6-7 20-5 10 5 13 19 0 12 -13 19 -10 5 -20-5 -6-7Z"/>
+<clipPath id="pane"><rect x="329" y="36" width="214" height="185" rx="70"/></clipPath>
+</defs>
+<rect width="600" height="400" fill="url(#planks)"/>
+<path fill="#f4b785" d="M0 280H600V400H0Z"/><path stroke="#dc945e" stroke-width="3" fill="none" d="M0 316H600M0 365H600M141 280L41 400M284 280L256 400M463 280L559 400"/>
+<path stroke="#c98156" stroke-width="18" d="M0 277H600"/><path stroke="#fff6e8" stroke-width="10" d="M0 271H600"/>
+<rect x="322" y="30" width="228" height="202" rx="76" fill="#de9561"/>
+<g clip-path="url(#pane)"><rect x="329" y="36" width="214" height="185" fill="#90e1ff"/><circle cx="481" cy="87" r="30" fill="#ffe67a"/><path d="M315 111q18-23 44-18q21-55 58-10q42-6 39 28Z" fill="white"/><path d="M320 169Q380 111 456 162Q488 132 560 120V229H320" fill="#5fc998"/><path d="M320 172H560V235H320" fill="#45c8de"/><path stroke="white" stroke-width="5" stroke-linecap="round" d="M463 194h23m18 10h16M370 180h33"/></g>
+<g class="moonSky" clip-path="url(#pane)" fill="#fffae1">
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#101443"/><stop offset="1" stop-color="#6868bb"/></linearGradient>
+<rect x="322" y="30" width="230" height="202" fill="url(#dusk)"/><circle cx="355" cy="47" r="1.0"/><circle cx="408" cy="84" r="1.5"/><circle cx="461" cy="121" r="2.0"/><circle cx="360" cy="158" r="1.0"/><circle cx="413" cy="66" r="1.5"/><circle cx="466" cy="103" r="2.0"/><circle cx="365" cy="140" r="1.0"/><circle cx="418" cy="48" r="1.5"/><circle cx="471" cy="85" r="2.0"/><circle cx="370" cy="122" r="1.0"/><circle cx="423" cy="159" r="1.5"/><circle cx="476" cy="67" r="2.0"/><circle cx="375" cy="104" r="1.0"/><circle cx="428" cy="141" r="1.5"/><circle cx="481" cy="49" r="2.0"/><circle cx="380" cy="86" r="1.0"/><circle cx="433" cy="123" r="1.5"/><circle cx="486" cy="160" r="2.0"/><circle cx="385" cy="68" r="1.0"/><circle cx="438" cy="105" r="1.5"/><circle cx="491" cy="142" r="2.0"/><circle cx="390" cy="50" r="1.0"/><circle cx="443" cy="87" r="1.5"/><circle cx="496" cy="124" r="2.0"/><circle cx="395" cy="161" r="1.0"/><circle cx="448" cy="69" r="1.5"/>
+<path fill="#fff2a7" style="filter:drop-shadow(0 0 6px #ffe98a)" d="M481 60a28 28 0 1 0 23 42A26 26 0 0 1 481 60"/>
+<path d="M394 71l2 7 6 2-6 2-2 7-2-7-6-2 6-2zm77 77 2 7 6 2-6 2-2 7-2-7-6-2 6-2z"/>
+<path fill="#242454" d="M315 194Q365 148 433 198Q490 147 552 191V230H315Z"/>
+</g>
+<g stroke="#fffaf1" stroke-width="11" fill="none"><rect x="329" y="36" width="214" height="185" rx="70"/><path d="M436 37V220M330 132H543"/></g>
+<g fill="#f67c76"><path d="M303 22h81q-20 90-60 126l18 82q-21 18-53-1Z"/><path d="M565 22h-72q15 92 55 126l-18 82q22 18 48-1Z"/></g>
+<path d="M291 24H575" stroke="#995c42" stroke-width="12" stroke-linecap="round"/><path d="M300 150l25-4m220 0 25 4" stroke="#ffdc67" stroke-width="13"/>
+<g id="garland"><path d="M-5 105Q119 220 289 62" stroke="#b78248" stroke-width="3" fill="none"/><use href="#shine" x="42" y="147"/><use href="#shine" x="102" y="166"/><use href="#shine" x="167" y="153"/><use href="#shine" x="238" y="117"/></g>
+<ellipse cx="305" cy="340" rx="222" ry="54" fill="#d28b63"/><ellipse cx="305" cy="333" rx="224" ry="53" fill="#58bbbc"/><ellipse cx="305" cy="333" rx="209" ry="45" fill="#a7ebdd" stroke="#fffaeb" stroke-width="5" stroke-dasharray="12 7"/>
+</svg><div id="cast"></div></div>
+<div id="status" aria-live="polite"></div>
+<aside><div class="row"><strong>強霸的實驗室</strong><span id="meter"></span></div><progress max="10"></progress><p id="hint"></p><div class="row"><button class="apple" onclick="feed(1)">🍎 餵一顆</button><button class="skip" onclick="api.close(true)">去小屋 »</button></div></aside></article>
+<article><div class="row"><h2>夥伴圖鑑　<b id="total"></b></h2><small>點夥伴邀請或送回</small></div><div id="grid"></div><nav><button id="prev" onclick="page--;render()">‹</button><span id="pages"></span><button id="next" onclick="page++;render()">›</button></nav></article></section>
+<footer>每餵 10 顆蘋果解鎖一位夥伴。</footer></main>
+<dialog></dialog>
+<script>
+const items=[{"id": "626", "url": "cousins/626.webp", "name": "Stitch \u53f2\u8fea\u5947"}, {"id": "032", "url": "cousins/032.webp", "name": "Fibber"}, {"id": "254", "url": "cousins/254.webp", "name": "Mr. Stenchy"}, {"id": "523", "url": "cousins/523.webp", "name": "Slushy"}, {"id": "007", "url": "cousins/007.webp", "name": "Gigi"}, {"id": "249", "url": "cousins/249.webp", "name": "Sproing"}, {"id": "149", "url": "cousins/149.webp", "name": "Bonnie"}, {"id": "150", "url": "cousins/150.webp", "name": "Clyde"}, {"id": "276", "url": "cousins/276.webp", "name": "Remmy"}, {"id": "345", "url": "cousins/345.webp", "name": "Elastico"}, {"id": "629", "url": "cousins/629.webp", "name": "Leroy"}, {"id": "001", "url": "cousins/001.webp", "name": "Shrink"}, {"id": "009", "url": "cousins/009.webp", "name": "Pop"}, {"id": "234", "url": "cousins/234.webp", "name": "Shush"}, {"id": "010", "url": "cousins/010.webp", "name": "Felix"}, {"id": "275", "url": "cousins/275.webp", "name": "Tickle-Tummy"}, {"id": "344", "url": "cousins/344.webp", "name": "Dupe"}, {"id": "123", "url": "cousins/123.webp", "name": "Carmen"}, {"id": "210", "url": "cousins/210.webp", "name": "Retro"}, {"id": "303", "url": "cousins/303.webp", "name": "Amnesio"}, {"id": "627", "url": "cousins/627.webp", "name": "\uff08\u7121\u540d\uff09"}, {"id": "397", "url": "cousins/397.webp", "name": "Spats"}, {"id": "133", "url": "cousins/133.webp", "name": "PJ"}, {"id": "002", "url": "cousins/002.webp", "name": "Doubledip"}, {"id": "262", "url": "cousins/262.webp", "name": "Ace"}, {"id": "521", "url": "cousins/521.webp", "name": "Wrapper"}, {"id": "323", "url": "cousins/323.webp", "name": "Hunkahunka"}, {"id": "020", "url": "cousins/020.webp", "name": "Slick"}, {"id": "619", "url": "cousins/619.webp", "name": "Splodyhead"}, {"id": "604", "url": "cousins/604.webp", "name": "Houdini"}, {"id": "258", "url": "cousins/258.webp", "name": "Sample"}, {"id": "158", "url": "cousins/158.webp", "name": "Finder"}, {"id": "360", "url": "cousins/360.webp", "name": "Drowsy"}, {"id": "077", "url": "cousins/077.webp", "name": "Zawp"}, {"id": "285", "url": "cousins/285.webp", "name": "Lax"}, {"id": "033", "url": "cousins/033.webp", "name": "Hammerface"}, {"id": "111", "url": "cousins/111.webp", "name": "Mulch"}, {"id": "177", "url": "cousins/177.webp", "name": "Clip"}, {"id": "613", "url": "cousins/613.webp", "name": "Yaarp"}, {"id": "501", "url": "cousins/501.webp", "name": "Yin"}, {"id": "502", "url": "cousins/502.webp", "name": "Yang"}],$=s=>document.querySelector(s),dlg=$('dialog')
+let guests,apples,page,api
+function startLab(host){
+ api=host
+ for(let i=-6;i<0;i++){
+  const [name,svg,lani]=api.original(i)
+  if(i===-6)document.body.insertAdjacentHTML('beforeend','<svg style="position:absolute;width:0;height:0"><defs>'+lani+'</defs></svg>')
+  items['old'+i]={name,svg}
+ }
+ page=Math.min(3,Math.floor(Math.max(0,Math.floor(api.state().apples/10)-1)/12))
+ render()
+ if(api.fresh)inspect(Math.floor(apples/10),true)
+}
+const guest=i=>i>0?items[i]:items['old'+i]
+const photo=i=>i<=0?'<div class="old">'+guest(i).svg+'</div>':'<img alt="'+items[i].name+'" src="'+items[i].url+'">'
+function feed(){
+ const before=apples
+ api.give();render()
+ if(apples>before&&apples%10===0){page=Math.floor((apples/10-1)/12);render();inspect(apples/10,true)}
+}
+function invite(i,j){
+ if(!api.visit(i,j))return alert('無法儲存，請確認裝置空間')
+ dlg.close();render();if(innerWidth<=900)scrollTo(0,0)
+}
+function render(){
+ const state=api.state()
+ apples=Math.min(400,state.apples);guests=state.guests
+ $('.apple').textContent='🍎 餵一顆 × '+state.fruit
+ $('.apple').disabled=!state.fruit||apples===400
+ let count=Math.floor(apples/10),left=10-apples%10
+ $('#visits').textContent='作客中　'+guests.length+' / 2'
+ $('#cast').innerHTML='<img src="'+items[0].url+'">'+guests.map(photo).join('')
+ $('#status').innerHTML=guests.length?'今天的客人　'+guests.map(i=>'<button onclick="invite(null,'+i+')">'+guest(i).name+' · 送回</button>').join(' '):'邀請一位新朋友來玩吧！'
+ $('#total').textContent=count+' / 40'
+ $('#meter').textContent=count===40?'全部到齊':apples%10+' / 10'
+ $('progress').value=count===40?10:apples%10
+ $('#hint').textContent=count===40?'40 位夥伴都來報到了！':'再餵 '+left+' 顆蘋果，就能解鎖 #'+items[count+1].id+'！'
+
+ $('#grid').innerHTML=items.slice(1+page*12,13+page*12).map((t,k)=>{
+ let i=page*12+k+1,on=guests.includes(i),lock=i>count
+ return '<button class="tile '+(on?'on':lock?'lock':'')+'" onclick="inspect('+i+')"><span>#'+t.id+'</span>'+photo(i)+(lock?'還差 '+(i*10-apples)+' 顆':t.name)+'<span>'+(on?'✓ 作客中':lock?'待解鎖':'＋ 邀請')+'</span></button>'
+ }).join('')
+ $('#pages').textContent=(page+1)+' / 4';$('#prev').disabled=!page;$('#next').disabled=page===3
+}
+function inspect(i,fresh=false){
+ const t=items[i],on=guests.includes(i),locked=i*10>apples,full=guests.length===2
+ dlg.innerHTML='<small>'+(fresh?'✦ 新夥伴報到 ✦':locked?'尚未解鎖':'夥伴資料')+'</small><h2>#'+t.id+' '+t.name+'</h2>'+photo(i)+(locked?'<p>再餵 '+(10*i-apples)+' 顆蘋果就能邀請！</p>':on?'<button onclick="invite(0,'+i+')">送回家</button>':full?'<p>小屋已滿，想讓誰先回家？</p>'+guests.map(j=>'<button class="primary" onclick="invite('+i+','+j+')">替換 '+guest(j).name+'</button>').join(''):'<button class="primary" onclick="invite('+i+')">邀請到小屋</button>')+'<button onclick="dlg.close()">'+(fresh?'先收藏':'返回')+'</button>'
+ dlg.showModal()
+}
+
+</script></html>
