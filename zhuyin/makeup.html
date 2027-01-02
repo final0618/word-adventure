@@ -90,6 +90,8 @@ section>header button{white-space:nowrap}
  section>header{justify-content:center}
  #shop,#shop.returning,#back{padding-inline:7px}
 }
+@media(max-width:940px){nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}nav button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:3px 0!important;line-height:1.2!important;font-size:clamp(12px,3.4vw,14px)!important;min-height:46px;gap:2px}nav button span{font-size:16px!important;line-height:1.1!important;margin:0!important}}
+nav button.freeBrush{background:linear-gradient(#fb7ba2,#d33674);color:white;box-shadow:0 0 0 2px #ffc472;font-size:15px;white-space:nowrap}
 </style>
 <main><figure><canvas width="1254" height="1254" aria-label="MIYA 的臉"></canvas><canvas id="twinkle" width="1254" height="1254" aria-hidden="true"></canvas><canvas id="wear" width="1254" height="1254"></canvas></figure>
 <section><header><button id="nailBtn">💅 美甲</button><button id="albumBtn">📕 相簿</button><button id="shop" disabled>🛍️ 商店</button><button id="back" aria-label="回小屋">← 回小屋</button></header>
@@ -125,7 +127,9 @@ let wallet,shopping=false,selected=null,pending
 const send=(type,item)=>parent.postMessage({type,item},location.origin)
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='balance')return
- wallet=e.data;refresh()
+ wallet=e.data
+ document.querySelector('iframe[title="自由彩妝"]')?.contentWindow.updateWallet?.(wallet)
+ refresh()
  $('#shop').disabled=false
  if(pending&&wallet.owned.includes(pending))equip(pending)
  pending=null
@@ -415,9 +419,92 @@ function ui(){
 tools.forEach((name,i)=>{
  const b=document.createElement('button')
  b.innerHTML='<span>'+name.slice(0,-2)+'</span>'+name.slice(-2)
- b.onclick=()=>{selected=null;tool=i;ui()};$('nav').append(b)
+ if(i===6){
+  b.className='freeBrush';b.innerHTML='<span>🖌️</span>自由彩妝'
+  b.onclick=openBrush
+ }else b.onclick=()=>{selected=null;tool=i;ui()}
+ $('nav').append(b)
 })
 const mirrorInk=ctx
+const freeImages=new Map()
+const brushSkin=new Image();brushSkin.src="mirror.webp"
+function freeLayer(){
+ for(let i=undo.length-1;i>=0;i--){
+  if(undo[i].t===8)break
+  if(undo[i].freePNG)return undo[i]
+ }
+}
+function drawFree(entry,target,face=0){
+ if(!entry)return
+ let img=freeImages.get(entry.freePNG)
+ if(!img){
+  img=new Image()
+  img.onload=()=>{if(freeLayer()===entry)refresh()}
+  img.src=entry.freePNG
+  freeImages.set(entry.freePNG,img)
+  if(freeImages.size>4)freeImages.delete(freeImages.keys().next().value)
+ }
+ if(!img.complete||!img.naturalWidth)return
+ if(!face)return target.drawImage(img,0,0,1254,1254)
+ // Fade landmark displacement to zero outside the eyes and lips.
+ const plane=document.createElement('canvas')
+ plane.width=plane.height=640
+ const layer=plane.getContext('2d')
+ layer.drawImage(img,0,0)
+ const src=layer.getImageData(0,0,640,640),out=layer.createImageData(640,640)
+ const pixels=new Uint32Array(src.data.buffer),mapped=new Uint32Array(out.data.buffer)
+ mapped.set(pixels)
+ function shift(x,y,rx,ry,dx,dy){
+  const k=640/1254
+  for(let j=Math.floor((y-ry)*k);j<(y+ry)*k;j++){
+   for(let i=Math.floor((x-rx)*k);i<(x+rx)*k;i++){
+    const distance=Math.hypot((i/k-x)/rx,(j/k-y)/ry)
+    if(distance>=1)continue
+    const weight=Math.min(1,(1-distance)*1.8)*k
+    mapped[j*640+i]=pixels[Math.round(j-dy*weight)*640+Math.round(i-dx*weight)]
+   }
+  }
+ }
+ for(const right of [false,true]){
+  const a=eyeShape(0,right),b=eyeShape(face,right)
+  shift(right?1254-b.mid:b.mid,b.top,175,145,(right?-1:1)*(b.mid-a.mid),b.top-a.top)
+ }
+ const [,x,y]=lips[face]
+ shift(x,y,160,145,x-627,y-877)
+ layer.putImageData(out,0,0)
+ target.drawImage(plane,0,0,1254,1254)
+}
+function compactLook(entries){
+ entries=entries.slice(entries.map(e=>e.t).lastIndexOf(8)+1)
+ const latest=entries.map(e=>!!e.freePNG).lastIndexOf(true)
+ return entries.filter((e,i)=>!e.freePNG||i===latest)
+}
+function openBrush(){
+ if(stroke||pending||shopping||finished)return
+ const frame=document.createElement('iframe')
+ frame.title='自由彩妝'
+ frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:99999;border:0;background:#ffe5ea'
+ frame.onload=async()=>{
+  await brushSkin.decode()
+  const prior=freeLayer()
+  const base=document.createElement('canvas')
+  base.width=base.height=640
+  const g=base.getContext('2d')
+  g.drawImage(brushSkin,0,0,640,640)
+  refresh(true)
+  g.drawImage(canvas,0,0,640,640)
+  g.drawImage($('#twinkle'),0,0,640,640)
+  refresh()
+  frame.contentWindow.updateWallet(wallet,item=>send('buy',item))
+  frame.contentWindow.setupBrush(base.toDataURL(),prior?.freePNG,png=>{
+   if(png!==prior?.freePNG)commit({t:6,freePNG:png})
+   frame.remove()
+  })
+ }
+ frame.src='brush.html?v=363'
+ document.body.append(frame)
+}
+
 function paint({t,c,s,a,both,points,fx},sample=false,ctx=mirrorInk,face=0){
  if(t>=9)return
  if(!sample&&fx&&!wallet?.owned.includes(fx))return
@@ -494,13 +581,14 @@ function paint({t,c,s,a,both,points,fx},sample=false,ctx=mirrorInk,face=0){
  if(t===7)ctx.globalCompositeOperation='destination-out'
  ctx.drawImage(layer,0,0);ctx.restore()
 }
-function refresh(){
+function refresh(skipFree=false){
  glow.clearRect(0,0,1254,1254)
  ctx.clearRect(0,0,1254,1254)
- for(let entry of undo)paint(entry)
+ for(let entry of undo)if(!entry.freePNG)paint(entry)
+ if(!skipFree)drawFree(freeLayer(),ctx)
  renderWear()
  $('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length
- try{sessionStorage.setItem(paintKey,JSON.stringify(undo))}catch{}
+ try{sessionStorage.setItem(paintKey,JSON.stringify(compactLook(undo)))}catch{}
 }
 function point(e){
  let r=canvas.getBoundingClientRect()
@@ -662,8 +750,9 @@ function compose(){
   const target=ink.getContext('2d')
   target.clearRect(0,0,1254,1254)
   for(const entry of undo.slice(undo.map(e=>e.t).lastIndexOf(8)+1)){
-   if(entry.fx!=='shine')paint(entry,false,target,expression)
+   if(!entry.freePNG&&entry.fx!=='shine')paint(entry,false,target,expression)
   }
+  drawFree(freeLayer(),target,expression)
  }else brush.drawImage(skin,102,89,696,696)
  for(const img of [expression?ink:canvas,$('#twinkle'),expression?photoWear:wearCanvas])brush.drawImage(img,102,89,696,696)
  brush.restore()
@@ -711,7 +800,7 @@ $('#snap').onclick=async()=>{
  $('#snap').disabled=true
  try{
   const start=undo.map(entry=>entry.t).lastIndexOf(8)+1
-  const row={nails:Salon.snapshot(),gesture:$("#gesture").selectedIndex,time:Date.now(),look:undo.slice(start),bg:+$('#bg').value,frame:+$('#border').value,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
+  const row={nails:Salon.snapshot(),gesture:$("#gesture").selectedIndex,time:Date.now(),look:compactLook(undo.slice(start)),bg:+$('#bg').value,frame:+$('#border').value,friend:$('#friend').checked,image:photo.toDataURL('image/png')}
   row.id=await archive('add',row)
   showPhoto(row);notice('已存入相簿 ✓')
  }catch{notice('無法儲存，請檢查瀏覽器儲存空間')}
@@ -735,7 +824,15 @@ $('#library').onclick=listPhotos
 function showPhoto(row){
  page('detail')
  $('#large').src=$('#download').href=row.image
- $('#photoHome').onclick=()=>{if(Array.isArray(row.look))carryHome(row.look);else notice('照片缺少妝容資料')};$('#apply').onclick=()=>{
+ $('#photoHome').onclick=async()=>{
+  if(Array.isArray(row.look)){
+   const layer=row.look.findLast(e=>e.freePNG)
+   if(layer){
+    const img=new Image();img.src=layer.freePNG;await img.decode()
+    freeImages.set(layer.freePNG,img)
+   }
+   carryHome(row.look)
+  }else notice('照片缺少妝容資料')};$('#apply').onclick=()=>{
   if(!Salon.allowed(row.nails))return notice('請先解鎖照片中的美甲用品')
   if(row.look.some(entry=>entry.fx&&!wallet?.owned.includes(entry.fx)))return notice('請先解鎖照片中的特殊用品')
   undo.push({t:8},...row.look);redo=[]
@@ -749,6 +846,7 @@ function showPhoto(row){
  }
 }
 function carryHome(entries){
+ entries=compactLook(entries)
  if(!wallet||pending||stroke)return
  if(entries.some(e=>e.fx&&!owned(e.fx)))return alert('請先解鎖照片中的特殊用品')
 
